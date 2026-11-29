@@ -66,11 +66,17 @@
 				""
 				"&9&lAvailable Commands&r"
 				"&7/raidstats &r— view your rank, XP, and lifetime statistics"
-				"&7/vault &r— check your token balance"
-				"&7/vault withdraw raid <amount> &r— move raid tokens to your inventory"
-				"&7/vault deposit &r— deposit held tokens back into the vault"
 				"&7/raidhelp &r— quick in-game system overview"
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			hide_dependency_lines: false
 			icon: {
 				Count: 1
@@ -89,6 +95,17 @@
 			size: 1.5d
 			subtitle: "Read before you raid"
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "660AA73B4EF700BD"
 				item: "lrdynamicdungeon:dungeon_pass"
 				type: "item"
@@ -104,6 +121,15 @@
 				""
 				"Hold this key in your &loff-hand&r and &lright-click a Common Lootbox&r to open it. Both the key and the box are consumed."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:key_common"
 			id: "30E1B35F787CA721"
 			rewards: [{
@@ -115,6 +141,17 @@
 			subtitle: "A key for a crate"
 			tasks: [{
 				consume_items: true
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "14B4D4CAB98E6A22"
 				item: {
 					Count: 1
@@ -134,6 +171,15 @@
 				""
 				"Hold this key in your &loff-hand&r and &lright-click a Rare Lootbox&r to open it. Both the key and the box are consumed."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			hide_until_deps_complete: false
 			icon: "kubejs:key_rare"
 			id: "29C10DBC7194F395"
@@ -147,6 +193,17 @@
 			tasks: [{
 				consume_items: true
 				count: 5L
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "5A9679E7D44E94D1"
 				item: "kubejs:coin_raid"
 				type: "item"
@@ -162,6 +219,15 @@
 				""
 				"Hold this key in your &loff-hand&r and &lright-click an Epic Lootbox&r to open it. Both the key and the box are consumed."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:key_epic"
 			id: "1E6884FEB5EB2087"
 			rewards: [{
@@ -174,6 +240,17 @@
 			tasks: [{
 				consume_items: true
 				count: 15L
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "173B1C7CFAA8313D"
 				item: "kubejs:coin_raid"
 				type: "item"
@@ -191,6 +268,15 @@
 				""
 				"&cSpend wisely."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:key_legendary"
 			id: "2283818CFD6E5CEF"
 			rewards: [{
@@ -203,6 +289,17 @@
 			tasks: [{
 				consume_items: true
 				count: 20L
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "193E026398F638A4"
 				item: "kubejs:coin_raid"
 				type: "item"
@@ -220,6 +317,15 @@
 				""
 				"&cSingle use. Only works inside the dungeon dimension."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:boss_killer"
 			id: "64596D6CE563B0A3"
 			rewards: [{
@@ -233,6 +339,17 @@
 			tasks: [{
 				consume_items: true
 				count: 10L
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "253279115356FD76"
 				item: {
 					Count: 1
@@ -254,6 +371,15 @@
 				""
 				"&cOnly works inside the dungeon dimension."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:miniboss_killer"
 			id: "7C1A3AD8F82EBB26"
 			rewards: [{
@@ -267,6 +393,17 @@
 			tasks: [{
 				consume_items: true
 				count: 3L
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "7D25A28924167C15"
 				item: {
 					Count: 1
@@ -286,6 +423,15 @@
 				""
 				"Repeat this quest as many times as you can afford."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:armour"
 			id: "2F41D6EABA04A063"
 			rewards: [{
@@ -299,8 +445,23 @@
 			tasks: [{
 				consume_items: true
 				count: 5L
-				id: "44B978AAC923DACD"
-				item: "kubejs:coin_raid"
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
+				id: "2B3A9E5D6DC11FF6"
+				item: {
+					Count: 1
+					id: "kubejs:coin_raid"
+					tag: { }
+				}
 				type: "item"
 			}]
 			title: "Useful Items"
@@ -314,6 +475,15 @@
 				""
 				"A reliable token sink if you have more raids behind you than ahead."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:scroll_exp_great"
 			id: "455265BC3FCA5C02"
 			rewards: [{
@@ -326,6 +496,17 @@
 			tasks: [{
 				consume_items: true
 				count: 3L
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "10E2D856D39A6646"
 				item: {
 					Count: 1
@@ -347,6 +528,15 @@
 				""
 				"&7Tip: dying doesn't end your run — you can re-enter and keep going. Exiting the portal finalizes run."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "lrdynamicdungeon:dungeon_pass"
 			id: "2AF35E407C5E1153"
 			rewards: [{
@@ -359,6 +549,17 @@
 			tasks: [{
 				consume_items: true
 				count: 2L
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "66F2A02C1AE2234E"
 				item: "kubejs:coin_raid"
 				type: "item"
@@ -376,6 +577,15 @@
 				""
 				"&cHigher risk. Higher reward."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "lrdynamicdungeon:challenger_pass"
 			id: "0B76E602CF7C279F"
 			rewards: [{
@@ -388,6 +598,17 @@
 			tasks: [{
 				consume_items: true
 				count: 10L
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "4F0BD472709D3634"
 				item: "kubejs:coin_raid"
 				type: "item"
@@ -407,6 +628,15 @@
 				""
 				"&aThese work both outside and in the dungeon dimension."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:vanilla_focus"
 			id: "5DC751031783CA59"
 			optional: true
@@ -420,7 +650,18 @@
 			tasks: [{
 				consume_items: true
 				count: 5L
-				id: "20A5B3F2D7E4295A"
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
+				id: "6F661C16945525D6"
 				item: "kubejs:coin_raid"
 				type: "item"
 			}]
@@ -434,6 +675,15 @@
 				""
 				"More Rusty Keys can be traded by the Dungeon Merchant."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "0737E33CCC3D8DC3"
 			invisible: true
 			optional: true
@@ -444,6 +694,17 @@
 				type: "item"
 			}]
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				icon: "lrdynamicdungeon:lock_block"
 				id: "64FB650C6E30335D"
 				observe_type: 0
