@@ -93,6 +93,14 @@ ItemEvents.tooltip((event) => {
             ],
         },
         {
+            id: 'kubejs:battery_charger',
+            lore: 'It drinks your footsteps and feeds your batteries',
+            mechanics: [
+                '§b• Wear it to charge stable batteries while you move',
+                '§6• About 4 bars of movement per full charge',
+            ],
+        },
+        {
             id: 'kubejs:emergency_flare',
             lore: 'Standard issue for underground exploration',
             mechanics: [

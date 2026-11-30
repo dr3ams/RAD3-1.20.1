@@ -247,6 +247,11 @@ ServerEvents.recipes((event) => {
 
     // shapeless recipes
     event.shapeless('kubejs:stable_battery', ['kubejs:unstable_battery', 'embers:copper_plate', 'minecraft:redstone']);
+    event.shaped('kubejs:battery_charger', ['C', 'R', 'I'], {
+        C: 'embers:copper_plate',
+        R: 'minecraft:repeater',
+        I: 'embers:iron_plate',
+    });
     event.shapeless('sophisticatedbackpacks:crafting_upgrade', [
         'minecraft:crafting_table',
         'sophisticatedbackpacks:upgrade_base',

@@ -1,6 +1,6 @@
 // priority: 0
 
-console.info('curio registry loaded')
+console.info('curio registry loaded');
 
 /* 
 	///EXAMPLE
@@ -78,53 +78,55 @@ ItemEvents.modification(event => {
     })
 }) */
 
-
-ItemEvents.modification(event => {
-    event.modify('cataclysm:ring_of_grudged', item => {
+ItemEvents.modification((event) => {
+    event.modify('cataclysm:ring_of_grudged', (item) => {
         item.attachCuriosCapability(
-            CuriosJSCapabilityBuilder.create()
-                .addAttribute(
-                    "attributeslib:crit_damage",
-                    "identifier",
-                    0.1,
-                    'addition'
-                )
-        )
-    })
-    event.modify('cataclysm:vitality_ankh', item => {
+            CuriosJSCapabilityBuilder.create().addAttribute('attributeslib:crit_damage', 'identifier', 0.1, 'addition')
+        );
+    });
+    event.modify('cataclysm:vitality_ankh', (item) => {
         item.attachCuriosCapability(
-            CuriosJSCapabilityBuilder.create()
-                .addAttribute(
-                    "attributeslib:healing_received",
-                    "identifier",
-                    0.2,
-                    'addition'
-                )
-        )
-    })
-})
+            CuriosJSCapabilityBuilder.create().addAttribute(
+                'attributeslib:healing_received',
+                'identifier',
+                0.2,
+                'addition'
+            )
+        );
+    });
+});
 
-
-StartupEvents.registry('item', event => {
-
-    event.create('roguelite_ring')
-	    .maxStackSize(1)
-		.tag('curios:ring')
-		.tag('rad3:artifacts')
-		.displayName('Ring of Rebirth')
-		.rarity('Rare')
+StartupEvents.registry('item', (event) => {
+    event
+        .create('roguelite_ring')
+        .maxStackSize(1)
+        .tag('curios:ring')
+        .tag('rad3:artifacts')
+        .displayName('Ring of Rebirth')
+        .rarity('Rare')
         .texture('kubejs:item/roguelite_ring')
         .attachCuriosCapability(
-            CuriosJSCapabilityBuilder.create()
-                .addAttribute(
-                    "minecraft:generic.max_health",
-                    "1bc873d2-5603-4f79-9c7e-0bf796abbf99",
-                    4,
-                    'addition'
-                )
-        )
-	
-///END
-})
+            CuriosJSCapabilityBuilder.create().addAttribute(
+                'minecraft:generic.max_health',
+                '1bc873d2-5603-4f79-9c7e-0bf796abbf99',
+                4,
+                'addition'
+            )
+        );
 
-StartupEvents.postInit(event => { Platform.mods.kubejs.name = 'RAD 3'; });
+    ///END
+});
+
+StartupEvents.registry('item', (event) => {
+    event
+        .create('battery_charger')
+        .maxStackSize(1)
+        .tag('curios:trinkets')
+        .displayName('Battery Charger')
+        .texture('minecraft:item/repeater')
+        .attachCuriosCapability(CuriosJSCapabilityBuilder.create());
+});
+
+StartupEvents.postInit((event) => {
+    Platform.mods.kubejs.name = 'RAD 3';
+});
