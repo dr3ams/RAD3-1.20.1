@@ -111,6 +111,7 @@ LevelEvents.tick((event) => {
                 1.0,
                 1.0
             );
+            player.sendData('rad3_totem_anim', { itemId: 'kubejs:automatic_battery' });
 
             var newDamage = found.stack.damageValue + points;
             if (newDamage >= found.stack.maxDamage) {
