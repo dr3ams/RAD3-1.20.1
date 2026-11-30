@@ -4,7 +4,7 @@ ForgeEvents.onEvent('net.minecraftforge.event.AnvilUpdateEvent', (event) => {
     var left = event.getLeft();
     if (left === null || left.isEmpty()) return;
     var id = String(left.getId());
-    if (id !== 'kubejs:unstable_battery' && id !== 'kubejs:stable_battery') return;
+    if (id !== 'kubejs:unstable_battery' && id !== 'kubejs:stable_battery' && id !== 'kubejs:automatic_battery') return;
     var right = event.getRight();
     if (right === null || right.isEmpty()) return;
     if (String(right.getId()) === 'minecraft:enchanted_book') {

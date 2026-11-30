@@ -252,6 +252,11 @@ ServerEvents.recipes((event) => {
         R: 'minecraft:repeater',
         I: 'embers:iron_plate',
     });
+    event.shaped('kubejs:automatic_battery', [' I ', 'SSS', ' C '], {
+        I: 'embers:iron_plate',
+        S: { type: 'forge:partial_nbt', item: 'kubejs:stable_battery', nbt: '{Damage:0}' },
+        C: 'minecraft:comparator',
+    });
     event.shapeless('sophisticatedbackpacks:crafting_upgrade', [
         'minecraft:crafting_table',
         'sophisticatedbackpacks:upgrade_base',

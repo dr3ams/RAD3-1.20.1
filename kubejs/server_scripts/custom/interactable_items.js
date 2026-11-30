@@ -15,7 +15,7 @@ const SECRET_MESSAGES = [
 
 // UNSTABLE BATTERY — ParCool/Paraglider stamina refill with a shrinking lightning fuse
 const BATTERY_MAX_USES = 10;
-const BATTERY_STAMINA_PER_USE = 255;
+const BATTERY_STAMINA_PER_USE = 300;
 const BATTERY_BASE_FUSE_TICKS = 3600; // 3:00 on the first charge, down to an instant strike on the last
 
 let $ParagliderStamina = null;

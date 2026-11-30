@@ -101,6 +101,15 @@ ItemEvents.tooltip((event) => {
             ],
         },
         {
+            id: 'kubejs:automatic_battery',
+            lore: 'Three cells waiting for the moment you fall',
+            mechanics: [
+                '§b• Worn or in offhand: refills stamina on depletion',
+                '§6• Costs 1 charge per bar restored',
+                '§6• Breaks into 3 drained stable batteries',
+            ],
+        },
+        {
             id: 'kubejs:emergency_flare',
             lore: 'Standard issue for underground exploration',
             mechanics: [

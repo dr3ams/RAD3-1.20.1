@@ -127,6 +127,17 @@ StartupEvents.registry('item', (event) => {
         .attachCuriosCapability(CuriosJSCapabilityBuilder.create());
 });
 
+StartupEvents.registry('item', (event) => {
+    event
+        .create('automatic_battery')
+        .displayName('Automatic Battery')
+        .maxDamage(3)
+        .unstackable()
+        .tag('curios:charm')
+        .texture('kubejs:item/unstable_battery')
+        .attachCuriosCapability(CuriosJSCapabilityBuilder.create());
+});
+
 StartupEvents.postInit((event) => {
     Platform.mods.kubejs.name = 'RAD 3';
 });

@@ -2,7 +2,7 @@
 // Every CHARGER_STAMINA_PER_POINT stamina spent while moving repairs 1 durability
 // on the first non-full stable battery in the inventory. Stable batteries only.
 
-const CHARGER_STAMINA_PER_POINT = 1020;
+const CHARGER_STAMINA_PER_POINT = 1200;
 const CHARGER_CHECK_INTERVAL = 5; // ticks
 const CHARGER_MOVE_EPSILON_SQ = 0.0001; // ~0.01 blocks, filters out standing still
 
