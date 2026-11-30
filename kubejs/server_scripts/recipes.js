@@ -262,6 +262,11 @@ ServerEvents.recipes((event) => {
         B: 'kubejs:stable_battery',
         E: 'celestial_core:ocean_essence',
     });
+    event.shaped('kubejs:capacitor_heart', ['T', 'B', 'P'], {
+        T: 'l2complements:eternal_upgrade_smithing_template',
+        B: 'kubejs:stable_battery',
+        P: 'shieldinghealth:power_token',
+    });
     event.shapeless('sophisticatedbackpacks:crafting_upgrade', [
         'minecraft:crafting_table',
         'sophisticatedbackpacks:upgrade_base',

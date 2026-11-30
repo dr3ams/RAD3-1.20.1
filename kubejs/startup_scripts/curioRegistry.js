@@ -149,6 +149,17 @@ StartupEvents.registry('item', (event) => {
         .attachCuriosCapability(CuriosJSCapabilityBuilder.create());
 });
 
+StartupEvents.registry('item', (event) => {
+    event
+        .create('capacitor_heart')
+        .displayName('Capacitor Heart')
+        .maxDamage(256)
+        .unstackable()
+        .tag('curios:body')
+        .texture('shieldinghealth:item/shield_power')
+        .attachCuriosCapability(CuriosJSCapabilityBuilder.create());
+});
+
 StartupEvents.postInit((event) => {
     Platform.mods.kubejs.name = 'RAD 3';
 });

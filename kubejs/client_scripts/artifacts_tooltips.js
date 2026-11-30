@@ -120,6 +120,15 @@ ItemEvents.tooltip((event) => {
             ],
         },
         {
+            id: 'kubejs:capacitor_heart',
+            lore: 'Your reserve, poured into shielding',
+            mechanics: [
+                '§b• Worn: low stamina becomes high shielding',
+                '§6• Hits cost stamina and charge the shield',
+                '§6• Empty stamina is maximum shielding',
+            ],
+        },
+        {
             id: 'kubejs:emergency_flare',
             lore: 'Standard issue for underground exploration',
             mechanics: [
