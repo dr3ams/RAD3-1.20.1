@@ -112,6 +112,89 @@ ItemEvents.rightClicked((event) => {
         event.cancel();
     }
 
+    // STABLE BATTERY: same stamina refill as the unstable battery, but safe.
+    // At zero durability it goes drained (empty bar) instead of breaking.
+    if (item.id == 'kubejs:stable_battery') {
+        if ($ParagliderStamina === null) {
+            event.cancel();
+            return;
+        }
+
+        // Drained batteries do nothing
+        if (item.damageValue >= item.maxDamage) {
+            event.cancel();
+            return;
+        }
+
+        var stableStamina = $ParagliderStamina.get(player);
+        if (stableStamina === null) {
+            event.cancel();
+            return;
+        }
+
+        // Don't waste a charge when the pool is already full
+        if (stableStamina.giveStamina(BATTERY_STAMINA_PER_USE, true) === 0) {
+            event.cancel();
+            return;
+        }
+
+        stableStamina.giveStamina(BATTERY_STAMINA_PER_USE, false);
+
+        // Paraglider only syncs stamina when the movement state changes, so a sustained action
+        // (e.g. running) leaves the client stale. Force a resync on the next tick.
+        if ($BatteryMovement !== null) {
+            var stableMovement = $BatteryMovement.get(player);
+            try {
+                stableMovement.markForSync();
+            } catch (e) {
+                console.error('[Stable Battery] Could not force client stamina sync: ' + e);
+            }
+        }
+
+        player.swing();
+        level.spawnParticles(
+            'minecraft:electric_spark',
+            true,
+            player.x,
+            player.y + 1,
+            player.z,
+            0.3,
+            0.3,
+            0.3,
+            12,
+            0.08
+        );
+        level.playSound(
+            null,
+            player.blockX,
+            player.blockY,
+            player.blockZ,
+            'minecraft:entity.lightning_bolt.impact',
+            'players',
+            0.5,
+            1.5
+        );
+
+        var stableDamage = item.damageValue + 1;
+        if (stableDamage >= item.maxDamage) {
+            // Drained, not destroyed: pin the bar at empty and play a burnout cue
+            item.damageValue = item.maxDamage;
+            level.playSound(
+                null,
+                player.blockX,
+                player.blockY,
+                player.blockZ,
+                'minecraft:block.redstone_torch.burnout',
+                'players',
+                1.0,
+                1.0
+            );
+        } else {
+            item.damageValue = stableDamage;
+        }
+        event.cancel();
+    }
+
     // EMERGENCY FLARE: Reveal nearby mobs
     if (item.id == 'kubejs:emergency_flare') {
         let targets = level

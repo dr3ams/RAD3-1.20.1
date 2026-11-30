@@ -238,6 +238,12 @@ StartupEvents.registry('item', (event) => {
     event.create('detonator').displayName('Detonator').unstackable();
     event.create('rusty_key').displayName('Rusty Key');
     event.create('unstable_battery').displayName('Unstable Battery').maxDamage(10).unstackable();
+    event
+        .create('stable_battery')
+        .displayName('Stable Battery')
+        .maxDamage(10)
+        .unstackable()
+        .texture('kubejs:item/unstable_battery');
     event.create('emergency_flare').displayName('Emergency Flare');
     event.create('bee_jar').displayName('Jar of Distraction').unstackable();
     event.create('data_slate').displayName('Encoded Data Slate');

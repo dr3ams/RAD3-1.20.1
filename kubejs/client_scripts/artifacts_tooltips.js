@@ -85,6 +85,14 @@ ItemEvents.tooltip((event) => {
             ],
         },
         {
+            id: 'kubejs:stable_battery',
+            lore: 'It hums with a steady, contained light',
+            mechanics: [
+                '§b• Right-click to restore one stamina unit',
+                '§2• Safe: no lightning fuse, and it never breaks',
+            ],
+        },
+        {
             id: 'kubejs:emergency_flare',
             lore: 'Standard issue for underground exploration',
             mechanics: [
