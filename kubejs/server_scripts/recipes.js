@@ -257,6 +257,11 @@ ServerEvents.recipes((event) => {
         S: { type: 'forge:partial_nbt', item: 'kubejs:stable_battery', nbt: '{Damage:0}' },
         C: 'minecraft:comparator',
     });
+    event.shaped('kubejs:stormsurge_battery', ['P', 'B', 'E'], {
+        P: 'celestial_artifacts:copper_reinforce_plate',
+        B: 'kubejs:stable_battery',
+        E: 'celestial_core:ocean_essence',
+    });
     event.shapeless('sophisticatedbackpacks:crafting_upgrade', [
         'minecraft:crafting_table',
         'sophisticatedbackpacks:upgrade_base',

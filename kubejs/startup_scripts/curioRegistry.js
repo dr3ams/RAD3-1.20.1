@@ -138,6 +138,17 @@ StartupEvents.registry('item', (event) => {
         .attachCuriosCapability(CuriosJSCapabilityBuilder.create());
 });
 
+StartupEvents.registry('item', (event) => {
+    event
+        .create('stormsurge_battery')
+        .displayName('Stormsurge Battery')
+        .maxDamage(192)
+        .unstackable()
+        .tag('curios:body')
+        .texture('minecraft:item/heart_of_the_sea')
+        .attachCuriosCapability(CuriosJSCapabilityBuilder.create());
+});
+
 StartupEvents.postInit((event) => {
     Platform.mods.kubejs.name = 'RAD 3';
 });

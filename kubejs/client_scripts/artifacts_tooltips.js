@@ -110,6 +110,16 @@ ItemEvents.tooltip((event) => {
             ],
         },
         {
+            id: 'kubejs:stormsurge_battery',
+            lore: 'It sings with the pressure of the deep',
+            mechanics: [
+                '§b• Worn: strikes nearby hostiles with lightning',
+                '§6• Zaps faster while your stamina is high',
+                '§b• Underwater it strikes everything nearby at greater cost',
+                '§d• Accepts enchantments',
+            ],
+        },
+        {
             id: 'kubejs:emergency_flare',
             lore: 'Standard issue for underground exploration',
             mechanics: [
