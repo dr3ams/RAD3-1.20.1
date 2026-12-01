@@ -101,14 +101,17 @@ ItemEvents.rightClicked(event => {
 
 // --- BOTTLED ICE (Area Freeze + Entity Slowness) ---
     if (item.id == 'kubejs:bottled_ice') {
-        let ray = player.rayTrace(5);
+        let ray = player.rayTrace(8);
         let targetBlock = ray.block;
         let targetEntity = ray.entity;
 
         // SCENARIO A: Hitting an Entity
         if (targetEntity && targetEntity.living) {
-            // Apply Slowness IV 
-            targetEntity.potionEffects.add('minecraft:slowness', 40, 3);
+            // Apply Frozen and Grievous Wounds V (No healing)
+            targetEntity.potionEffects.add('mowziesmobs:frozen', 320, 0);
+            targetEntity.potionEffects.add('attributeslib:grievous', 320, 4);
+	    // Lingering Cold 
+            targetEntity.potionEffects.add('undergarden:chilly', 640, 0);
             
             player.setStatusMessage(Text.aqua("Bottled Ice: The creature is flash-frozen!"));
             player.swing();
