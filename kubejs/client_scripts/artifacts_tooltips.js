@@ -85,6 +85,50 @@ ItemEvents.tooltip((event) => {
             ],
         },
         {
+            id: 'kubejs:stable_battery',
+            lore: 'It hums with a steady, contained light',
+            mechanics: [
+                '§b• Right-click to restore one stamina unit',
+                '§2• Safe: no lightning fuse, and it never breaks',
+            ],
+        },
+        {
+            id: 'kubejs:battery_charger',
+            lore: 'It drinks your footsteps and feeds your batteries',
+            mechanics: [
+                '§b• Wear it to charge stable batteries while you move',
+                '§6• About 4 bars of movement per full charge',
+            ],
+        },
+        {
+            id: 'kubejs:automatic_battery',
+            lore: 'Three cells waiting for the moment you fall',
+            mechanics: [
+                '§b• Worn or in offhand: refills stamina on depletion',
+                '§6• Costs 1 charge per bar restored',
+                '§6• Breaks into 3 drained stable batteries',
+            ],
+        },
+        {
+            id: 'kubejs:stormsurge_battery',
+            lore: 'It sings with the pressure of the deep',
+            mechanics: [
+                '§b• Worn: strikes nearby hostiles with lightning',
+                '§6• Zaps faster while your stamina is high',
+                '§b• Underwater it strikes everything nearby at greater cost',
+                '§d• Accepts enchantments',
+            ],
+        },
+        {
+            id: 'kubejs:capacitor_heart',
+            lore: 'Your reserve, poured into shielding',
+            mechanics: [
+                '§b• Worn: low stamina becomes high shielding',
+                '§6• Hits cost stamina and charge the shield',
+                '§6• Empty stamina is maximum shielding',
+            ],
+        },
+        {
             id: 'kubejs:emergency_flare',
             lore: 'Standard issue for underground exploration',
             mechanics: [
