@@ -1,7 +1,12 @@
 {
   "list": [
     {
-      "blacklist": [],
+      "blacklist": [
+        "l2hostility:adaptive",
+        "l2hostility:regenerate",
+        "l2hostility:reprint",
+        "l2hostility:ragnarok"
+      ],
       "difficulty": {
         "apply_chance": 1.0,
         "base": 20,
@@ -30,7 +35,10 @@
       ]
     },
     {
-      "blacklist": [],
+      "blacklist": [
+        "l2hostility:reprint",
+        "l2hostility:ragnarok"
+      ],
       "difficulty": {
         "apply_chance": 1.0,
         "base": 20,
@@ -59,7 +67,13 @@
       ]
     },
     {
-      "blacklist": [],
+      "blacklist": [
+        "l2hostility:adaptive",
+        "l2hostility:regenerate",
+        "l2hostility:reprint",
+        "l2hostility:ragnarok",
+        "l2hostility:dementor"
+      ],
       "difficulty": {
         "apply_chance": 1.0,
         "base": 20,
@@ -84,20 +98,16 @@
           "free": 1,
           "min": 1,
           "trait": "l2hostility:dispell"
-        },
-        {
-          "condition": {
-            "chance": 1.0,
-            "lv": 300
-          },
-          "free": 1,
-          "min": 1,
-          "trait": "l2hostility:reprint"
         }
       ]
     },
     {
-      "blacklist": [],
+      "blacklist": [
+        "l2hostility:adaptive",
+        "l2hostility:regenerate",
+        "l2hostility:reprint",
+        "l2hostility:ragnarok"
+      ],
       "difficulty": {
         "apply_chance": 1.0,
         "base": 50,
@@ -122,7 +132,16 @@
       ]
     },
     {
-      "blacklist": [ "l2hostility:gravity", "l2hostility:protection", "l2hostility:regenerate", "l2hostility:dementor", "l2hostility:dispell" ],
+      "blacklist": [
+        "l2hostility:gravity",
+        "l2hostility:protection",
+        "l2hostility:regenerate",
+        "l2hostility:dementor",
+        "l2hostility:dispell",
+        "l2hostility:adaptive",
+        "l2hostility:reprint",
+        "l2hostility:ragnarok"
+      ],
       "difficulty": {
         "apply_chance": 1.0,
         "base": 50,
@@ -142,7 +161,7 @@
         {
           "free": 3,
           "min": 3,
-          "trait": "l2hostility:tanky"
+          "trait": "l2hostility:tank"
         },
         {
           "free": 3,
@@ -177,7 +196,7 @@
         {
           "free": 0,
           "min": 1,
-          "trait": "l2hostility:levitate"
+          "trait": "l2hostility:levitation"
         },
         {
           "free": 0,
@@ -188,11 +207,6 @@
           "free": 0,
           "min": 1,
           "trait": "l2hostility:nausea"
-        },
-        {
-          "free": 0,
-          "min": 1,
-          "trait": "l2hostility:weakener"
         }
       ]
     }
