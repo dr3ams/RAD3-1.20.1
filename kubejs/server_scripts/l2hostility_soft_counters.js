@@ -1,26 +1,31 @@
 // priority: 0
 // ==============================================================================
-// RAD 3 — L2Hostility Curated 8 Soft-Traits & Soft-Counter Engine (v3.1)
+// RAD 3 — L2Hostility Soft-Traits & Soft-Counters
 // Compatible with Forge 1.20.1 + KubeJS 6 (Rhino-safe, zero tick loops)
 // ==============================================================================
-// Curated 7 Roster:
+// Curated 8 Roster:
 //   1. Flashfreeze  — Melee hits ramp Slowness (up to III) + freeze ticks
 //   2. Spines       — Direct melee hits apply a short, capped bleed (not instant reflect)
 //   3. Skittish     — Ranged hits trigger brief Speed + sideways strafe dash
 //   4. Plated       — Flat Armor & Toughness bonus above 50% HP; cracks below 50%
 //   5. Cornered     — Below 35% HP, gains Speed & Attack Damage (no heal/resist)
-//   6. Skirmisher   — Every 3rd rapid hit triggers a disengage dash + brief self-slowed swing
-//   7. Mirror Step     — Marks player's spot, then strikes that coordinate after 1.5s
-//   8. Arcane Dampener — Rapid consecutive magic hits trigger brief Arcane Fatigue
+//   6. Skirmisher   — Every 4th rapid hit triggers a disengage dash + brief self-Weakness
+//   7. Mirror Step  — Marks player's spot, then strikes that coordinate after 1.5s
+//   8. Arcane Dampener — Rapid consecutive magic hits give the caster brief Weakness
 // ==============================================================================
 
-console.info('[RAD3 L2Soft] Server soft-counter engine v3.3 (Curated 8) loading...');
+console.info('[RAD3 L2Soft] Server soft-counter engine loading...');
 
 const L2SOFT_CONFIG = {
     debug: false,
 
     // Actionbar feedback cooldown per player (ticks). 60 ticks = 3 seconds.
     actionbarCooldownTicks: 60,
+
+    // Combat state of mobs that unloaded/despawned (no death event) is dropped after this many ticks idle.
+    stateIdleTicks: 6000,
+    // Prune check runs every N hurt events (no tick loop).
+    pruneEveryHits: 200,
 
     // Natural roll chance for high-level non-boss mobs (Lv. 120+)
     naturalSoftTraitMinLevel: 120,
@@ -67,12 +72,12 @@ const L2SOFT_CONFIG = {
         damageMultiplier: 0.30  // +30% attack damage
     },
 
-    // 6. Skirmisher (Disengage dash + brief self-slowed swing every 3 hits)
+    // 6. Skirmisher (Disengage dash + brief self-slowed swing every 4 hits)
     skirmisher: {
-        windowTicks: 120,      // 4s combo window
-        hitsToTrigger: 3,
-        dashStrength: 5.0,
-        selfFatigueDuration: 40 // 2s Mining Fatigue I on the mob
+        windowTicks: 80,      // 4s combo window
+        hitsToTrigger: 4,
+        dashStrength: 0.75,
+        selfWeaknessDuration: 40 // 2s Weakness I on the mob (Mining Fatigue does nothing to mob melee)
     },
 
     // 7. Mirror Step (Delayed telegraphed strike at player's marked position)
@@ -87,18 +92,19 @@ const L2SOFT_CONFIG = {
 
     // 8. Arcane Dampener (Caster rapid-cast soft-counter)
     arcaneDampener: {
-        windowTicks: 120,      // 6s combo window
-        hitsToTrigger: 3,     // triggers on 3rd rapid magic hit
+        windowTicks: 120,      // 4s combo window
+        hitsToTrigger: 3,     // triggers on the 3rd rapid magic hit
         weaknessDuration: 50  // 2.5s Weakness I
     }
 };
 
-// Fixed UUIDs for attribute modifiers (never use .getBytes() in Rhino)
-const ATTR_UUIDS = {
-    platedArmor: 'a41e8f20-4c91-4d7b-9101-7c2a0e110001',
-    platedTough: 'a41e8f20-4c91-4d7b-9101-7c2a0e110002',
-    corneredSpeed: 'a41e8f20-4c91-4d7b-9101-7c2a0e110003',
-    corneredDamage: 'a41e8f20-4c91-4d7b-9101-7c2a0e110004'
+// Attribute modifier identifiers. KubeJS 2001.6.5: modifyAttribute()/removeAttribute() are the working APIs
+// (AttributeModifier constructors and addTransientModifier() do not work from scripts).
+const ATTR_IDS = {
+    platedArmor: 'rad_plated_armor',
+    platedTough: 'rad_plated_toughness',
+    corneredSpeed: 'rad_cornered_speed',
+    corneredDamage: 'rad_cornered_damage'
 };
 
 const BOSS_BLACKLIST = {
@@ -165,13 +171,12 @@ const LEGACY_ALIASES = {
 // ==============================================================================
 let MobTraitCap = null;
 let l2ApiReady = false;
-let $UUID = null;
-let $AttributeModifier = null;
-let $Attributes = null;
 let $TagKey = null;
 let $Registries = null;
 let $ResourceLocation = null;
 let MAGIC_DAMAGE_TAGS = [];
+let $RegistryManager = null;
+let traitRegistryCache = null;
 
 try {
     MobTraitCap = Java.loadClass('dev.xkmc.l2hostility.content.capability.mob.MobTraitCap');
@@ -181,12 +186,8 @@ try {
 }
 
 try {
-    $UUID = Java.loadClass('java.util.UUID');
-    $AttributeModifier = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier');
-    $Attributes = Java.loadClass('net.minecraft.world.entity.ai.attributes.Attributes');
-} catch (err) {
-    console.warn('[RAD3 L2Soft] AttributeModifier classes unavailable: ' + err);
-}
+    $RegistryManager = Java.loadClass('net.minecraftforge.registries.RegistryManager');
+} catch (err) {}
 
 try {
     $TagKey = Java.loadClass('net.minecraft.tags.TagKey');
@@ -207,19 +208,48 @@ try {
 // RUNTIME TRACKERS (Cleaned up on mob death)
 // ==============================================================================
 const actionbarCooldowns = {};
-const flashfreezeTracker = {}; // pairKey -> { stacks, lastTick }
-const spinesCooldown = {};     // pairKey -> lastTick
-const skittishCooldown = {};   // mobUuid -> lastTick
-const skirmisherTracker = {};  // pairKey -> { hits, lastTick }
-const mirrorStepCooldown = {}; // mobUuid -> lastTick
-const arcaneTracker = {};      // pairKey -> { hits, lastTick }
+// mobUuid -> { touched, skittish, mirror, players: { playerUuid -> { ffStacks, ffTick, spines, skHits, skTick, arcHits, arcTick } } }
+// One entry per fighting mob: death deletes it in O(1); mobs that unload without dying are pruned when idle.
+const mobState = {};
+let hurtCounter = 0;
 
-function sendSubtleHint(player, messageStr) {
+function stateOf(mobUuid, now) {
+    let st = mobState[mobUuid];
+    if (!st) {
+        st = { touched: now, skittish: 0, mirror: 0, players: {} };
+        mobState[mobUuid] = st;
+    }
+    st.touched = now;
+    return st;
+}
+
+function pairOf(st, playerUuid) {
+    let p = st.players[playerUuid];
+    if (!p) {
+        p = { ffStacks: 0, ffTick: -99999, spines: -99999, skHits: 0, skTick: -99999, arcHits: 0, arcTick: -99999 };
+        st.players[playerUuid] = p;
+    }
+    return p;
+}
+
+function pruneIdleState(now) {
+    let keys = Object.keys(mobState);
+    for (let i = 0; i < keys.length; i++) {
+        if (now - mobState[keys[i]].touched > L2SOFT_CONFIG.stateIdleTicks) delete mobState[keys[i]];
+    }
+    let pkeys = Object.keys(actionbarCooldowns);
+    for (let i = 0; i < pkeys.length; i++) {
+        if (now - actionbarCooldowns[pkeys[i]] > L2SOFT_CONFIG.stateIdleTicks) delete actionbarCooldowns[pkeys[i]];
+    }
+}
+
+/** urgent = must reach the player (dodge prompts, state changes): bypasses the shared hint cooldown. */
+function sendSubtleHint(player, messageStr, urgent) {
     if (!player || !player.isPlayer()) return;
     let now = Number(player.level.time);
     let key = String(player.stringUuid);
     let last = actionbarCooldowns[key] || 0;
-    if (now - last < L2SOFT_CONFIG.actionbarCooldownTicks) return;
+    if (!urgent && now - last < L2SOFT_CONFIG.actionbarCooldownTicks) return;
 
     actionbarCooldowns[key] = now;
     player.setStatusMessage(Text.of(String(messageStr)));
@@ -231,34 +261,24 @@ function spawnParticlesSafe(level, particleId, x, y, z, count, dx, dy, dz, speed
     } catch (e) {}
 }
 
-function addTransientAttr(entity, attribute, uuidStr, name, value, opName) {
-    if (!$UUID || !$AttributeModifier || !attribute) return false;
+function setAttrModifier(entity, attributeId, identifier, value, operation) {
     try {
-        let inst = entity.getAttribute(attribute);
-        if (!inst) return false;
-        let uuid = $UUID.fromString(uuidStr);
-        if (inst.getModifier(uuid) !== null) return true;
-        let op = $AttributeModifier.Operation[opName];
-        inst.addTransientModifier(new $AttributeModifier(uuid, name, value, op));
+        entity.modifyAttribute(attributeId, identifier, value, operation);
         return true;
     } catch (e) {
-        if (L2SOFT_CONFIG.debug) console.warn('[RAD3 L2Soft] addTransientAttr error: ' + e);
+        if (L2SOFT_CONFIG.debug) console.warn('[RAD3 L2Soft] modifyAttribute error: ' + e);
         return false;
     }
 }
 
-function removeTransientAttr(entity, attribute, uuidStr) {
-    if (!$UUID || !attribute) return false;
+function clearAttrModifier(entity, attributeId, identifier) {
     try {
-        let inst = entity.getAttribute(attribute);
-        if (!inst) return false;
-        let uuid = $UUID.fromString(uuidStr);
-        if (inst.getModifier(uuid) !== null) {
-            inst.removeModifier(uuid);
-            return true;
-        }
-    } catch (e) {}
-    return false;
+        entity.removeAttribute(attributeId, identifier);
+        return true;
+    } catch (e) {
+        if (L2SOFT_CONFIG.debug) console.warn('[RAD3 L2Soft] removeAttribute error: ' + e);
+        return false;
+    }
 }
 
 // ==============================================================================
@@ -296,7 +316,9 @@ function getTraitMap(entity, cap) {
         } catch (e) {}
     }
 
-    if (Object.keys(result).length === 0 && entity) {
+    // Full-NBT fallback ONLY when the L2Hostility API could not be bound: serializing a whole entity on every hit
+    // and every spawn (most mobs have no traits, so the map is usually empty) is expensive.
+    if (!l2ApiReady && Object.keys(result).length === 0 && entity) {
         try {
             let nbt = entity.nbt;
             if (nbt && nbt.contains('ForgeCaps')) {
@@ -346,6 +368,10 @@ function removeTraitById(cap, entity, targetId) {
 function isBossEntity(entity) {
     let id = String(entity.type);
     if (BOSS_BLACKLIST[id]) return true;
+    // RAD Companion elites in their boss form (DRBoss:1b)
+    try {
+        if (entity.isBoss && entity.isBoss()) return true;
+    } catch (e) {}
     try {
         if (entity.entityType.is('forge:bosses')) return true;
         if (entity.entityType.is('l2hostility:boss_trait_blacklist')) return true;
@@ -355,17 +381,63 @@ function isBossEntity(entity) {
 
 function initPlatedIfNeeded(entity) {
     if (!entity || !entity.isAlive()) return;
+    if (entity.persistentData.getBoolean('radPlatedCracked')) return;
     let maxHp = entity.maxHealth || 20;
     if (entity.health > maxHp * L2SOFT_CONFIG.plated.hpThreshold) {
-        addTransientAttr(entity, $Attributes.ARMOR, ATTR_UUIDS.platedArmor, 'rad_plated_armor', L2SOFT_CONFIG.plated.armorBonus, 'ADDITION');
-        addTransientAttr(entity, $Attributes.ARMOR_TOUGHNESS, ATTR_UUIDS.platedTough, 'rad_plated_toughness', L2SOFT_CONFIG.plated.toughnessBonus, 'ADDITION');
+        setAttrModifier(entity, 'minecraft:generic.armor', ATTR_IDS.platedArmor, L2SOFT_CONFIG.plated.armorBonus, 'addition');
+        setAttrModifier(entity, 'minecraft:generic.armor_toughness', ATTR_IDS.platedTough, L2SOFT_CONFIG.plated.toughnessBonus, 'addition');
         entity.persistentData.putBoolean('radPlatedActive', true);
     }
 }
 
-function assignSoftTrait(entity, traitId) {
+function applyCornered(entity) {
+    setAttrModifier(entity, 'minecraft:generic.movement_speed', ATTR_IDS.corneredSpeed, L2SOFT_CONFIG.cornered.speedMultiplier, 'multiply_total');
+    setAttrModifier(entity, 'minecraft:generic.attack_damage', ATTR_IDS.corneredDamage, L2SOFT_CONFIG.cornered.damageMultiplier, 'multiply_total');
+}
+
+/** The L2Hostility trait registry (l2hostility:trait), where the startup script registers the 7 soft traits. */
+function traitRegistry() {
+    if (traitRegistryCache === null && $RegistryManager && $ResourceLocation) {
+        try {
+            traitRegistryCache = $RegistryManager.ACTIVE.getRegistry(new $ResourceLocation('l2hostility', 'trait')) || false;
+        } catch (e) {
+            traitRegistryCache = false;
+        }
+    }
+    return traitRegistryCache || null;
+}
+
+/**
+ * Puts the soft trait into the mob's L2Hostility trait list (shown in the trait line above the mob, saved with it).
+ * Needs the startup registration (l2hostility_soft_traits.js). Returns false if it could not (the engine still works
+ * from persistentData then, the trait just is not displayed).
+ */
+function addSoftTraitToCap(entity, cap, traitId) {
+    if (!cap) return false;
+    try {
+        let reg = traitRegistry();
+        if (!reg) return false;
+        let trait = reg.getValue(new $ResourceLocation(traitId));
+        if (!trait || String(reg.getKey(trait)) !== traitId) return false;
+        if (cap.setTrait) {
+            cap.setTrait(trait, 1);
+        } else if (cap.traits && cap.traits.put) {
+            cap.traits.put(trait, 1);
+        } else {
+            return false;
+        }
+        if (cap.syncToClient) cap.syncToClient(entity);
+        return true;
+    } catch (e) {
+        if (L2SOFT_CONFIG.debug) console.warn('[RAD3 L2Soft] could not add ' + traitId + ' to the trait list: ' + e);
+        return false;
+    }
+}
+
+function assignSoftTrait(entity, traitId, cap) {
     let normalized = LEGACY_ALIASES[traitId] || traitId;
     entity.persistentData.putString('radSoftTrait', String(normalized));
+    addSoftTraitToCap(entity, cap, normalized);
     if (normalized === 'rad_l2soft:plated') {
         initPlatedIfNeeded(entity);
     }
@@ -379,19 +451,6 @@ function getEntitySoftTrait(entity, traitMap) {
         let val = String(entity.persistentData.getString('radSoftTrait'));
         if (val) return LEGACY_ALIASES[val] || val;
     }
-    try {
-        let nbt = entity.nbt;
-        if (nbt && nbt.contains('ForgeData')) {
-            let fd = nbt.getCompound('ForgeData');
-            if (fd.contains('radSoftTrait')) {
-                let val = LEGACY_ALIASES[String(fd.getString('radSoftTrait'))] || String(fd.getString('radSoftTrait'));
-                if (val) {
-                    entity.persistentData.putString('radSoftTrait', val);
-                    return val;
-                }
-            }
-        }
-    } catch (e) {}
     return null;
 }
 
@@ -490,11 +549,14 @@ function isRangedDamage(source, attacker, target) {
 // ==============================================================================
 // 1. SPAWN SANITIZER & SOFT-TRAIT INITIALIZER (Zero Tick Loops)
 // ==============================================================================
+// EntityEvents.spawned also fires every time a mob is LOADED from disk (chunk load), so everything here is
+// idempotent: the natural roll happens once per mob (radSoftRolled), and modifiers are re-applied after a reload.
 EntityEvents.spawned(event => {
     const { entity, level } = event;
-    if (level.isClientSide() || !entity.isLiving() || entity.isPlayer()) return;
+    if (level.isClientSide() || !entity.isLiving() || entity.isPlayer() || !entity.isMonster()) return;
 
-    // Synchronous guard: strip any null MobTrait keys saved in existing chunks before MobTraitCap.tick() runs
+    // Synchronous guard: strip null trait keys (a trait id that is no longer registered, e.g. after a failed
+    // startup registration) before MobTraitCap.tick() runs on them
     try {
         let immediateCap = getTraitCap(entity);
         if (immediateCap && immediateCap.traits && immediateCap.traits.containsKey(null)) {
@@ -508,6 +570,7 @@ EntityEvents.spawned(event => {
         let cap = getTraitCap(entity);
         let traits = getTraitMap(entity, cap);
         let changed = false;
+        let boss = isBossEntity(entity);
 
         if (cap) {
             // A. Ban Dementor + Dispell natural combo
@@ -520,13 +583,8 @@ EntityEvents.spawned(event => {
             }
 
             // B. Enforce Boss Blacklist
-            if (isBossEntity(entity)) {
-                let banned = [
-                    'l2hostility:adaptive',
-                    'l2hostility:regenerate',
-                    'l2hostility:reprint',
-                    'l2hostility:ragnarok'
-                ];
+            if (boss) {
+                let banned = ['l2hostility:adaptive', 'l2hostility:regenerate', 'l2hostility:reprint', 'l2hostility:ragnarok'];
                 for (let i = 0; i < banned.length; i++) {
                     if (traits[banned[i]] && removeTraitById(cap, entity, banned[i])) {
                         delete traits[banned[i]];
@@ -535,15 +593,17 @@ EntityEvents.spawned(event => {
                 }
             }
 
-            // C. Replace Reprint or roll natural Soft-Trait on Lv. 120+ non-boss mobs
+            // C. Replace Reprint, or roll a natural Soft-Trait ONCE on Lv. 120+ non-boss mobs
             if (traits['l2hostility:reprint']) {
                 removeTraitById(cap, entity, 'l2hostility:reprint');
                 delete traits['l2hostility:reprint'];
-                assignSoftTrait(entity, pickRandomSoftTrait());
+                assignSoftTrait(entity, pickRandomSoftTrait(), cap);
                 changed = true;
-            } else if (!isBossEntity(entity) && cap.getLevel && cap.getLevel() >= L2SOFT_CONFIG.naturalSoftTraitMinLevel) {
+            } else if (!boss && !entity.persistentData.getBoolean('radSoftRolled')
+                    && cap.getLevel && cap.getLevel() >= L2SOFT_CONFIG.naturalSoftTraitMinLevel) {
+                entity.persistentData.putBoolean('radSoftRolled', true);
                 if (!getEntitySoftTrait(entity, traits) && Math.random() < L2SOFT_CONFIG.naturalSoftTraitChance) {
-                    assignSoftTrait(entity, pickRandomSoftTrait());
+                    assignSoftTrait(entity, pickRandomSoftTrait(), cap);
                 }
             }
 
@@ -552,10 +612,14 @@ EntityEvents.spawned(event => {
             }
         }
 
-        // Ensure Plated armor bonus is initialized if mob already has Plated
+        // Re-apply modifiers that do not survive a reload
         let existingSoft = getEntitySoftTrait(entity, traits);
+        // Mobs from v3/v3.1 only have it in persistentData: add it to the trait list so it shows
+        if (existingSoft && cap && !traits[existingSoft]) addSoftTraitToCap(entity, cap, existingSoft);
         if (existingSoft === 'rad_l2soft:plated') {
             initPlatedIfNeeded(entity);
+        } else if (existingSoft === 'rad_l2soft:cornered' && entity.persistentData.getBoolean('radCorneredActive')) {
+            applyCornered(entity);
         }
     });
 });
@@ -569,6 +633,7 @@ EntityEvents.hurt(event => {
 
     let attacker = source.actual;
     let now = Number(level.time);
+    if (++hurtCounter % L2SOFT_CONFIG.pruneEveryHits === 0) pruneIdleState(now);
 
     // --------------------------------------------------------------------------
     // CASE A: Player hits a Mob
@@ -582,7 +647,7 @@ EntityEvents.hurt(event => {
         let magic = isMagicDamage(source);
         let ranged = isRangedDamage(source, attacker, entity);
         let mobUuid = String(entity.stringUuid);
-        let pairKey = String(attacker.stringUuid) + '|' + mobUuid;
+        let playerUuid = String(attacker.stringUuid);
 
         if (L2SOFT_CONFIG.debug) {
             attacker.tell(Text.of('§8[L2Soft] §7msgId=§f' + msgId + ' §7melee=§e' + melee + ' §7ranged=§a' + ranged + ' §7magic=§d' + magic + ' §7soft=§b' + (softTrait || 'none')));
@@ -610,35 +675,30 @@ EntityEvents.hurt(event => {
         }
 
         if (!softTrait) return;
+        let st = stateOf(mobUuid, now);
+        let pair = pairOf(st, playerUuid);
 
         // 1. FLASHFREEZE (Melee chill ramp — stacks Slowness I -> III + freeze ticks)
         if (softTrait === 'rad_l2soft:flashfreeze' && melee) {
             let cfg = L2SOFT_CONFIG.flashfreeze;
-            let rec = flashfreezeTracker[pairKey];
-            if (!rec || (now - rec.lastTick) > cfg.windowTicks) {
-                rec = { stacks: 1, lastTick: now };
-            } else {
-                rec.stacks = Math.min(cfg.maxStacks, rec.stacks + 1);
-                rec.lastTick = now;
-            }
-            flashfreezeTracker[pairKey] = rec;
+            pair.ffStacks = (now - pair.ffTick) > cfg.windowTicks ? 1 : Math.min(cfg.maxStacks, pair.ffStacks + 1);
+            pair.ffTick = now;
 
-            let amp = rec.stacks - 1;
+            let amp = pair.ffStacks - 1;
             attacker.potionEffects.add('minecraft:slowness', cfg.slownessDuration, amp, false, true);
             let curFreeze = attacker.getTicksFrozen ? attacker.getTicksFrozen() : 0;
             if (attacker.setTicksFrozen) {
                 attacker.setTicksFrozen(Math.min(cfg.maxFreezeTicks, curFreeze + cfg.freezeTicksPerHit));
             }
             spawnParticlesSafe(level, 'minecraft:snowflake', attacker.x, attacker.y + 1.0, attacker.z, 6, 0.3, 0.4, 0.3, 0.02);
-            sendSubtleHint(attacker, '§b❄ Flashfreeze (' + rec.stacks + '/' + cfg.maxStacks + '): §7Melee chill stacking — burst or disengage.');
+            sendSubtleHint(attacker, '§b❄ Flashfreeze (' + pair.ffStacks + '/' + cfg.maxStacks + '): §7Melee chill stacking — burst or disengage.');
         }
 
         // 2. SPINES (Direct melee hit deals capped thorns as a 3-tick bleed)
         if (softTrait === 'rad_l2soft:spines' && melee) {
             let cfg = L2SOFT_CONFIG.spines;
-            let lastSpine = spinesCooldown[pairKey] || 0;
-            if ((now - lastSpine) >= cfg.cooldownTicks) {
-                spinesCooldown[pairKey] = now;
+            if ((now - pair.spines) >= cfg.cooldownTicks) {
+                pair.spines = now;
                 let hitDmg = Number(event.damage || 4.0);
                 let totalBleed = Math.min(cfg.maxTotalDamage, Math.max(cfg.minTotalDamage, hitDmg * cfg.damageRatio));
                 let perTick = Math.round((totalBleed / cfg.bleedTicks) * 10) / 10;
@@ -662,9 +722,8 @@ EntityEvents.hurt(event => {
         // 3. SKITTISH (Ranged hit triggers brief Speed II + sideways strafe dash)
         if (softTrait === 'rad_l2soft:skittish' && ranged) {
             let cfg = L2SOFT_CONFIG.skittish;
-            let lastDash = skittishCooldown[mobUuid] || 0;
-            if ((now - lastDash) >= cfg.cooldownTicks) {
-                skittishCooldown[mobUuid] = now;
+            if ((now - st.skittish) >= cfg.cooldownTicks) {
+                st.skittish = now;
                 entity.potionEffects.add('minecraft:speed', cfg.speedDuration, cfg.speedAmp, false, true);
 
                 let dx = entity.x - attacker.x;
@@ -692,13 +751,13 @@ EntityEvents.hurt(event => {
                     if (!entity || !entity.isAlive()) return;
                     let ratio = entity.health / Math.max(1.0, entity.maxHealth);
                     if (ratio <= L2SOFT_CONFIG.plated.hpThreshold && !entity.persistentData.getBoolean('radPlatedCracked')) {
-                        removeTransientAttr(entity, $Attributes.ARMOR, ATTR_UUIDS.platedArmor);
-                        removeTransientAttr(entity, $Attributes.ARMOR_TOUGHNESS, ATTR_UUIDS.platedTough);
+                        clearAttrModifier(entity, 'minecraft:generic.armor', ATTR_IDS.platedArmor);
+                        clearAttrModifier(entity, 'minecraft:generic.armor_toughness', ATTR_IDS.platedTough);
                         entity.persistentData.putBoolean('radPlatedActive', false);
                         entity.persistentData.putBoolean('radPlatedCracked', true);
                         spawnParticlesSafe(level, 'minecraft:crit', entity.x, entity.y + 1.0, entity.z, 14, 0.4, 0.5, 0.4, 0.12);
                         level.playSound(null, entity.x, entity.y, entity.z, 'minecraft:item.shield.break', 'hostile', 0.85, 0.9);
-                        sendSubtleHint(attacker, '§7⛨ Plated: §aArmor cracked! §7Target now takes full damage.');
+                        sendSubtleHint(attacker, '§7⛨ Plated: §aArmor cracked! §7Target now takes full damage.', true);
                     } else if (ratio > L2SOFT_CONFIG.plated.hpThreshold) {
                         sendSubtleHint(attacker, '§7⛨ Plated: §7Heavy plating above 50% HP — break through to shatter it.');
                     }
@@ -713,29 +772,22 @@ EntityEvents.hurt(event => {
                 let ratio = entity.health / Math.max(1.0, entity.maxHealth);
                 if (ratio <= L2SOFT_CONFIG.cornered.hpThreshold && !entity.persistentData.getBoolean('radCorneredActive')) {
                     entity.persistentData.putBoolean('radCorneredActive', true);
-                    addTransientAttr(entity, $Attributes.MOVEMENT_SPEED, ATTR_UUIDS.corneredSpeed, 'rad_cornered_speed', L2SOFT_CONFIG.cornered.speedMultiplier, 'MULTIPLY_TOTAL');
-                    addTransientAttr(entity, $Attributes.ATTACK_DAMAGE, ATTR_UUIDS.corneredDamage, 'rad_cornered_damage', L2SOFT_CONFIG.cornered.damageMultiplier, 'MULTIPLY_TOTAL');
+                    applyCornered(entity);
                     spawnParticlesSafe(level, 'minecraft:angry_villager', entity.x, entity.y + 1.2, entity.z, 8, 0.4, 0.4, 0.4, 0.05);
                     level.playSound(null, entity.x, entity.y, entity.z, 'minecraft:entity.ravager.roar', 'hostile', 0.55, 1.35);
-                    sendSubtleHint(attacker, '§4☠ Cornered: §7Target is enraged — faster and hits harder!');
+                    sendSubtleHint(attacker, '§4☠ Cornered: §7Target is enraged — faster and hits harder!', true);
                 }
             });
         }
 
-        // 6. SKIRMISHER (Every 4th rapid hit -> disengage dash + brief self-slowed swing)
+        // 6. SKIRMISHER (Every 4th rapid hit -> disengage dash + brief self-Weakness)
         if (softTrait === 'rad_l2soft:skirmisher' && melee) {
             let cfg = L2SOFT_CONFIG.skirmisher;
-            let rec = skirmisherTracker[pairKey];
-            if (!rec || (now - rec.lastTick) > cfg.windowTicks) {
-                rec = { hits: 1, lastTick: now };
-            } else {
-                rec.hits++;
-                rec.lastTick = now;
-            }
-            skirmisherTracker[pairKey] = rec;
+            pair.skHits = (now - pair.skTick) > cfg.windowTicks ? 1 : pair.skHits + 1;
+            pair.skTick = now;
 
-            if (rec.hits >= cfg.hitsToTrigger) {
-                rec.hits = 0;
+            if (pair.skHits >= cfg.hitsToTrigger) {
+                pair.skHits = 0;
                 let dx = entity.x - attacker.x;
                 let dz = entity.z - attacker.z;
                 let dist = Math.max(0.1, Math.sqrt(dx * dx + dz * dz));
@@ -745,7 +797,7 @@ EntityEvents.hurt(event => {
                 let vz = ((dz / dist) + (dx / dist) * side) * cfg.dashStrength;
                 entity.addMotion(vx, 0.24, vz);
                 entity.hurtMarked = true;
-                entity.potionEffects.add('minecraft:mining_fatigue', cfg.selfFatigueDuration, 0, false, true);
+                entity.potionEffects.add('minecraft:weakness', cfg.selfWeaknessDuration, 0, false, true);
                 spawnParticlesSafe(level, 'minecraft:sweep_attack', entity.x, entity.y + 1.0, entity.z, 2, 0.2, 0.2, 0.2, 0.0);
                 level.playSound(null, entity.x, entity.y, entity.z, 'minecraft:entity.player.attack.sweep', 'hostile', 0.7, 1.25);
                 sendSubtleHint(attacker, '§6⚔ Skirmisher: §7Target disengaged — chase or reset your burst.');
@@ -755,9 +807,8 @@ EntityEvents.hurt(event => {
         // 7. MIRROR STEP (Marks player's spot, strikes after 1.5s if player stays put)
         if (softTrait === 'rad_l2soft:mirror_step') {
             let cfg = L2SOFT_CONFIG.mirrorStep;
-            let lastMark = mirrorStepCooldown[mobUuid] || 0;
-            if ((now - lastMark) >= cfg.cooldownTicks) {
-                mirrorStepCooldown[mobUuid] = now;
+            if ((now - st.mirror) >= cfg.cooldownTicks) {
+                st.mirror = now;
                 let mx = attacker.x;
                 let my = attacker.y;
                 let mz = attacker.z;
@@ -765,18 +816,18 @@ EntityEvents.hurt(event => {
                 // Initial telegraph ring + sound
                 spawnParticlesSafe(level, 'minecraft:dragon_breath', mx, my + 0.15, mz, 16, 0.8, 0.05, 0.8, 0.01);
                 level.playSound(null, mx, my, mz, 'minecraft:block.amethyst_block.chime', 'hostile', 0.9, 0.7);
-                sendSubtleHint(attacker, '§d✦ Mirror Step: §7Your footing is marked — move before it strikes!');
+                sendSubtleHint(attacker, '§d✦ Mirror Step: §7Your footing is marked — move before it strikes!', true);
 
                 // Mid-telegraph pulse at 0.75s
                 server.scheduleInTicks(Math.floor(cfg.delayTicks / 2), () => {
-                    if (!entity || !entity.isAlive()) return;
+                    if (!entity || !entity.isAlive() || entity.isRemoved()) return;
                     spawnParticlesSafe(level, 'minecraft:dragon_breath', mx, my + 0.2, mz, 18, 0.7, 0.1, 0.7, 0.02);
                     level.playSound(null, mx, my, mz, 'minecraft:block.amethyst_block.chime', 'hostile', 0.8, 1.2);
                 });
 
                 // Delayed strike at 1.5s
                 server.scheduleInTicks(cfg.delayTicks, () => {
-                    if (!entity || !entity.isAlive()) return;
+                    if (!entity || !entity.isAlive() || entity.isRemoved()) return;
                     spawnParticlesSafe(level, 'minecraft:explosion', mx, my + 0.5, mz, 1, 0.0, 0.0, 0.0, 0.0);
                     spawnParticlesSafe(level, 'minecraft:witch', mx, my + 0.6, mz, 20, 0.7, 0.6, 0.7, 0.08);
                     level.playSound(null, mx, my, mz, 'minecraft:entity.evoker.cast_spell', 'hostile', 0.9, 0.85);
@@ -789,8 +840,7 @@ EntityEvents.hurt(event => {
                     if (distSq <= cfg.strikeRadius * cfg.strikeRadius) {
                         let mobAtk = 6.0;
                         try {
-                            let atkInst = entity.getAttribute($Attributes.ATTACK_DAMAGE);
-                            if (atkInst) mobAtk = Number(atkInst.getValue());
+                            mobAtk = Number(entity.getAttributeTotalValue('minecraft:generic.attack_damage'));
                         } catch (e) {}
                         let strikeDmg = Math.min(cfg.maxDamage, cfg.baseDamage + mobAtk * cfg.attackScale);
                         try {
@@ -802,20 +852,15 @@ EntityEvents.hurt(event => {
                 });
             }
         }
-        // 8. ARCANE DAMPENER (Caster soft-counter: 3 rapid magic hits trigger brief Weakness I)
+
+        // 8. ARCANE DAMPENER (Caster soft-counter: 3 rapid magic hits give the caster brief Weakness I)
         if (softTrait === 'rad_l2soft:arcane_dampener' && magic) {
             let cfg = L2SOFT_CONFIG.arcaneDampener;
-            let rec = arcaneTracker[pairKey];
-            if (!rec || (now - rec.lastTick) > cfg.windowTicks) {
-                rec = { hits: 1, lastTick: now };
-            } else {
-                rec.hits++;
-                rec.lastTick = now;
-            }
-            arcaneTracker[pairKey] = rec;
+            pair.arcHits = (now - pair.arcTick) > cfg.windowTicks ? 1 : pair.arcHits + 1;
+            pair.arcTick = now;
 
-            if (rec.hits >= cfg.hitsToTrigger) {
-                rec.hits = 0;
+            if (pair.arcHits >= cfg.hitsToTrigger) {
+                pair.arcHits = 0;
                 attacker.potionEffects.add('minecraft:weakness', cfg.weaknessDuration, 0, false, true);
                 spawnParticlesSafe(level, 'minecraft:witch', entity.x, entity.y + 1.0, entity.z, 10, 0.35, 0.4, 0.35, 0.05);
                 level.playSound(null, entity.x, entity.y, entity.z, 'minecraft:block.enchantment_table.use', 'hostile', 0.65, 0.7);
@@ -838,19 +883,11 @@ EntityEvents.hurt(event => {
     }
 });
 
-// Cleanup trackers on mob death
+// Cleanup on mob death: O(1) (state is keyed by the mob)
 EntityEvents.death(event => {
     const { entity } = event;
     if (!entity || entity.isPlayer()) return;
-    let mobUuid = String(entity.stringUuid);
-    let suffix = '|' + mobUuid;
-
-    delete skittishCooldown[mobUuid];
-    delete mirrorStepCooldown[mobUuid];
-    Object.keys(flashfreezeTracker).forEach(k => { if (k.endsWith(suffix)) delete flashfreezeTracker[k]; });
-    Object.keys(spinesCooldown).forEach(k => { if (k.endsWith(suffix)) delete spinesCooldown[k]; });
-    Object.keys(skirmisherTracker).forEach(k => { if (k.endsWith(suffix)) delete skirmisherTracker[k]; });
-    Object.keys(arcaneTracker).forEach(k => { if (k.endsWith(suffix)) delete arcaneTracker[k]; });
+    delete mobState[String(entity.stringUuid)];
 });
 
 // ==============================================================================
@@ -867,8 +904,9 @@ ServerEvents.commandRegistry(event => {
         zombie.health = maxHp;
         zombie.customName = Text.of(SOFT_TRAIT_LABELS[traitId] || traitId);
         zombie.customNameVisible = true;
-        assignSoftTrait(zombie, traitId);
         zombie.spawn();
+        // the L2Hostility capability exists once the mob is in the world
+        assignSoftTrait(zombie, traitId, getTraitCap(zombie));
         player.tell(Text.of('§a[L2Soft] §7Spawned ' + maxHp + ' HP dummy with ' + (SOFT_TRAIT_LABELS[traitId] || traitId)));
     }
 

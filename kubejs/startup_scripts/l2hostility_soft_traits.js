@@ -1,26 +1,31 @@
 // priority: 10
 // RAD 3 — L2Hostility Curated 8 Soft-Traits Registration (v3.2 — Forge 1.20.1 / KubeJS 6)
-// Fixed: L2Hostility's TraitBuilder.color() expects a ChatFormatting enum name (0-21), not an RGB hex int.
+// Registers the 8 soft traits so they show in L2Hostility's trait list above the mob.
+// The behaviour lives in server_scripts/l2hostility_soft_counters.js, which adds the trait to the mob's list.
+// .color() takes a Minecraft text colour NAME (black, dark_blue, dark_green, dark_aqua, dark_red, dark_purple,
+// gold, gray, dark_gray, blue, green, aqua, red, light_purple, yellow, white), not a hex number.
 
 console.info('[RAD3 L2Soft] Loading Curated 8 Soft-Trait definitions (v3.2)...');
 
-    StartupEvents.registry('l2hostility:trait', event => {
-        // 1. Flashfreeze (Melee Soft-Counter)
-        event.create('rad_l2soft:flashfreeze');
-        // 2. Spines (Melee Sustain/Burst Soft-Counter)
-        event.create('rad_l2soft:spines');
-        // 3. Skittish (Ranged Soft-Counter)
-        event.create('rad_l2soft:skittish');
-        // 4. Plated (Front-Loaded Armor Soft-Counter)
-        event.create('rad_l2soft:plated');
-        // 5. Cornered (Low-HP Berserk Soft-Counter)
-        event.create('rad_l2soft:cornered');
-        // 6. Skirmisher (Anti-Tunnel-Vision Soft-Counter)
-        event.create('rad_l2soft:skirmisher');
-        // 7. Mirror Step (Positioning / Telegraph Soft-Counter)
-        event.create('rad_l2soft:mirror_step');
-        // 8. Arcane Dampener (Caster Soft-Counter)
-        event.create('rad_l2soft:arcane_dampener');
+const RAD_SOFT_TRAITS = [
+    // [id, colour, display name]
+    ['flashfreeze', 'aqua', 'Flashfreeze'],      // melee chill ramp
+    ['spines', 'dark_red', 'Spines'],            // capped thorns bleed
+    ['skittish', 'green', 'Skittish'],           // ranged-hit strafe dash
+    ['plated', 'gray', 'Plated'],                // armor above 50% HP
+    ['cornered', 'red', 'Cornered'],             // enrage below 35% HP
+    ['skirmisher', 'gold', 'Skirmisher'],        // disengage every 4th hit
+    ['mirror_step', 'light_purple', 'Mirror Step'], // telegraphed delayed strike
+    ['arcane_dampener', 'dark_purple', 'Arcane Dampener'] // rapid-cast weakness
+];
 
-        console.info('[RAD3 L2Soft] Registered 8 curated L2Hostility soft-traits.');
+try {
+    StartupEvents.registry('l2hostility:trait', event => {
+        RAD_SOFT_TRAITS.forEach(t => {
+            event.create('rad_l2soft:' + t[0]).color(t[1]).displayName(t[2]);
+        });
+        console.info('[RAD3 L2Soft] Registered ' + RAD_SOFT_TRAITS.length + ' curated L2Hostility soft-traits.');
     });
+} catch (err) {
+    console.warn('[RAD3 L2Soft] L2Hostility trait registry hook unavailable; soft traits work but are not displayed: ' + err);
+}
