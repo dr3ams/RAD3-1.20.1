@@ -362,88 +362,6 @@
 				weekday: 1
 				weekly: 0b
 			}
-			icon: {
-				Count: 1
-				id: "relics:magma_walker"
-				tag: {
-					Damage: 0
-					abilities: {
-						pace: {
-							stats: {
-								time: 34.16861d
-							}
-						}
-					}
-				}
-			}
-			id: "03A1DDD2943E57B1"
-			rewards: [{
-				exclude_from_claim_all: true
-				id: "32029B085494C4AF"
-				table_id: 7657823403366900616L
-				type: "random"
-			}]
-			tasks: [
-				{
-					consume_items: true
-					disable_toast: true
-					extraquests_options: {
-						aggregation: "AUTO"
-						duration: 600L
-						minimum_contribution: 0L
-						reset_damage: 0b
-						reset_death: 1b
-						reset_logout: 0b
-						shared: 0b
-						timer_enabled: 0b
-						timer_start: "FIRST_PROGRESS"
-					}
-					id: "41CC8E3C3158575B"
-					item: {
-						Count: 1
-						ForgeCaps: {
-							"dungeons_libraries:built_in_enchantments": {
-								BuiltInEnchantments: [ ]
-							}
-						}
-						id: "kubejs:diamond_coin"
-					}
-					type: "item"
-				}
-				{
-					extraquests_options: {
-						aggregation: "AUTO"
-						duration: 600L
-						minimum_contribution: 0L
-						reset_damage: 0b
-						reset_death: 1b
-						reset_logout: 0b
-						shared: 0b
-						timer_enabled: 0b
-						timer_start: "FIRST_PROGRESS"
-					}
-					id: "099B113AE2427FBB"
-					points: false
-					type: "xp"
-					value: 1L
-				}
-			]
-			title: "Diamond Coin -> Relics Crate"
-			x: 8.0d
-			y: -7.0d
-		}
-		{
-			can_repeat: true
-			disable_toast: true
-			extraquests_calendar: {
-				active_quests: 3
-				enabled: 0b
-				pool: ""
-				reset_time: "06:00"
-				timezone: "UTC"
-				weekday: 1
-				weekly: 0b
-			}
 			icon: "artifacts:mimic_spawn_egg"
 			id: "7A6654B7CF68E559"
 			rewards: [{
@@ -2169,6 +2087,11 @@
 			}
 			icon_scale: 0.7d
 			id: "03881C5139D55E19"
+			rewards: [{
+				id: "3EF28242E60DDDE8"
+				item: "kubejs:key_magic"
+				type: "item"
+			}]
 			shape: "gear"
 			size: 1.2d
 			subtitle: "The &bCloud Vault&r is a secure, cross-dimensional storage solution for all your currency."

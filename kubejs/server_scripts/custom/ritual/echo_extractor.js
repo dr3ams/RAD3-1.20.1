@@ -112,7 +112,7 @@ const TOME_LOOT_POOLS = {
     abyssal: ["minecraft:glow_ink_sac", "aquaculture:neptunium_nugget", "ars_nouveau:wilden_tribute", "simplyswords:runic_tablet", "apotheosis:sigil_of_socketing"],
     mechanical: ["embers:raw_silver", "embers:raw_lead", "embers:archaic_brick", "embers:winding_gears", "embers:dawnstone_ingot"],
     celestial: ["minecraft:ender_pearl", "hmag:soul_powder", "kubejs:gem_shard_great", "apotheosis:infused_coin", "minecraft:shulker_shell"],
-    fungal: ["minecraft:mycelium", "ars_nouveau:magebloom", "minecraft:mooshroom_spawn_egg", "aether_redux:blighted_spores", "relics:spore_sack"],
+    fungal: ["minecraft:mycelium", "ars_nouveau:magebloom", "minecraft:mooshroom_spawn_egg", "aether_redux:blighted_spores"],
     forgotten: ["minecraft:book", "minecraft:experience_bottle", "ars_nouveau:blank_parchment", "ars_nouveau:spell_parchment", "kubejs:scroll_exp_great"],
     glacial: ["minecraft:packed_ice", "minecraft:blue_ice", "ars_nouveau:water_essence", "apotheosis:common_material", "celestial_core:treasure_fragment"],
     gilded: ["minecraft:raw_gold", "minecraft:gold_block", "ars_nouveau:abjuration_essence", "celestial_core:broken_totem", "l2complements:life_essence"],

@@ -838,69 +838,6 @@
 			y: 3.5d
 		}
 		{
-			dependencies: ["033105F673C5EF80"]
-			description: [
-				"&6Collectibles&r drop very very rare when you mine specific blocks, open dungeon chests or brush suspicious blocks. If you complete one set of collectibles, craft a &5loot bag&r with it and use it, as a reward you will receive very valuable items and xp!"
-				"{image:rad3:textures/misc/q-b-collect.png width:130 height:150 align:1}"
-			]
-			extraquests_calendar: {
-				active_quests: 3
-				enabled: 0b
-				pool: ""
-				reset_time: "06:00"
-				timezone: "UTC"
-				weekday: 1
-				weekly: 0b
-			}
-			id: "14A5A832247630AC"
-			subtitle: "Collect enough collectibles and craft a Lootbag!"
-			tasks: [
-				{
-					extraquests_options: {
-						aggregation: "AUTO"
-						duration: 600L
-						minimum_contribution: 0L
-						reset_damage: 0b
-						reset_death: 1b
-						reset_logout: 0b
-						shared: 0b
-						timer_enabled: 0b
-						timer_start: "FIRST_PROGRESS"
-					}
-					id: "4AD54254921FCE59"
-					item: {
-						Count: 1
-						id: "itemfilters:tag"
-						tag: {
-							value: "forge:collectibles"
-						}
-					}
-					title: "Any #forge:collectibles"
-					type: "item"
-				}
-				{
-					advancement: "collectibles:lootbag"
-					criterion: ""
-					extraquests_options: {
-						aggregation: "AUTO"
-						duration: 600L
-						minimum_contribution: 0L
-						reset_damage: 0b
-						reset_death: 1b
-						reset_logout: 0b
-						shared: 0b
-						timer_enabled: 0b
-						timer_start: "FIRST_PROGRESS"
-					}
-					id: "0040310D1F7F1059"
-					type: "advancement"
-				}
-			]
-			title: "Collectibles"
-			x: -2.0d
-			y: 2.0d
-		}
-		{
 			dependencies: ["35A027D4B827463C"]
 			description: [
 				"You will face a lot of new enemies and bosses. Can you defeat them all?"

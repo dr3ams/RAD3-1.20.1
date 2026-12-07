@@ -139,6 +139,15 @@
 				"There are couple of new mechanics that this pack employs, descriptions of which you will find following this quest."
 				"You can always come back here to read them again."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:mark"
 			id: "56127AAF761DC8DA"
 			rewards: [{
@@ -152,6 +161,17 @@
 			size: 2.0d
 			tasks: [{
 				dimension: "minecraft:overworld"
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "671AFBD1F93D2FE9"
 				type: "dimension"
 			}]
@@ -178,6 +198,15 @@
 				""
 				""
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "simplehats:pighead"
@@ -190,6 +219,17 @@
 				xp: 5
 			}]
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "4C371DDFD42B66C2"
 				title: "New Piglins Behavior"
 				type: "checkmark"
@@ -204,6 +244,15 @@
 				""
 				"You can access &9curio slots&r from a button in your inventory near your character model, or by pressing ALT+E."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "nameless_trinkets:mysterious_trinket"
@@ -217,6 +266,17 @@
 				type: "item"
 			}]
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "0904DC2D17454C24"
 				title: "Trinkets and curious"
 				type: "checkmark"
@@ -238,6 +298,15 @@
 				"Blocking will now open a small time window where the attack will also stun the target."
 				"Parrying cannot be breached by an axe and blocks all damage including fall damage."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:shield"
 			id: "3E19A4FC23E03CEA"
 			rewards: [{
@@ -246,6 +315,17 @@
 				xp: 5
 			}]
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "7359369816509D95"
 				item: {
 					Count: 1
@@ -275,6 +355,15 @@
 				""
 				"- Finally &6to collect any reward simply click on in it&r in the above Rewards box, as you can above, to get a torch for some light as you get going."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "ftbquests:book"
 			id: "18CBF0FC77FABE29"
 			rewards: [{
@@ -284,6 +373,17 @@
 			}]
 			size: 1.0d
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "4937242851A973EA"
 				title: "Quests"
 				type: "checkmark"
@@ -307,9 +407,29 @@
 				""
 				"There are &eenchantments&r for your armor to improve the distance, speed, and cooldown of your rolls."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "ars_nouveau:glyph_leap"
 			id: "21AD84D45795E334"
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "78431B9BB94D27BB"
 				title: "Combat Roll"
 				type: "checkmark"
@@ -331,6 +451,15 @@
 				""
 				"Check each &aEtching&r in JEI to see how to acquire it. Wearing the &l&5Catastrophe Scroll&r&r also allows you to use powerful cursed curios."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "celestial_artifacts:catastrophe_scroll"
 			id: "3BC63DBDCE08EDBB"
 			optional: true
@@ -342,26 +471,81 @@
 			subtitle: "Challenge Mode"
 			tasks: [
 				{
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "369E6D1DC3B0D8A7"
 					title: "Are you sure?"
 					type: "checkmark"
 				}
 				{
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "226D416F79F9C139"
 					title: "Are you absolutely sure?"
 					type: "checkmark"
 				}
 				{
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "22A9115D86C8D8A8"
 					title: "Are you 100% certain you want this scroll?"
 					type: "checkmark"
 				}
 				{
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "56BA7C49AA12F206"
 					title: "The Catastrophe Scroll cannot be removed!"
 					type: "checkmark"
 				}
 				{
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "38BB179D3890CEA5"
 					title: "Alright but don't come cryin' to me."
 					type: "checkmark"
@@ -379,6 +563,15 @@
 				"&n&6For healing options see quest&r&r"
 				"{ \"text\": \"Healing Sources\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"2AF1B6A89DD4F4C2\" } } "
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:heart"
 			id: "0B3E19BB0E6C5069"
 			rewards: [{
@@ -395,6 +588,17 @@
 			size: 1.5d
 			subtitle: "Why am I not regenerating?"
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "06905F4501293C1E"
 				stat: "minecraft:damage_taken"
 				type: "stat"
@@ -411,6 +615,15 @@
 				""
 				"Monster spawners also burn out after spawning 20 mobs. This can be used to your advantage in a dungeon, but it also means that spawner farms won't last long."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "minecraft:spawner"
 			id: "69BBE7810BD594BA"
 			rewards: [{
@@ -421,6 +634,17 @@
 			}]
 			subtitle: "Why can't I break spawners?"
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				icon: "minecraft:spawner"
 				id: "76F02C0C5780D97D"
 				observe_type: 0
@@ -442,10 +666,30 @@
 				""
 				"Don't expect a quick win with beds; the &5Dragon&r is now immune to explosion-based \"cheese\" tactics. You must fight it fairly while dealing with lightning bolts, respawning crystals, and aggressive Endermen. If you try to stay out of reach using flight, be prepared for the Dragon's anti-flying counter-attacks."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "minecraft:dragon_egg"
 			id: "552109E874C66707"
 			subtitle: "&oThe beast you once knew has evolved. The End is no longer a simple execution; it is a war zone.&r"
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "0DDBA1BEB38B706E"
 				title: "Savage Ender Dragon"
 				type: "checkmark"
@@ -488,6 +732,15 @@
 				""
 				"Any item with regeneration effect (search in JEI)"
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "roughtweaks:medkit"
@@ -509,6 +762,17 @@
 			}]
 			subtitle: "How am I supposed to heal?"
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "49AE6FB3C054A2BE"
 				item: {
 					Count: 1
@@ -653,6 +917,15 @@
 		{
 			dependencies: ["2AF1B6A89DD4F4C2"]
 			description: ["If you have &n7 or more&r &chearts&r, damage that would have originally killed you in one hit will now leave you with half a &cheart&r! This allows you a chance to react to what would have been a lethal blow!"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:heart-half"
 			id: "142333754FEA48BB"
 			rewards: [{
@@ -662,6 +935,17 @@
 			}]
 			subtitle: "Why did I say \"oof\" and not die?"
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "06F7F1ACB96815CF"
 				title: "Second Chance"
 				type: "checkmark"
@@ -686,10 +970,30 @@
 				""
 				"There are many more maneuvers you can do provided by &2&lParcool&r&r if you bind their keys in Settings!"
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:dodge"
 			id: "219C6641A038984F"
 			size: 1.5d
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "63E81347BD43263A"
 				title: "Parcool"
 				type: "checkmark"
@@ -712,6 +1016,15 @@
 				""
 				"• &9To bookmark a recipe &r(&ofor easier crafting later, will also save in a menu on the left side of the inventory screen&r): &6Hover over the item + A&r."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "000000000000009B"
 			rewards: [{
 				id: "000000000000035C"
@@ -720,6 +1033,17 @@
 			}]
 			subtitle: "In-game item and recipe browser"
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				icon: "itemfilters:not"
 				id: "000000000000009C"
 				title: "Just Enough Items"
@@ -731,11 +1055,31 @@
 		}
 		{
 			dependencies: ["18CBF0FC77FABE29"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:help"
 			id: "759565BD4CB7872D"
 			size: 0.5d
 			subtitle: "They contain useful info that may help you during your playthrough."
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "55399A3A9CF095CE"
 				type: "checkmark"
 			}]
@@ -755,12 +1099,32 @@
 				""
 				"https://github.com/dr3ams/RAD3-1.20.1"
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:caution"
 			id: "2A9DC8C72AD9AED0"
 			shape: "circle"
 			size: 0.5d
 			subtitle: "Understand and forgive"
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "5CCB77F4EFDC3569"
 				type: "checkmark"
 			}]
@@ -778,9 +1142,29 @@
 				""
 				"If playing on a server you can also forceload a chunk by clicking on already claiming chunk and choosing '&9Forceload selected&r'"
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:lock"
 			id: "1539FF1BB1B405C9"
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "7422BA6FEAA82318"
 				type: "checkmark"
 			}]
@@ -802,9 +1186,29 @@
 				""
 				"Parties are related to chunk claiming and player's permission inside claimed chunks."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:star"
 			id: "750C1B65255EB146"
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "5631A0CD11BC7726"
 				title: "Team"
 				type: "checkmark"
@@ -864,9 +1268,29 @@
 				"&5⭐ Tripwire Hook&r"
 				"- Can hold tools when you shift click on one"
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "supplementaries:cog_block"
 			id: "68E94396D20366E4"
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "125A6F326A10264B"
 				title: "Tweaks to many existing blocks"
 				type: "checkmark"
@@ -889,6 +1313,15 @@
 				""
 				"Nullscape boosts the End's height to 384 blocks, introduces a new terrain system based around materials science. Essentially, different regions of the End - on very large scales - have different properties and a different 'feel' to allow for almost infinite variation in terrain shapes. From sponge-like porous terrain to stretched alien landscapes to stacked rounded islands, you'll find new and interesting terrain no matter how far you go."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "minecraft:end_crystal"
 			id: "2620A08E1295B3A3"
 			rewards: [{
@@ -899,6 +1332,17 @@
 			subtitle: "Mods: YUNG's Better End Island, Nullscape"
 			tasks: [{
 				dimension: "minecraft:the_end"
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "2D5F4D54C3C6EDF1"
 				type: "dimension"
 			}]
@@ -933,6 +1377,15 @@
 				""
 				"These thresholds are unlocked by having certain amount of points or filling full categories."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "collectorsalbum:album"
 			id: "2D02F0E1C3DFBCA5"
 			rewards: [
@@ -949,6 +1402,17 @@
 			]
 			subtitle: "900 new collectible cards in varying rarities which can enhance your character as you fill your collector's album."
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "49C0DAC041186E10"
 				item: {
 					Count: 1
@@ -970,6 +1434,15 @@
 				""
 				"These ones are free. You'll have to craft the rest yourself. Or save these and use Books of Reprint to copy them."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "minecraft:iron_pickaxe"
@@ -1015,6 +1488,17 @@
 			]
 			subtitle: "How do I vein mine?"
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "201B9386F21FA94B"
 				item: "minecraft:anvil"
 				type: "item"
@@ -1040,6 +1524,15 @@
 				""
 				"You can path to other classes later if you think it is worth it."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:levelup"
 			id: "1A6295743A494017"
 			rewards: [
@@ -1058,6 +1551,17 @@
 			size: 1.5d
 			subtitle: "&o&7Your character's journey to greatness is paved with countless paths!&r &r"
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "58E1F9E81EF9C964"
 				title: "Passive Skill Tree"
 				type: "checkmark"
@@ -1085,6 +1589,15 @@
 				""
 				"There are also 2 items which can be used to return to your spawn point, the &eHomeward Bone&r and the &cCoiled Sword Fragment&r."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "bonfires:coiled_sword"
@@ -1117,6 +1630,17 @@
 			subtitle: "are lit."
 			tasks: [
 				{
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "78309EA551E2B13F"
 					item: {
 						Count: 1
@@ -1129,6 +1653,17 @@
 					type: "item"
 				}
 				{
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "522AB8B18DE4E780"
 					item: {
 						Count: 1
@@ -1145,6 +1680,17 @@
 					type: "item"
 				}
 				{
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "7F3DDE4DB4722FAA"
 					item: "bonfires:ash_bone_pile"
 					type: "item"
@@ -1164,9 +1710,29 @@
 				"For detailed information"
 				"{ \"text\": \"Go to The Market chapter\", \"underlined\": \"true\", \"clickEvent\": { \"action\": \"change_page\", \"value\": \"3FC568997D0D4672\" } }"
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:gold_coin"
 			id: "071ACC337ED11C6A"
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "2DDBD686B0936A3D"
 				title: "The Market"
 				type: "checkmark"
@@ -1181,10 +1747,30 @@
 				""
 				"To get started, find a &6Bounty Board&r in a village. Simply right-click the board to see available contracts. Take a bounty into your inventory, fulfill the requirements, and return it to the board to claim your prize!"
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "bountiful:bountyboard"
 			id: "7F7B6EFF4B5F2CB4"
 			subtitle: "&oLooking for work? The local villagers have more tasks than they can handle.&r"
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "435FE5AFBC11629C"
 				title: "Tasks"
 				type: "checkmark"
@@ -1208,6 +1794,15 @@
 				""
 				"...and later, you can ride a &dDRAGON&r!"
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "minecraft:saddle"
 			id: "20B31C51C3CEFBF8"
 			rewards: [
@@ -1225,6 +1820,17 @@
 			]
 			subtitle: "Horsin'"
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "2DF9BC37C97DF64E"
 				item: "minecraft:saddle"
 				type: "item"
@@ -1244,6 +1850,15 @@
 				""
 				"They can also come in the form of barrels and shulker boxes in some structures."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "7373F83ECF99AC4D"
 			rewards: [{
 				count: 2
@@ -1254,6 +1869,17 @@
 			tasks: [{
 				advancement: "lootr:1chest"
 				criterion: ""
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "724EE7C1475E4DA0"
 				title: "Discover a Lootr Chest"
 				type: "advancement"
@@ -1265,43 +1891,19 @@
 		{
 			dependencies: ["0B3E19BB0E6C5069"]
 			description: [
-				"You can increase the amount of your &chealth&r by gaining &2experience levels&r. Your bonus &chearts&r return to 0 when you &0die&r."
-				""
-				"The number of &cextra hearts&r you get is ONLY affected by the MAXIMUM LEVEL that you have been since you last died. If you store or use your &2experience&r, you won't lose hearts. But you &nwon't gain&r any additional &chearts&r until you go over your previous maximum again."
-			]
-			icon: "levelhearts:heart_container"
-			id: "4F332C345BD6224E"
-			rewards: [
-				{
-					count: 3
-					id: "0FC5F677DAEDABA5"
-					item: "farmersdelight:melon_juice"
-					type: "item"
-				}
-				{
-					id: "7892F04A53F658C8"
-					type: "xp"
-					xp: 10
-				}
-			]
-			subtitle: "Why do I only have 6 hearts?"
-			tasks: [{
-				id: "1196CA52F0E0CD3F"
-				stat: "minecraft:mob_kills"
-				type: "stat"
-				value: 5
-			}]
-			title: "Levels for Hearts"
-			x: -0.5d
-			y: -2.0d
-		}
-		{
-			dependencies: ["4F332C345BD6224E"]
-			description: [
 				"After your normal &4health bar&r, you have a few &6hearts of absorbtion&r. That is your shield. After taking &cdamage,&r spend some time out of combat, and it will &5regenerate&r for free. When you run out of shield, retreat! Heal up, then get back in the fight."
 				""
 				"These &6power tokens&r you can find as mob drops and loot can be used to craft &6Shield Power&r. It gives a temporary boost to your shield, and &nincreases your max shield by one&r. But it goes away if you die. So save your copper and &bdiamonds&r by not dying!"
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "6862B0C62956C1DA"
 			rewards: [{
 				id: "5C1868F7AB4F096A"
@@ -1310,6 +1912,17 @@
 			}]
 			subtitle: "What are these tokens I keep getting?"
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "75D783DCF2CC151D"
 				item: "shieldinghealth:power_token"
 				type: "item"
@@ -1343,6 +1956,15 @@
 				""
 				"While the bonuses produced by indigestion may feel bad, they can be refed to recover part of the magic of the digested books, or made into Wyrmutagen. This substance will let you modify the stats of your Wyrm's offsprings to a much better degree, if you can make enough of it."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "35EA73868124C4C6"
 			rewards: [{
 				id: "4E44BA42DB836E41"
@@ -1350,6 +1972,17 @@
 				xp: 10
 			}]
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "6589A07A987BBAA6"
 				item: "bookwyrms:analyzer"
 				type: "item"
@@ -1376,6 +2009,15 @@
 				"- disenchanting or copying enchantments"
 				"- quests exchanges"
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "3B713701E442645A"
 			rewards: [{
 				id: "4AD7AE1B7D4DE78B"
@@ -1383,6 +2025,17 @@
 				type: "item"
 			}]
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "60136C7FD29FD18D"
 				points: false
 				type: "xp"
@@ -1401,6 +2054,15 @@
 				""
 				"&o&8There's also a rumor about the other type of statue with a pair of horns, and his suspicious bargains in exchange for money. They say he can be found rarely in the village, or underground, or even nether.&r&r"
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "ftbquests:custom_icon"
@@ -1418,11 +2080,33 @@
 			shape: "circle"
 			tasks: [
 				{
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "27BCABF1DF05A1A8"
 					item: "paraglider:spirit_orb"
 					type: "item"
 				}
 				{
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "0E9371997794601F"
 					item: "paraglider:stamina_vessel"
 					type: "item"
@@ -1443,6 +2127,15 @@
 				"- &2Scrolls of Knowledge&r can store all your experience at once. However, not only do they require a grave soul, but they're also single-use. You can't store anything less than the full amount either. I don't recommend this one."
 				"- The &2Experience Pump Upgrade&r works with a Tank Upgrade inside a backpack. It's easy to control, but the storage is limited by the storage space in the backpack. Using a higher tier backpack and stack upgrades can increase the storage size. Ultimately, I like this one the best."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "xpbook:xp_tome"
@@ -1455,6 +2148,17 @@
 				type: "item"
 			}]
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "67EEF414A902A371"
 				item: {
 					Count: 1
@@ -1499,6 +2203,15 @@
 				""
 				"&o&8Old, previously generated chunks won't have updated loot! Seek out fresh lands to find the new treasures your rank provides.&r&r"
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "ftbquests:custom_icon"
@@ -1510,11 +2223,33 @@
 			subtitle: "The world grows with you."
 			tasks: [
 				{
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "0484C0E6D0E877D5"
 					type: "checkmark"
 				}
 				{
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "155BD0314BC83E77"
 					item: {
 						Count: 1
@@ -1615,96 +2350,6 @@
 					title: "After killing Wither"
 					type: "item"
 				}
-				{
-					disable_toast: true
-					id: "47F308D226A388F1"
-					item: {
-						Count: 1
-						id: "itemfilters:or"
-						tag: {
-							items: [
-								{
-									Count: 1b
-									id: "kubejs:scroll_exp_great"
-								}
-								{
-									Count: 1b
-									id: "apotheotic_additions:infused_coin"
-								}
-								{
-									Count: 1b
-									id: "apotheosis:sigil_of_enhancement"
-								}
-								{
-									Count: 1b
-									id: "embers:lead_crystal_seed"
-								}
-								{
-									Count: 1b
-									id: "kubejs:gemcutters_pouch_greater"
-								}
-								{
-									Count: 1b
-									id: "apotheosis:prismatic_web"
-								}
-								{
-									Count: 1b
-									id: "relics:relic_experience_bottle"
-								}
-								{
-									Count: 1b
-									id: "kubejs:gem_shard_great"
-								}
-								{
-									Count: 1b
-									id: "minecraft:golden_apple"
-								}
-								{
-									Count: 1b
-									id: "hmag:tiny_netherite_scrap"
-								}
-								{
-									Count: 1b
-									id: "apotheosis:boss_summoner"
-								}
-								{
-									Count: 1b
-									id: "embers:silver_crystal_seed"
-								}
-								{
-									Count: 1b
-									id: "apotheosis:rare_material"
-								}
-								{
-									Count: 1b
-									id: "apotheosis:epic_material"
-								}
-								{
-									Count: 1b
-									id: "kubejs:reagent_box"
-								}
-								{
-									Count: 1b
-									id: "apotheosis:warden_tendril"
-								}
-								{
-									Count: 1b
-									id: "minecraft:echo_shard"
-								}
-								{
-									Count: 1b
-									id: "hmag:netherite_nugget"
-								}
-								{
-									Count: 1b
-									id: "uniqueaccessories:accessory_box"
-								}
-							]
-						}
-					}
-					title: "After reaching Undergarden dimension"
-					type: "item"
-				}
 			]
 			title: "Progression Milestones"
 			x: 0.0d
@@ -1726,10 +2371,30 @@
 				""
 				"&7➜ Visit the &6Not Enough Food&7 chapter to learn more and discover which dishes push you into each tier."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "minecraft:cake"
 			id: "09338EFFEC3C6175"
 			subtitle: "&6&lRAD3 has a custom Hunger Overhaul"
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "64212546FA630DC6"
 				title: "Hunger Overhaul"
 				type: "checkmark"
@@ -1760,6 +2425,15 @@
 				"Furthermore, you can &6Limit Break&r an item to add 1 extra upgrade slot to the piece of equipment."
 				"To &6Limit Break&r an item, you will need 2 of the same item both with all gear upgrade slots filled and &eProficiency 100&r then combine both in an anvil."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "embers:winding_gears"
 			id: "2CCC9B49FB41B319"
 			rewards: [{
@@ -1768,6 +2442,17 @@
 				xp: 5
 			}]
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "5FC5F34BE8349737"
 				title: "Gear Upgrades"
 				type: "checkmark"

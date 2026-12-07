@@ -207,8 +207,6 @@ const removals = [
   "apotheotic_additions:terra_shelf",
   "regions_unexplored:raw_redstone_block",
   "regions_unexplored:ash",
-  "levelhearts:heart_piece",
-  "levelhearts:heart_container",
   "dimdungeons:item_portal_key",
   "dimdungeons:item_blank_build_key",
   "naturesaura:rf_converter",

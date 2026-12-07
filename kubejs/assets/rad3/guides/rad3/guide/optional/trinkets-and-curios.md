@@ -23,7 +23,7 @@ Curios can be:
 - Received as questbook rewards
 - Purchased from the Market using quest coins
 
-Relics, Nameless Trinkets, Artifacts, and Unique Accessories are the main curio-providing mods in the pack. Each has a different rarity distribution and thematic focus.
+Nameless Trinkets, Artifacts, and Unique Accessories are the main curio-providing mods in the pack. Each has a different rarity distribution and thematic focus.
 
 ## Cursed curios
 
