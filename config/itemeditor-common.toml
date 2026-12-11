@@ -1,0 +1,17 @@
+
+[editor]
+	#Turns the /itemeditor command, the keybind and the editor packets on or off.
+	enabled = true
+	#Only allow the editor in creative mode. Operator level 2 is always required.
+	creative_only = true
+	#Largest absolute amount a single modifier may have. Larger values are clamped.
+	#Range: 0.0 ~ 1000000.0
+	max_amount = 1024.0
+	#Attributes that cannot be added, for example "minecraft:generic.max_health".
+	attribute_blacklist = []
+	#Write one log line per Apply: player, item and the new modifiers.
+	log_edits = true
+	#Highest enchantment level the editor may set. Vanilla stores levels up to 255.
+	#Range: 1 ~ 255
+	max_enchant_level = 255
+

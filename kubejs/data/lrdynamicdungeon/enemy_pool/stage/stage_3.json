@@ -2,52 +2,42 @@
   "ground": [
     [
       ["minecraft:stray", 1, 0, 1, {"HandItems":[{"id":"minecraft:iron_sword","Count":1}]}],
-	  ["minecraft:stray", 1, 0, 1, {"HandItems":[{"id":"minecraft:iron_sword","Count":1}]}],
 	  ["minecraft:stray", 1, 0, 1, {"HandItems":[{"id":"minecraft:bow","Count":1}]}],
-      ["minecraft:stray", 0, 0, 0, {"HandItems":[{"id":"minecraft:bow","Count":1}]}]
     ],
     [
 	  ["ntrials:bogged", 1, 0, 0],
-	  ["ntrials:bogged", 0, 0, 0],
-	  ["ntrials:bogged", 0, 0, 1]
+	  ["ntrials:bogged", 0, 0, 0]
     ],
     [
-      ["minecraft:skeleton", 1, 0, 0, {"HandItems":[{"id":"minecraft:bow","Count":1}]}],
-      ["minecraft:skeleton", 0, 0, 1, {"HandItems":[{"id":"minecraft:bow","Count":1}]}],
+      ["minecraft:skeleton", 1, 0, 0, {"HandItems":[{"id":"minecraft:bow","Count":1}]}]
 	  ["hmag:skeleton_girl", 0, 0, 0]
     ],
 	[
-      ["quark:forgotten", 1, 0, 0],
-      ["quark:forgotten", 0, 0, 1]
+      ["quark:forgotten", 1, 0, 0]
     ],
     [
       ["graveyard:acolyte", 1, 0, 1],
-      ["graveyard:revenant", 0, 0, 1],
-      ["graveyard:revenant", 1, 0, 1]
+      ["graveyard:revenant", 0, 0, 1]
     ],
     [
       ["cataclysm:deepling", 1, 0, 0],
       ["landsoficaria:ender_jellyfish", 0, 1, 0],
-	  ["landsoficaria:ender_jellyfish", 0, 1, 1]
     ]
   ],
   "flying": [
     [
       ["graveyard:reaper", 1, 0, 0],
       ["graveyard:reaper", 0, 1, 0],
-      ["graveyard:reaper", 0, 0, 1],
 	  ["creatures_of_petrichor:wandering_lantern", 0, 0, 1]
     ],
 	[
       ["hmag:wither_ghost", 1, 0, 0],
       ["hmag:wither_ghost", 0, 1, 0],
-      ["hmag:wither_ghost", 0, 1, 1],
 	  ["creatures_of_petrichor:specter", 0, 0, 1]
     ],
 	[
       ["hmag:banshee", 1, 0, 0],
       ["hmag:banshee", 0, 1, 0],
-      ["hmag:banshee", 0, 0, 1],
 	  ["creatures_of_petrichor:specter", 0, 0, 1]
     ]
   ],
@@ -61,12 +51,10 @@
     ],
     [
       ["minecraft:drowned", 1, 0, 1],
-      ["minecraft:drowned", 1, 0, 1],
       ["minecraft:drowned", 1, 0, 1]
     ],
 	[
       ["hmag:drowned_girl", 1, 0, 0],
-	  ["hmag:drowned_girl", 0, 0, 1],
 	  ["hmag:drowned_girl", 1, 1, 0]
     ]
   ],
@@ -87,6 +75,15 @@
     ]
   ],
   "boss": [
+    [
+      ["rad_companion:shrine_guardian", 0, 0, 0, {"DRBoss":1}]
+    ],
+    [
+      ["rad_companion:spore_brute", 0, 0, 0, {"DRBoss":1}]
+    ],
+    [
+      ["rad_companion:deepslate_crab", 0, 0, 0, {"DRBoss":1}]
+    ],
     [
       ["landsoficaria:soldier_revenant", 0, 0, 1],
       ["landsoficaria:soldier_revenant", 1, 0, 0],

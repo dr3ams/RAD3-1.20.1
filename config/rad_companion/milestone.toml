@@ -1,0 +1,37 @@
+
+[notifications]
+	#Show a minimalistic dark-and-gold toast popup when a milestone or rank is unlocked.
+	enableToast = true
+	#Post a clickable chat message when a milestone is unlocked.
+	enableChatNotifications = true
+	#Broadcast a subtle server-wide announcement when a player reaches a new Rank.
+	enableGlobalRankAnnounce = true
+	#Display a [!] badge on the FTB Library Milestone Tracker sidebar icon when rank rewards are unclaimed.
+	enableSidebarBadge = true
+	#Sound played when unlocking a milestone. Empty to mute.
+	unlockSound = "minecraft:entity.experience_orb.pickup"
+	#Sound played when reaching a new rank. Empty to mute.
+	rankUpSound = "minecraft:entity.player.levelup"
+
+[gameplay]
+	#Apply subtle, non-gamebreaking passive micro-perks (e.g. small Luck bonus) from unlocked Ranks.
+	enableSubtlePerks = true
+	#Enable toggleable subtle particle auras unlocked through Ranks.
+	enableCosmetics = true
+	#Base tick interval between subtle ambient cosmetic particles (higher = subtler). Default 14.
+	#Range: 4 ~ 60
+	cosmeticIntervalTicks = 14
+
+[editor]
+	#If true, OPENING the in-game Milestone Editor requires Creative Mode AND OP (level 2). If false, Creative alone can open it to look.
+	#SAVING or DELETING always requires Creative AND OP: definitions pay out rewards to every player.
+	editorRequireOp = true
+
+[rewards]
+	#Item ids that milestones, ranks and masteries may pay out ('*' = any characters). Anything else is not paid and is stripped by the editor.
+	#Default: the pack's coins.
+	rewardWhitelist = ["kubejs:*_coin", "kubejs:coin_*"]
+	#Largest amount a single milestone, rank or mastery reward may pay out. Default 64.
+	#Range: 1 ~ 4096
+	maxRewardAmount = 64
+

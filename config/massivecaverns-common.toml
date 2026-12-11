@@ -1,0 +1,32 @@
+
+#Massive open caverns (80-200+ blocks wide). Placement grid: one attempt per 26x26 chunks (data pack structure_set).
+[massive_caverns]
+	enabled = true
+	#Chance that a placement attempt actually generates a cavern.
+	#Range: 0.0 ~ 1.0
+	chance = 0.1
+	#Range: -58 ~ 100
+	minFloorY = -38
+	#Range: -58 ~ 200
+	maxFloorY = 0
+	#Scales cavern width and height.
+	#Range: 0.5 ~ 1.4
+	sizeScale = 1.0
+	#Minimum solid blocks kept between a cavern ceiling and the terrain surface / sea floor.
+	#Range: 4 ~ 64
+	surfaceMargin = 12
+	waterfalls = true
+	#Density of cavern floor/ceiling decoration (moss carpets, mushrooms, snow, clusters...).
+	#Range: 0.0 ~ 3.0
+	decorationDensity = 1.0
+
+	[massive_caverns.variant_weights]
+		#Range: 0 ~ 100
+		grand_hall = 35
+		#Range: 0 ~ 100
+		sunken_cavern = 25
+		#Range: 0 ~ 100
+		abyssal_chamber = 20
+		#Range: 0 ~ 100
+		cathedral_cavern = 20
+

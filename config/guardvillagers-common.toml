@@ -92,4 +92,6 @@
 	#Angle is determined by taking the arccos of the inputted value, for example -1 is a straight 180 degree angle thus if that value is inputted guards will only check straight ahead to see if any friendly mobs are in the way.
 	#Range: -1000000.0 ~ 1000000.0
 	"Angle of how ranged guards determine if a friendly mob is in front of them before firing" = -0.9
+	#Guards are placed in the middle, thus more advanced placement should be done via datapacks
+	"Structure pieces that spawn guards" = ["minecraft:village/common/iron_golem"]
 

@@ -1,0 +1,76 @@
+
+[general]
+	#Verbose [Sanctum] logging in latest.log. Default false.
+	debug = false
+
+[plots]
+	#Distance between player plots along the X axis, in blocks.
+	#DO NOT change once players have plots: existing plots would move.
+	#Range: 256 ~ 1000000
+	plotSpacing = 1024
+	#Floor level of every plot, as block Y (players stand on this Y).
+	#DO NOT change once players have plots.
+	#Range: -48 ~ 300
+	baseY = 64
+
+[sigil]
+	#Archive Sigil cooldown after a successful use, in seconds. 0 = none.
+	#Range: 0 ~ 3600
+	cooldownSeconds = 10
+	#Dimension ids the sigil may be used from. Empty list = all dimensions.
+	allowFromDimensions = []
+	#Dimension ids where the sigil never works (checked after allowFromDimensions).
+	#The raid dungeon is blocked by default: leaving it with the sigil would fire the raid exit payout.
+	blockedFromDimensions = ["lrdynamicdungeon:dungeon_dimension"]
+
+[safety]
+	#Players inside the Sanctum who fall below this block Y are put back at their hub.
+	#The dimension's void starts at -64; 64 = default floor level.
+	#Range: -64 ~ 256
+	voidRescueY = -32
+
+[editor]
+	#DEV ONLY. Enables /rad sanctum editor (permission level 4): load, edit and save room templates in-game.
+	#Leave false on servers. Default false.
+	enabled = true
+	#Absolute path of the mod's src/main/resources folder so Save can write straight into the repo.
+	#Empty = auto-detect by walking up from the game folder (works for runClient / a ./run folder).
+	repoResourcesDir = ""
+	#Grid cell size in blocks drawn on the editor floor outline.
+	#Range: 4 ~ 64
+	cellSize = 16
+
+[paint]
+	#Blocks placed per server tick, per room, while a room is painted for the first time (or after a template update).
+	#512 = a 30k-block hub in about a second. Lower it if painting causes tick lag.
+	#Range: 1 ~ 8192
+	blocksPerTick = 512
+
+[protection]
+	#Survival/adventure players cannot break, place, blow up or change blocks inside the Sanctum.
+	#They can still use the blocks in the tag #rad_companion:sanctum_usable (doors, trapdoors, gates, buttons, levers).
+	#Creative players are never restricted. Default true.
+	enabled = true
+
+[caretaker]
+	#Place the Forgotten Scholar (Caretaker of Souls) in every hub, at the hub JSON's "caretaker" spot. Default true.
+	enabled = true
+	#He speaks first: his introduction opens by itself on a player's first visit to their own Sanctum. Default true.
+	introOnFirstEntry = true
+	#How close (blocks) a player must stay for dialogue choices to count.
+	#Range: 2 ~ 32
+	talkRange = 8
+	#In-game days without talking to him before he greets the owner as a long-lost visitor. 0 = never.
+	#Range: 0 ~ 365
+	absenceDays = 3
+	#He remarks once on each completed room and on known milestones (Ignis, Icaria, the End, ...). Default true.
+	reactions = true
+	#He mutters to himself (action bar) when a player stands near him, and hints that he has news. Default true.
+	ambientMurmurs = true
+
+[effects]
+	#Arrival / departure / relic sounds. Default true.
+	sounds = true
+	#Arrival / departure / relic particle bursts. Default true.
+	particles = true
+

@@ -1,0 +1,41 @@
+
+[notifications]
+	#Show an ornate book-style toast popup when new mail arrives or a codex entry unlocks.
+	enableToast = true
+	#Sound event ID played when mail is delivered or a codex entry unlocks. Empty to mute.
+	toastSound = "minecraft:item.book.page_turn"
+	#Post a clickable chat notification ('New mail has arrived in your Mailbox!') on delivery.
+	enableChatNotification = true
+	#Display a red [!] badge on the FTB Library Mailbox sidebar icon when unread mail or codex entries exist.
+	enableSidebarBadge = true
+	#Spawn an animated Post-Courier Bee that swoops in, delivers new mail with particles, and ascends away.
+	enableCourierBee = true
+	#Total animation duration (in ticks) of the Post-Courier Bee before it vanishes. Default 95 (~4.75s).
+	#Range: 40 ~ 240
+	courierBeeDurationTicks = 95
+
+[general]
+	#Optional item ID that opens Mailbox & Lore Codex on right-click (empty = disabled).
+	triggerItem = ""
+	#Safety cap on stored non-deleted mail letters per player.
+	#Range: 10 ~ 500
+	maxInboxSize = 100
+	#If true, item rewards drop at the player's feet when inventory is full. If false, claiming is blocked with a warning.
+	dropOverflowRewards = true
+
+[triggers]
+	#Delay (in ticks) after player login before firing login_once entries.
+	#Range: 0 ~ 600
+	loginDeliveryDelayTicks = 100
+	#Throttle interval (in ticks) for structure triggers. Only runs if structure triggers are loaded.
+	#Range: 20 ~ 600
+	structureCheckIntervalTicks = 60
+
+[security]
+	#Only these command roots (first word, no slash) may be used by 'command' rewards.
+	#Entries from datapacks and from the in-game editor are both checked. Add roots here deliberately.
+	commandRewardAllowlist = ["give", "xp", "experience", "effect", "title", "tellraw", "playsound", "particle", "advancement", "gamestage", "execute"]
+	#Permission level command rewards run with. 2 = normal operator commands (default). Never needs to be 4.
+	#Range: 0 ~ 4
+	commandRewardPermissionLevel = 2
+

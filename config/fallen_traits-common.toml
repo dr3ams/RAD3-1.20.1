@@ -124,6 +124,9 @@
 				#blocks of range for both HP draining and healing theft, per trait level
 				#Range: 1 ~ 128
 				devourerRadiusPerLevel = 10
+				#max absorption hearts as a fraction of the mob's max health, per trait level (0.1 = 10% per level)
+				#Range: 0.0 ~ 10.0
+				devourerAbsorptionCapPerLevel = 0.1
 
 			[traits.nightcrawler_trait.berserk_trait.shredder_trait]
 				#percent of a nearby player's current armor stolen per hit, per trait level (0.1 = 10% per level)

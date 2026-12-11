@@ -1,0 +1,63 @@
+
+#The Tigerclucker Set (model by recyclingtiger). Each piece has one perk; all four add Fowl Play.
+[tigerclucker]
+	#Helmet, Cocky: extra ranged (arrow) damage while at full health. 0.2 = +20%.
+	#Range: 0.0 ~ 5.0
+	cockyBonus = 0.2
+	#Chestplate, Flapping: share of fall damage removed. 0.5 = half.
+	#Range: 0.0 ~ 1.0
+	flapFallReduction = 0.5
+	#Leggings, Arrow Hoarder: chance to get an arrow back after killing with an arrow (not for Infinity arrows).
+	#Range: 0.0 ~ 1.0
+	hoarderChance = 0.25
+	#Boots, Quick Feet: attribute modifiers "attribute_id;operation;amount" (operation: add, multiply_base, multiply_total).
+	#Unknown attributes are skipped (e.g. when Combat Roll is not installed).
+	bootsAttributes = ["combatroll:distance;add;1.0", "combatroll:recharge;multiply_base;0.2"]
+	#Fowl Play: health share at or below which Panic Mode starts (0.5 = 50%). Above it, arrows fly perfectly straight.
+	#Range: 0.05 ~ 0.95
+	panicThreshold = 0.5
+	#Bow draw speed attribute raised in Panic Mode (Apothic Attributes).
+	drawSpeedAttribute = "attributeslib:draw_speed"
+	#Panic Mode draw speed bonus (multiply_base). 1.0 = +100%.
+	#Range: 0.0 ~ 10.0
+	panicDrawSpeed = 1.0
+	#Panic Mode arrow inaccuracy (vanilla bow = 1.0).
+	#Range: 0.0 ~ 50.0
+	panicSpread = 12.0
+	#Fowl Play: no fall damage at all with the full set.
+	fallImmunity = true
+	#Fowl Play drawback: melee damage removed. 0.25 = -25%.
+	#Range: 0.0 ~ 1.0
+	meleePenalty = 0.25
+	#Fowl Play drawback: extra knockback taken. 0.5 = +50%.
+	#Range: 0.0 ~ 5.0
+	knockbackTaken = 0.5
+	#Fowl Play drawback (experimental): baby zombies jump on you and steer you until hit off.
+	jockeyEnabled = true
+	#Chance per check (every 2 s) that a nearby baby zombie jumps on.
+	#Range: 0.0 ~ 1.0
+	jockeyChance = 0.15
+	#A rider lets go by itself after this many seconds.
+	#Range: 1 ~ 120
+	jockeyMaxSeconds = 10
+	#How hard the rider steers you (velocity added every half second).
+	#Range: 0.0 ~ 2.0
+	jockeyPush = 0.3
+	#Fowl Play drawback: foxes within 16 blocks hunt you.
+	foxBait = true
+	#Damage multiplier for fox attacks on a full-set wearer.
+	#Range: 1.0 ~ 10.0
+	foxDamage = 2.0
+
+#BONK: item effects from data/<ns>/rad_item_effects/*.json (Big Stick ships by default).
+[bonk]
+	enabled = true
+	#Minimum attack charge (0-1) for a hit to BONK.
+	#Range: 0.0 ~ 1.0
+	minAttackStrength = 0.9
+	#Can bosses (#forge:bosses, Wither, Ender Dragon) be stunned?
+	stunBosses = false
+	#Size of the swinging weapon over the target's head (client side; 1.0 = target-width sized).
+	#Range: 0.3 ~ 5.0
+	stickScale = 1.8
+

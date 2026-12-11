@@ -1,0 +1,33 @@
+#Apply the Ore-McUI theme to Xaero's existing map interface.
+enabled = true
+#Show actual locally loaded entity models for map actor and tracked-player indicators.
+modelIndicators = true
+#Map camera: ISOMETRIC, TOP or STREET.
+#Allowed Values: ISOMETRIC, TOP, STREET
+view = "ISOMETRIC"
+#Maximum detailed terrain radius in blocks around the active map focus. Distant mapped terrain remains visible.
+#Range: 64 ~ 1536
+isometricDetailDistance = 512
+#Use smaller high-detail terrain bounds and lower resolution far terrain in Earth.
+fastTerrain = false
+#Use a compatible Iris/Oculus shader pack for Earth map terrain.
+mapShaderPack = false
+#Read nearby existing surface regions in the background in a local singleplayer world-save map.
+backgroundWorldSave = false
+#Show a cloud layer in blank areas of the Earth map.
+unexploredFog = true
+#Render the Earth terrain in Xaero's Minimap.
+minimap3d = true
+#Earth magnification relative to Xaero's original minimap range.
+#Range: 0.063 ~ 50.0
+minimapZoom = 1.0
+#Isometric camera yaw in degrees.
+#Range: -180.0 ~ 180.0
+isometricYaw = 16.38542174317575
+#Isometric camera depression below the horizon in degrees.
+#Range: 1.0 ~ 90.0
+isometricPitch = 34.838891045468856
+#Top-down camera yaw in degrees.
+#Range: -180.0 ~ 180.0
+topYaw = 0.0
+

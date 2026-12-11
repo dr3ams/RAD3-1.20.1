@@ -291,7 +291,6 @@ LootJS.modifiers((event) => {
             LootEntry.of('embers:lead_crystal_seed').when((c) => c.randomChance(0.1)),
             LootEntry.of('kubejs:gemcutters_pouch_greater').when((c) => c.randomChance(0.02)),
             LootEntry.of('apotheosis:prismatic_web').when((c) => c.randomChance(0.08)),
-            LootEntry.of('relics:relic_experience_bottle').when((c) => c.randomChance(0.12)),
             LootEntry.of('minecraft:golden_apple').when((c) => c.randomChance(0.2)),
             LootEntry.of('minecraft:echo_shard').when((c) => c.randomChance(0.05)),
             LootEntry.of('apotheosis:warden_tendril').when((c) => c.randomChance(0.03)),

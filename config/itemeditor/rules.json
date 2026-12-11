@@ -1,0 +1,64 @@
+{
+  "_comment": "Item-type rules from the Item Attribute Editor. target: item id or #tag. replace: true = these modifiers replace the item's built-in ones. operation: add | multiply_base | multiply_total. slot: any | mainhand | offhand | head | chest | legs | feet. curio: a Curios slot id (back, ring...) for modifiers that work while worn there. Reload with /itemeditor reload.",
+  "rules": [
+    {
+      "target": "deep_aether:cloud_cape",
+      "enabled": true,
+      "replace": false,
+      "modifiers": [
+        {
+          "attribute": "betterparagliders:sprinting_stamina_reduction",
+          "amount": 1.0,
+          "operation": "add",
+          "slot": "any",
+          "curio": "back",
+          "uuid": "ba76a65c-d4d4-4704-b125-c7cccfd899bf",
+          "name": "itemeditor"
+        },
+        {
+          "attribute": "betterparagliders:idle_stamina_regen",
+          "amount": 1.0,
+          "operation": "add",
+          "slot": "any",
+          "curio": "back",
+          "uuid": "49d19de4-61ca-4925-8264-1b345df5f28e",
+          "name": "itemeditor"
+        }
+      ]
+    },
+    {
+      "target": "aether:agility_cape",
+      "enabled": true,
+      "replace": false,
+      "modifiers": [
+        {
+          "attribute": "betterparagliders:base_melee_stamina_reduction",
+          "amount": 1.0,
+          "operation": "add",
+          "slot": "any",
+          "curio": "back",
+          "uuid": "1c2898b9-0e7d-4175-bd73-13317799d3d0",
+          "name": "itemeditor"
+        },
+        {
+          "attribute": "minecraft:generic.movement_speed",
+          "amount": 0.07,
+          "operation": "multiply_base",
+          "slot": "any",
+          "curio": "back",
+          "uuid": "d35f9783-3a2f-4a6b-9a4c-f5e5835bc0ca",
+          "name": "itemeditor"
+        },
+        {
+          "attribute": "betterparagliders:sprinting_stamina_reduction",
+          "amount": 0.75,
+          "operation": "add",
+          "slot": "any",
+          "curio": "back",
+          "uuid": "498acf44-bebd-4628-b712-cf260f4f9d15",
+          "name": "itemeditor"
+        }
+      ]
+    }
+  ]
+}

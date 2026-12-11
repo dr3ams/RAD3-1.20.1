@@ -1,0 +1,76 @@
+
+#Boss form: a mob spawned with the NBT tag DRBoss:1b (LR's Dynamic Dungeon pool entry, /summon).
+[boss]
+	#Max health multiplier of a boss. Default 4.5.
+	#Range: 1.0 ~ 100.0
+	boss_health_multiplier = 4.5
+	#Per-mob health multipliers that replace boss_health_multiplier, as "mob_id=multiplier" (mob id without namespace), e.g. "ore_golem=5.0".
+	boss_health_overrides = []
+	#Attack damage multiplier of a boss. Default 1.25.
+	#Range: 0.1 ~ 20.0
+	boss_damage_multiplier = 1.25
+	#Knockback resistance added to a boss (on top of its own). Default 0.3.
+	#Range: 0.0 ~ 1.0
+	boss_knockback_resistance = 0.3
+	#XP multiplier of a boss. Default 5.
+	#Range: 0.0 ~ 100.0
+	boss_xp_multiplier = 5.0
+	#Model and hitbox scale of a boss. Default 1.15.
+	#Range: 0.5 ~ 3.0
+	boss_scale = 1.15
+	#Health fraction below which a boss gets its second wind. Default 0.5.
+	#Range: 0.0 ~ 1.0
+	second_wind_threshold = 0.5
+	#Special-attack cooldown multiplier during the second wind (no healing). Default 0.7.
+	#Range: 0.1 ~ 1.0
+	second_wind_cooldowns = 0.7
+
+[warnings]
+	#Draw the red particle ring / line where a warned attack will land. Default true.
+	warning_particles = true
+
+#The mobs (defaults as in Dungeon Raid).
+[mobs]
+	#Ore Golem: damage taken from player hits that do not land on its back vein (projectiles always land).
+	#Range: 0.0 ~ 1.0
+	ore_golem_front_damage = 0.3
+	#Temple Guardian: seconds between spear lunges (0 = off).
+	#Range: 0 ~ 600
+	guardian_lunge_seconds = 7
+	#Temple Guardian: lunge damage × its attack.
+	#Range: 0.0 ~ 10.0
+	guardian_lunge_damage = 1.2
+	#Temple Guardian: seconds its shield hangs open after a lunge.
+	#Range: 0 ~ 30
+	guardian_open_seconds = 2
+	#Temple Guardian: share of a frontal hit its raised shield turns.
+	#Range: 0.0 ~ 1.0
+	guardian_guard_block = 0.7
+	#Foundry Brute: seconds between overhead smashes (0 = off).
+	#Range: 0 ~ 600
+	brute_smash_seconds = 10
+	#Foundry Brute: smash damage × its attack.
+	#Range: 0.0 ~ 10.0
+	brute_smash_damage = 1.3
+	#Shrine Guardian: seconds between its warned thrust / sweep.
+	#Range: 1 ~ 600
+	guardian_attack_seconds = 4
+	#Deepslate Sentinel: seconds between halberd thrusts.
+	#Range: 1 ~ 600
+	sentinel_thrust_seconds = 5
+	#Deepslate Crab: seconds between pinches.
+	#Range: 1 ~ 600
+	crab_pinch_seconds = 2
+	#Shard Knight: seconds between shard-ring tolls (0 = off).
+	#Range: 0 ~ 600
+	shard_knight_toll_seconds = 8
+	#Frost Sentinel: ticks of vanilla freezing (the powder-snow frost) its sweep adds on top of fully frozen. Replaces Dungeon Raid's frostbite.
+	#Range: 0 ~ 1200
+	sentinel_freeze_ticks = 80
+	#Spore Brute: seconds between club smashes.
+	#Range: 1 ~ 600
+	spore_brute_smash_seconds = 4
+	#Spore Brute: Poison ticks from a smash (the death burst gives twice as much, plus Nausea). Replaces Dungeon Raid's spore load.
+	#Range: 0 ~ 1200
+	spore_poison_ticks = 60
+

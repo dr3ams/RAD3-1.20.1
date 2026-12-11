@@ -1,0 +1,10 @@
+
+[vault]
+	#Item ID that opens the Vault GUI on right-click (leave empty to disable).
+	triggerItem = "kubejs:key_magic"
+	#Maximum coins allowed per single withdrawal or Withdraw All.
+	#Range: 1 ~ 64000
+	maxWithdraw = 500
+	#Coin definitions in format: item_id|nickname|RRGGBB|net_worth_value
+	coins = ["kubejs:copper_coin|copper|FFAA00|1", "kubejs:iron_coin|iron|FFFFFF|3", "kubejs:gold_coin|gold|FFFF55|4", "kubejs:diamond_coin|diamond|55FFFF|5", "kubejs:coin_aether|aether|00AAAA|3", "kubejs:coin_undergarden|undergarden|00AA00|3", "kubejs:coin_twilight|twilight|FF55FF|3", "kubejs:coin_bumblezone|bumblezone|FFAA00|3", "kubejs:coin_icaria|icaria|FFFF55|3", "kubejs:coin_end|end|AA00AA|5", "kubejs:coin_nether|nether|FF5555|3", "kubejs:coin_task|task|55FF55|3", "kubejs:coin_dungeon|dungeon|AAAAAA|2", "kubejs:coin_raid|raid|5555FF|3"]
+

@@ -1,0 +1,61 @@
+
+[raid]
+	#Dimension ID of the Raid Dungeon.
+	dungeonDimension = "lrdynamicdungeon:dungeon_dimension"
+	#Item ID of the Raid Coin stored in Cloud Vault.
+	raidCoinId = "kubejs:coin_raid"
+	#Score weight per normal mob kill (matches raid.js killScoreWeight).
+	#Range: 1 ~ 1000
+	killScoreWeight = 1
+	#Score weight per miniboss kill (matches raid.js minibossScoreWeight).
+	#Range: 1 ~ 1000
+	minibossScoreWeight = 5
+	#Score weight per boss kill (matches raid.js bossScoreWeight).
+	#Range: 1 ~ 1000
+	bossScoreWeight = 10
+	#Total score needed for 1 Raid Token (matches raid.js scorePerToken).
+	#Range: 1 ~ 10000
+	scorePerToken = 10
+	#Hard cap on tokens per run (matches raid.js maxTokensPerRun).
+	#Range: 1 ~ 10000
+	maxTokensPerRun = 32
+	#Base XP required for Rank 0 -> Rank 1 (matches raid.js xpRequiredPerRank = 1500).
+	#Range: 1 ~ 10000000
+	baseXpPerRank = 1500
+	#Token multiplier bonus added per rank (matches raid.js rankTokenBonus = 0.1).
+	#Range: 0.0 ~ 10.0
+	tokenBonusPerRank = 0.1
+
+[hud]
+	#Enable the compact in-raid HUD overlay. Default true.
+	enabled = true
+	#Screen anchor for the in-raid HUD: TOP_RIGHT, TOP_LEFT, or MID_RIGHT.
+	anchor = "TOP_LEFT"
+	#Horizontal margin in pixels from the chosen anchor edge.
+	#Range: 0 ~ 500
+	offsetX = 10
+	#Vertical margin in pixels from the top edge (added as offset when anchor is MID_RIGHT).
+	#Range: -300 ~ 500
+	offsetY = 10
+	#Scale factor for the in-raid HUD overlay (0.5 to 1.5). Default 0.75.
+	#Range: 0.5 ~ 1.5
+	scale = 0.75
+	#How often (in ticks) the server pushes HUD updates to players inside a raid. 20 = 1 second.
+	#Range: 5 ~ 200
+	syncIntervalTicks = 20
+
+[nbtKeys]
+	inRaid = "inRaid"
+	kills = "raidKills"
+	chests = "raidChests"
+	totalXp = "raidTotalXP"
+	rank = "raidRank"
+	runsCompleted = "statTotalRuns"
+	lifetimeKills = "statTotalKills"
+	tokensEarned = "statTotalTokens"
+	totalDeaths = "statTotalDeaths"
+	bestKillRun = "statBestKills"
+	room = "raidRoom"
+	stage = "raidStage"
+	activeEvents = "raidActiveEvents"
+

@@ -1,0 +1,25 @@
+
+#Apotheosis ComboSpellBonus + Better Combat Bridge
+[combospell]
+	#Global multiplier applied to all Combo Spell Gem internal cooldowns (1.0 = JSON default).
+	#Range: 0.1 ~ 10.0
+	cooldownMultiplier = 1.0
+	#Global multiplier applied to Ars Nouveau mana cost after gem discount (1.0 = JSON default, 0.0 = free).
+	#Range: 0.0 ~ 5.0
+	manaCostMultiplier = 1.0
+	#Global multiplier applied to Blood Magic Soul Network LP drain (1.0 = JSON default).
+	#Range: 0.0 ~ 5.0
+	bloodLpMultiplier = 1.0
+	#Hits required to trigger a finisher when a weapon has no Better Combat WeaponAttributes.
+	#Range: 1 ~ 8
+	fallbackComboLength = 3
+	#Ticks of inactivity before the fallback combo counter resets (20 ticks = 1 second).
+	#Range: 10 ~ 200
+	fallbackComboResetTicks = 50
+	#Send lightweight client particle/sound burst packets when a Combo Spell triggers.
+	enableVfxPackets = true
+	#When Better Combat is NOT active on a weapon, require >= 85% attack cooldown charge to count toward combo.
+	requireFullAttackCharge = true
+	#If Iron's Spells 'n Spellbooks is not loaded (RAD 3), allow irons_spellbooks gems to fall back to their Ars Nouveau glyphs.
+	allowArsFallbackForIrons = true
+

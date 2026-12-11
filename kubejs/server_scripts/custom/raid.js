@@ -1,3 +1,23 @@
+// RAD Companion Cloud Vault (the module replaced vault.js; its coins live in Forge player data, not KubeJS data)
+let RadVaultApi = null;
+try {
+    RadVaultApi = Java.loadClass('com.dreams.radcompanion.module.vault.VaultApi');
+} catch (e) {
+    console.warn('[RAID] RAD Companion VaultApi not found, raid tokens go to the legacy KubeJS cloudVault: ' + e);
+}
+
+function depositRaidTokens(player, amount) {
+    if (amount <= 0) return;
+    if (RadVaultApi) {
+        RadVaultApi.deposit(player, 'kubejs:coin_raid', amount);
+        return;
+    }
+    // Fallback: old KubeJS store. RAD Companion moves these into the real vault within a few seconds.
+    let cv = player.persistentData.getCompound('cloudVault');
+    cv.putInt('kubejs:coin_raid', (cv.getInt('kubejs:coin_raid') || 0) + amount);
+    player.persistentData.put('cloudVault', cv);
+}
+
 const RAID_CONFIG = {
     // Experience Settings
     xpPerKill: 10,
@@ -29,6 +49,10 @@ const RAID_CONFIG = {
 	
 	// XP death penalty — fraction of XP lost within current rank only
     xpDeathPenalty: 0.10,
+
+    // Rescue instead of death (lrdd_fix 1.2, rescue-command = "raidrescued")
+    rescueXpPenalty: 0.10,      // fraction of raid XP lost within the current rank (cannot lose a rank)
+    rescueScorePenalty: 0.20,   // fraction of the run's current score lost per rescue
 	
 	slownessChance: 0.15,       // 15% chance for mobs to inflict slowness
     slownessDuration: 40,      // Duration in ticks (2 seconds)
@@ -157,7 +181,7 @@ const ROOM_EVENTS = [
             level.getEntities().filter(e => e.isMonster() && e.distanceToEntity(player) < 48)
                 .forEach(m => m.potionEffects.add('minecraft:strength', RAID_CONFIG.roomEventDuration, 1, false, true));
         },
-        onEnd: (player) => {}
+        onEnd: (player, server) => {}
     },
     {
         id: 'frozen_dungeon',
@@ -166,14 +190,14 @@ const ROOM_EVENTS = [
         onStart: (player, level, server) => {
             player.potionEffects.add('minecraft:slowness', RAID_CONFIG.roomEventDuration, 1, false, true);
         },
-        onEnd: (player) => { server.runCommandSilent(`effect clear ${player.username} minecraft:slowness`); }
+        onEnd: (player, server) => { server.runCommandSilent(`effect clear ${player.username} minecraft:slowness`); }
     },
     {
         id: 'score_frenzy',
         name: '§6⚡ Score Frenzy',
         desc: '§7The dungeon rewards the bold. Kill score is doubled!',
         onStart: (player, level, server) => { player.persistentData.roomEventScoreBoost = true; },
-        onEnd: (player) => { player.persistentData.roomEventScoreBoost = false; }
+        onEnd: (player, server) => { player.persistentData.roomEventScoreBoost = false; }
     },
     {
         id: 'inferno',
@@ -184,7 +208,7 @@ const ROOM_EVENTS = [
             level.getEntities().filter(e => e.isMonster() && e.distanceToEntity(player) < 48)
                 .forEach(m => m.potionEffects.add('minecraft:speed', RAID_CONFIG.roomEventDuration, 1, false, true));
         },
-        onEnd: (player) => { server.runCommandSilent(`effect clear ${player.username} minecraft:fire_resistance`); }
+        onEnd: (player, server) => { server.runCommandSilent(`effect clear ${player.username} minecraft:fire_resistance`); }
     },
     {
         id: 'cursed_sight',
@@ -193,7 +217,7 @@ const ROOM_EVENTS = [
         onStart: (player, level, server) => {
             player.potionEffects.add('minecraft:blindness', RAID_CONFIG.roomEventDuration, 0, false, true);
         },
-        onEnd: (player) => { server.runCommandSilent(`effect clear ${player.username} minecraft:blindness`); }
+        onEnd: (player, server) => { server.runCommandSilent(`effect clear ${player.username} minecraft:blindness`); }
     },
     {
         id: 'dungeons_gift',
@@ -202,7 +226,7 @@ const ROOM_EVENTS = [
         onStart: (player, level, server) => {
             player.potionEffects.add('minecraft:regeneration', RAID_CONFIG.roomEventDuration, 1, false, true);
         },
-        onEnd: (player) => { server.runCommandSilent(`effect clear ${player.username} minecraft:regeneration`); }
+        onEnd: (player, server) => { server.runCommandSilent(`effect clear ${player.username} minecraft:regeneration`); }
     },
     {
         id: 'haste_surge',
@@ -212,7 +236,7 @@ const ROOM_EVENTS = [
             player.potionEffects.add('minecraft:haste', RAID_CONFIG.roomEventDuration, 1, false, true);
             player.potionEffects.add('minecraft:speed', RAID_CONFIG.roomEventDuration, 1, false, true);
         },
-        onEnd: (player) => {
+        onEnd: (player, server) => {
             server.runCommandSilent(`effect clear ${player.username} minecraft:haste`);
             server.runCommandSilent(`effect clear ${player.username} minecraft:speed`);
         }
@@ -224,7 +248,7 @@ const ROOM_EVENTS = [
         onStart: (player, level, server) => {
             player.potionEffects.add('minecraft:darkness', RAID_CONFIG.roomEventDuration, 0, false, true);
         },
-        onEnd: (player) => { server.runCommandSilent(`effect clear ${player.username} minecraft:darkness`); }
+        onEnd: (player, server) => { server.runCommandSilent(`effect clear ${player.username} minecraft:darkness`); }
     },
     {
         id: 'desert_curse',
@@ -233,7 +257,7 @@ const ROOM_EVENTS = [
         onStart: (player, level, server) => {
             player.potionEffects.add('cataclysm:curse_of_desert', RAID_CONFIG.roomEventDuration, 0, false, true);
         },
-        onEnd: (player) => { server.runCommandSilent(`effect clear ${player.username} cataclysm:curse_of_desert`); }
+        onEnd: (player, server) => { server.runCommandSilent(`effect clear ${player.username} cataclysm:curse_of_desert`); }
     },
     {
         id: 'explosive_enemies',
@@ -243,7 +267,7 @@ const ROOM_EVENTS = [
             level.getEntities().filter(e => e.isMonster() && e.distanceToEntity(player) < 48)
                 .forEach(m => m.potionEffects.add('ars_nouveau:blasting', RAID_CONFIG.explosionEventDuration, 0, false, true));
         },
-        onEnd: (player) => {}
+        onEnd: (player, server) => {}
     },
     {
         id: 'brittle_mobs',
@@ -251,17 +275,19 @@ const ROOM_EVENTS = [
         desc: '§7The cold saps the strength of your enemies. Strike hard!',
         onStart: (player, level, server) => {
             level.getEntities().filter(e => e.isMonster() && e.distanceToEntity(player) < 48)
-                .forEach(m => m.potionEffects.add('minecraft:weakness', RAID_CONFIG.roomEventDuration, 1, false, true))
-                .forEach(m => m.potionEffects.add('undergarden:brittleness', RAID_CONFIG.roomEventDuration, 1, false, true));
+                .forEach(m => {
+                    m.potionEffects.add('minecraft:weakness', RAID_CONFIG.roomEventDuration, 1, false, true);
+                    m.potionEffects.add('undergarden:brittleness', RAID_CONFIG.roomEventDuration, 1, false, true);
+                });
         },
-        onEnd: (player) => {}
+        onEnd: (player, server) => {}
     },
     {
         id: 'elite_surge',
         name: '§6★ Elite Surge',
         desc: '§7The dungeon spawns only its strongest. Danger — and glory — await.',
         onStart: (player, level, server) => { player.persistentData.roomEventEliteSurge = true; },
-        onEnd: (player) => { player.persistentData.roomEventEliteSurge = false; }
+        onEnd: (player, server) => { player.persistentData.roomEventEliteSurge = false; }
     },
 ];
 
@@ -402,6 +428,8 @@ CommonAddedEvents.playerChangeDimension(event => {
 		player.persistentData.raidBossKills     = 0;
         player.persistentData.raidMinibossKills = 0;
 		player.persistentData.raidDeaths        = 0;
+        player.persistentData.raidRescues       = 0;
+        player.persistentData.raidScorePenalty  = 0;
 		
         player.persistentData.raidStartTime = new Date().getTime();
         player.persistentData.killMultiplierActive = false;
@@ -437,7 +465,7 @@ CommonAddedEvents.playerChangeDimension(event => {
 					server.scheduleInTicks(RAID_CONFIG.roomEventDuration, () => {
 						if (player.persistentData.activeRoomEvent === evt.id) {
 							player.persistentData.activeRoomEvent = '';
-							evt.onEnd(player);
+							evt.onEnd(player, server);
 							player.tell(Text.of(`§8${evt.name.replace(/§./g, '')} §8has ended.`).italic());
 						}
 					});
@@ -535,12 +563,14 @@ CommonAddedEvents.playerChangeDimension(event => {
         // rather than working as two independent buckets.
 		let rankMult   = getRankTokenMultiplier(newRank);
 
-		let killMult      = player.persistentData.killMultiplierBonus 														   
-        let killScore  = kills  * RAID_CONFIG.killScoreWeight;
+		let killMult      = player.persistentData.killMultiplierBonus || 0;   // Kill Multiplier item + Score Frenzy
+        let killScore  = kills  * RAID_CONFIG.killScoreWeight + killMult;
         let chestScore = 0; // chests * RAID_CONFIG.chestScoreWeight; [DISABLED FOR TESTING]
 		let bossScore     = p_bossKills     * RAID_CONFIG.bossScoreWeight;
 		let minibossScore = p_minibossKills * RAID_CONFIG.minibossScoreWeight;
         let totalScore    = killScore + bossScore + minibossScore; // chestScore excluded [DISABLED FOR TESTING]
+        // Score lost to rescues (lrdd_fix rescue-instead-of-death)
+        totalScore = Math.max(0, totalScore - (player.persistentData.raidScorePenalty || 0));
 		
         let rawTokens  = Math.floor(totalScore / RAID_CONFIG.scorePerToken);
 
@@ -573,54 +603,45 @@ CommonAddedEvents.playerChangeDimension(event => {
             server.runCommandSilent(`effect clear ${player.username} ${eff}`);
         });	
 
-        // Print Summary
-        let fakeStats = DUNGEON_EXIT_STATS.sort(() => 0.5 - Math.random()).slice(0, 2);
-        
-		player.tell(Text.of(`--- [§bRAID SUMMARY §f| Time: ${durStr}]§r ---`));
-        player.tell(Text.of(`§7Mobs Defeated: §f${kills}`));
-		if (p_bossKills > 0)     
-			player.tell(Text.of(`§6⚔ Bosses Slain:     §f${p_bossKills}`));
-        if (p_minibossKills > 0) 
-			player.tell(Text.of(`§b★ Minibosses Slain: §f${p_minibossKills}`));
-        //player.tell(Text.of(`§7Chests Looted: §f${chests}`));
-		
-        // Show death count in summary if player died
-        //if (deaths > 0) {
-        //    player.tell(Text.of(`§c💀 Deaths this run: §f${deaths}`));
-        //}
-		
-        fakeStats.forEach(stat => {
-																							  
+        // Build summary payload for RAD Companion's dedicated RaidSummaryScreen (replaces chat spam)
+        let fakeStats = DUNGEON_EXIT_STATS.sort(() => 0.5 - Math.random()).slice(0, 2).map(stat => {
             let output = stat;
             if (!stat.match(/\d$/) && !stat.match(/L$/) && !stat.match(/%$/)) {
                 output += Math.floor(Math.random() * 20) + 1;
             }
-            player.tell(Text.of(output));
+            return output;
         });
-        // XP and Rank Display
-		player.tell(Text.of(`§dRaid XP: §f+${xpEarned} §8(Total: ${newTotalXP})`));
-		
-		// Calculate XP earned within current rank tier for bar accuracy
-		let xpIntoRank    = (RAID_CONFIG.xpRequiredPerRank * newRank * (newRank + 1) / 2);
-		let xpForThisRank = RAID_CONFIG.xpRequiredPerRank * (newRank + 1);
-		let xpProgress    = newTotalXP - xpIntoRank;
 
-		renderProgressBar(player, xpProgress, xpForThisRank, "Rank XP", "§d");
-        player.tell(Text.of(`§6Rewards: §f+${tokens} Raid Token${tokens !== 1 ? 's' : ''} §8→ Vault §8(x${rankMult.toFixed(1)} rank bonus)`).gold());
+        let xpIntoRank    = (RAID_CONFIG.xpRequiredPerRank * newRank * (newRank + 1) / 2);
+        let xpForThisRank = RAID_CONFIG.xpRequiredPerRank * (newRank + 1);
+        let xpProgress    = Math.max(0, newTotalXP - xpIntoRank);
+        let rescues       = player.persistentData.raidRescues || 0;
 
-        if (rawTokens > RAID_CONFIG.maxTokensPerRun) {
-            player.tell(Text.of("§8(Token cap reached for this run)").italic());
-        }
+        let summaryTag = player.persistentData.getCompound('lastRaidSummary');
+        summaryTag.putLong('timestamp', new Date().getTime());
+        summaryTag.putInt('durationSec', durationSec);
+        summaryTag.putInt('kills', kills);
+        summaryTag.putInt('bossKills', p_bossKills);
+        summaryTag.putInt('minibossKills', p_minibossKills);
+        summaryTag.putInt('chests', chests);
+        summaryTag.putInt('deaths', deaths);
+        summaryTag.putInt('rescues', rescues);
+        summaryTag.putInt('xpEarned', xpEarned);
+        summaryTag.putInt('totalXp', newTotalXP);
+        summaryTag.putInt('oldRank', oldRank);
+        summaryTag.putInt('newRank', newRank);
+        summaryTag.putInt('xpIntoRank', xpProgress);
+        summaryTag.putInt('xpForNextRank', xpForThisRank);
+        summaryTag.putInt('tokens', tokens);
+        summaryTag.putDouble('rankMult', rankMult);
+        summaryTag.putBoolean('tokenCapReached', rawTokens > RAID_CONFIG.maxTokensPerRun);
+        summaryTag.putString('fakeStat1', fakeStats[0] || '');
+        summaryTag.putString('fakeStat2', fakeStats[1] || '');
+        player.persistentData.put('lastRaidSummary', summaryTag);
 
-        player.tell(Text.of("-----------------------").bold());
-		player.tell(Text.of("§8Use §7/raidstats §8to view your full profile & lifetime stats.").italic());
-
-        // ── RANK-UP ANNOUNCEMENT ───────────────────────────────
+        // Play rank-up sound (banner is displayed inside RaidSummaryScreen)
         if (newRank > oldRank) {
             server.scheduleInTicks(5, () => {
-                player.tell(Text.of(""));
-                player.tell(Text.of(`§b⭐ RANK ASCENSION! §6You are now Rank ${newRank}!`).bold());
-                player.tell(Text.of(`§7Mob difficulty increased. Token bonus: §fx${getRankTokenMultiplier(newRank).toFixed(1)}`));
                 player.level.playSound(null, player.blockX, player.blockY, player.blockZ,
                     'minecraft:ui.toast.challenge_complete', 'players', 1.0, 1.0);
             });
@@ -645,10 +666,7 @@ CommonAddedEvents.playerChangeDimension(event => {
 
         // ── DEPOSIT TOKENS INTO THE MAIN VAULT (cloudVault) ───
         if (tokens > 0) {
-            let cv = player.persistentData.getCompound('cloudVault');
-            cv.putInt('kubejs:coin_raid', (cv.getInt('kubejs:coin_raid') || 0) + tokens);
-            player.persistentData.put('cloudVault', cv);
-            player.tell(Text.of(`§6✦ §f${tokens} Raid Token${tokens !== 1 ? 's' : ''} §6deposited into your Vault. §8(/vault balance)`));
+            depositRaidTokens(player, tokens);
             player.level.playSound(null, player.blockX, player.blockY, player.blockZ,
                 'minecraft:entity.player.levelup', 'players', 1.0, 1.0);
         }
@@ -1032,7 +1050,7 @@ ItemEvents.rightClicked(event => {
     guard.potionEffects.add('minecraft:glowing',    RAID_CONFIG.guardDurationTicks, 0, false, false);
     guard.potionEffects.add('minecraft:resistance', RAID_CONFIG.guardDurationTicks, 1, false, true);
 
-    guard.customName = `§a⚔ Personal Guard ⚔]`;
+    guard.customName = `§a⚔ Personal Guard ⚔`;
     guard.setCustomNameVisible(true);
     guard.spawn();
 
@@ -1206,7 +1224,7 @@ ServerEvents.commandRegistry(event => {
                 player.tell(Text.of(""));
  
                 player.tell(Text.of("§c§l💀 Death").bold());
-                player.tell(Text.of("§7Dying in the dungeon costs a small portion of your current rank's XP progress. You §lcannot lose a rank§r§7 from dying. Your run is not over — re-enter and keep going."));
+                player.tell(Text.of("§7You don't die in the dungeon: a lethal hit pulls you back to the start room. It costs " + Math.round(RAID_CONFIG.rescueXpPenalty * 100) + "% of your current rank's XP progress and " + Math.round(RAID_CONFIG.rescueScorePenalty * 100) + "% of the run's score. You §lcannot lose a rank§r§7 this way."));
                 player.tell(Text.of(""));
 
                 player.tell(Text.of("§5§l👁 Room Events").bold());
@@ -1219,11 +1237,57 @@ ServerEvents.commandRegistry(event => {
   
                 player.tell(Text.of("§7§lCommands").bold());
                 player.tell(Text.of("§7/raidstats        §8— rank, XP, and lifetime statistics"));
-                player.tell(Text.of("§7/vault balance        §8— coin and raid token balance"));
-                player.tell(Text.of("§7/vault withdraw raid <n> §8— move raid tokens to inventory"));
-                player.tell(Text.of("§7/vault deposit          §8— deposit held tokens into vault"));
+                player.tell(Text.of("§7/raid             §8— Raider Profile, Run History and Raid Guide"));
+                player.tell(Text.of("§7/vault            §8— Cloud Vault: balance, deposit and withdraw tokens"));
                 player.tell(Text.of("§8------------------------------------").bold());
  
+                return 1;
+            })
+    );
+});
+
+// ============================================================
+//  RESCUE PENALTY  (called by lrdd_fix after a rescue)
+// lrdd_fix config: rescue-command = "raidrescued"
+// lrdd_fix runs it as the rescued player with permission level 2, once per rescue.
+// ============================================================
+function raidCurrentScore(pd) {
+    return (pd.raidKills || 0) * RAID_CONFIG.killScoreWeight
+         + (pd.raidBossKills || 0) * RAID_CONFIG.bossScoreWeight
+         + (pd.raidMinibossKills || 0) * RAID_CONFIG.minibossScoreWeight
+         - (pd.raidScorePenalty || 0);
+}
+
+function applyRescuePenalty(player) {
+    let pd = player.persistentData;
+    pd.raidRescues = (pd.raidRescues || 0) + 1;
+
+    // Raid XP: same rule as the old death penalty, never below the rank floor.
+    let currentXP   = pd.raidTotalXP || 0;
+    let currentRank = getRaidRank(currentXP);
+    let rankFloorXP = RAID_CONFIG.xpRequiredPerRank * currentRank * (currentRank + 1) / 2;
+    let xpLost      = Math.floor((currentXP - rankFloorXP) * RAID_CONFIG.rescueXpPenalty);
+    pd.raidTotalXP  = Math.max(rankFloorXP, currentXP - xpLost);
+    pd.raidRank     = currentRank;
+
+    // Run score: a share of what the run has collected so far, taken off at payout.
+    let scoreLost = Math.floor(Math.max(0, raidCurrentScore(pd)) * RAID_CONFIG.rescueScorePenalty);
+    pd.raidScorePenalty = (pd.raidScorePenalty || 0) + scoreLost;
+
+    player.tell(Text.of(`§b✦ Rescued from death: §f-${xpLost} Raid XP§7, §f-${scoreLost} score §8(rescue #${pd.raidRescues} this run)`));
+}
+
+ServerEvents.commandRegistry(event => {
+    const { commands: Commands } = event;
+
+    event.register(
+        Commands.literal("raidrescued")
+            .requires(src => src.hasPermission(2))
+            .executes(ctx => {
+                let player = ctx.source.player;
+                if (!player) return 0;
+                if (!player.persistentData.inRaid) return 0;
+                applyRescuePenalty(player);
                 return 1;
             })
     );

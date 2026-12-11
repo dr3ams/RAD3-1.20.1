@@ -1,0 +1,40 @@
+
+[telemetry]
+	#How often (in ticks) the server pushes telemetry while MonitorScreen is open. 20 = 1 second.
+	#Range: 10 ~ 200
+	syncIntervalTicks = 20
+	#Block radius around the player for local Entity and BlockEntity attribution scans.
+	#Range: 16 ~ 128
+	hotspotRadius = 64
+	#How often (in ticks) the expensive server-wide scan (all dimensions, all entities, all players) is refreshed.
+	#It is computed once and shared by every open Monitor screen. 100 = 5 seconds.
+	#Range: 20 ~ 1200
+	globalScanIntervalTicks = 100
+
+[thresholds]
+	#MSPT threshold (ms) for amber warning highlight.
+	#Range: 5.0 ~ 100.0
+	msptWarnMs = 35.0
+	#MSPT threshold (ms) for red critical highlight.
+	#Range: 10.0 ~ 200.0
+	msptCritMs = 45.0
+	#Full GC pause duration (ms) for warning highlight.
+	#Range: 10 ~ 5000
+	gcWarnMs = 100
+	#Nearby hostile mob count within scan radius for warning highlight.
+	#Range: 20 ~ 2000
+	hostileWarnCount = 150
+
+[watchdog]
+	#Automatically write Markdown black-box dumps to logs/rad_companion/spikes/ on severe tick stalls.
+	autoSpikeDump = false
+	#Single-tick duration (ms) recorded into the in-game Admin slow-tick watchdog log.
+	#Range: 50.0 ~ 2000.0
+	watchdogLogMs = 100.0
+	#Single-tick duration (ms) that triggers an automatic disk dump.
+	#Range: 75.0 ~ 5000.0
+	spikeDumpThresholdMs = 150.0
+	#Minimum seconds between automatic disk dumps.
+	#Range: 10 ~ 3600
+	spikeDumpCooldownSec = 60
+

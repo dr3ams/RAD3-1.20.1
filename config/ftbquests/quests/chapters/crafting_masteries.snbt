@@ -16,6 +16,15 @@
 				""
 				"You can unlock &4masteries&r one after another."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "ars_elemental:mark_of_mastery"
 			id: "494B3A437F2FF633"
 			rewards: [{
@@ -27,6 +36,17 @@
 			shape: "octagon_important"
 			size: 2.0d
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "52135A3009FE75AB"
 				type: "checkmark"
 			}]
@@ -45,6 +65,15 @@
 				""
 				"You can receive &dAlchemy powder&r by processing some raw materials in &5Portable Transmutation Device&r, find it as loot or trade with Goblin Trader."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "ftbquests:custom_icon"
@@ -73,6 +102,17 @@
 			subtitle: "Allows you to gain more resources"
 			tasks: [{
 				consume_items: true
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "688E92B3E01EF188"
 				item: "kubejs:alchemy"
 				type: "item"
@@ -92,6 +132,15 @@
 				""
 				"You can receive &9Scrap&r by processing some raw materials in &3Portable Mini Salvager&r, find it as loot or trade with Goblin Trader."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "ftbquests:custom_icon"
@@ -121,6 +170,17 @@
 			subtitle: "Salvage items into more useful items"
 			tasks: [{
 				consume_items: true
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "6CEA7FF3096F9DEB"
 				item: "kubejs:salvage"
 				type: "item"
@@ -140,6 +200,15 @@
 				""
 				"You can receive &2Experience dust&r by processing some materials in &aPortable Experience Disolver&r, find it as loot or trade with Goblin Trader."
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "ftbquests:custom_icon"
@@ -168,6 +237,17 @@
 			subtitle: "Exchange levels for desired enchants, get more experience"
 			tasks: [{
 				consume_items: true
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "6E803AF0BD7DD31A"
 				item: "kubejs:enchantery"
 				type: "item"
@@ -184,6 +264,15 @@
 				"You can receive &dAlchemy powder&r by processing some raw materials in &5Portable Transmutation Device&r, find it as loot or trade with Goblin Trader."
 			]
 			disable_toast: true
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:dust_alchemical"
 			id: "7638380502E5562D"
 			shape: "diamond"
@@ -191,6 +280,17 @@
 			tasks: [
 				{
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "7115D99B464E9B0B"
 					points: true
 					type: "xp"
@@ -200,11 +300,33 @@
 					consume_items: true
 					count: 8L
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "558BD822306C33FC"
 					item: "kubejs:dust_alchemical"
 					type: "item"
 				}
 				{
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "318FB136C96D8B57"
 					item: {
 						Count: 1
@@ -234,6 +356,15 @@
 				"///Monster essence to:"
 				"- magic items"
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "ftbquests:custom_icon"
@@ -245,6 +376,17 @@
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "0D61E09F8191614F"
 				title: "Novice Alchemy"
 				type: "checkmark"
@@ -256,6 +398,15 @@
 		{
 			dependencies: ["3A49B0937DE2857D"]
 			description: [""]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "ftbquests:custom_icon"
@@ -267,6 +418,17 @@
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "150B518E71EFDD9E"
 				title: "Apprentice Alchemy"
 				type: "checkmark"
@@ -278,6 +440,15 @@
 		{
 			dependencies: ["5D30E41C1899837D"]
 			description: [""]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "ftbquests:custom_icon"
@@ -289,6 +460,17 @@
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "051553BB7DEEF255"
 				title: "Journeyman Level Alchemy"
 				type: "checkmark"
@@ -305,6 +487,15 @@
 				"You can receive &dAlchemy powder&r by processing some raw materials in &5Portable Transmutation Device&r, find it as loot or trade with Goblin Trader."
 			]
 			disable_toast: true
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:dust_alchemical"
 			id: "3A49B0937DE2857D"
 			shape: "diamond"
@@ -312,6 +503,17 @@
 			tasks: [
 				{
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "2A91C77270EFA433"
 					points: true
 					type: "xp"
@@ -321,6 +523,17 @@
 					consume_items: true
 					count: 32L
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "74B755EB59F3446C"
 					item: "kubejs:dust_alchemical"
 					type: "item"
@@ -338,6 +551,15 @@
 				"You can receive &dAlchemy powder&r by processing some raw materials in &5Portable Transmutation Device&r, find it as loot or trade with Goblin Trader."
 			]
 			disable_toast: true
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:dust_alchemical"
 			id: "5D30E41C1899837D"
 			shape: "diamond"
@@ -345,6 +567,17 @@
 			tasks: [
 				{
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "4EA458D96849662C"
 					points: true
 					type: "xp"
@@ -354,6 +587,17 @@
 					consume_items: true
 					count: 64L
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "25DD1E3C35D9D1B9"
 					item: "kubejs:dust_alchemical"
 					type: "item"
@@ -367,6 +611,15 @@
 			can_repeat: true
 			dependencies: ["1CCE0BB671E02BC3"]
 			disable_toast: true
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:essence_monster"
 			id: "0E99FDE04DABE19E"
 			rewards: [{
@@ -379,6 +632,17 @@
 				consume_items: true
 				count: 16L
 				disable_toast: true
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "0FBDC4D6B838D2BD"
 				item: "kubejs:essence_monster"
 				type: "item"
@@ -395,6 +659,15 @@
 				"You can receive &9Scrap&r by processing some raw materials in &3Portable Mini Salvager&r, find it as loot or trade with Goblin Trader."
 			]
 			disable_toast: true
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:scraps"
 			id: "1841E82A8EF623E4"
 			shape: "diamond"
@@ -402,6 +675,17 @@
 			tasks: [
 				{
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "00CE8D93E97A4BBE"
 					points: true
 					type: "xp"
@@ -411,11 +695,33 @@
 					consume_items: true
 					count: 8L
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "1D8B8A7EB3B8DFF4"
 					item: "kubejs:scraps"
 					type: "item"
 				}
 				{
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "1E04619939ED9A72"
 					item: {
 						Count: 1
@@ -433,6 +739,15 @@
 		}
 		{
 			dependencies: ["1841E82A8EF623E4"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "ftbquests:custom_icon"
@@ -444,6 +759,17 @@
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "01A42F3B089A2724"
 				type: "checkmark"
 			}]
@@ -459,6 +785,15 @@
 				"You can receive &9Scrap&r by processing some raw materials in &3Portable Mini Salvager&r, find it as loot or trade with Goblin Trader."
 			]
 			disable_toast: true
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:scraps"
 			id: "0261E59B7BF6E337"
 			shape: "diamond"
@@ -466,6 +801,17 @@
 			tasks: [
 				{
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "64F443E28492727F"
 					points: true
 					type: "xp"
@@ -475,6 +821,17 @@
 					consume_items: true
 					count: 64L
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "0EC0731CC82C5D46"
 					item: "kubejs:scraps"
 					type: "item"
@@ -486,6 +843,15 @@
 		}
 		{
 			dependencies: ["0261E59B7BF6E337"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "ftbquests:custom_icon"
@@ -497,6 +863,17 @@
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "03AD7B383B2DB562"
 				type: "checkmark"
 			}]
@@ -512,6 +889,15 @@
 				"You can receive &9Scrap&r by processing some raw materials in &3Portable Mini Salvager&r, find it as loot or trade with Goblin Trader."
 			]
 			disable_toast: true
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:scraps"
 			id: "36B67EDD09CABC67"
 			shape: "diamond"
@@ -519,6 +905,17 @@
 			tasks: [
 				{
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "35D94A5997DBE65C"
 					points: true
 					type: "xp"
@@ -528,6 +925,17 @@
 					consume_items: true
 					count: 64L
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "40C1CA56C80AD6C2"
 					item: "kubejs:scraps"
 					type: "item"
@@ -539,6 +947,15 @@
 		}
 		{
 			dependencies: ["36B67EDD09CABC67"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "ftbquests:custom_icon"
@@ -550,6 +967,17 @@
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "26C9468B574C4EF8"
 				type: "checkmark"
 			}]
@@ -565,6 +993,15 @@
 				"You can receive &2Experience dust&r by processing some materials in &aPortable Experience Disolver&r, find it as loot or trade with Goblin Trader."
 			]
 			disable_toast: true
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:dust_experience"
 			id: "6414B5020209B983"
 			shape: "diamond"
@@ -572,6 +1009,17 @@
 			tasks: [
 				{
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "3BA2749E7F21B0BC"
 					points: true
 					type: "xp"
@@ -581,11 +1029,33 @@
 					consume_items: true
 					count: 8L
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "38D8D7D136359C6A"
 					item: "kubejs:dust_experience"
 					type: "item"
 				}
 				{
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "3FACBE19B47CCAEB"
 					item: {
 						Count: 1
@@ -609,6 +1079,15 @@
 				"You can receive &2Experience dust&r by processing some materials in &aPortable Experience Disolver&r, find it as loot or trade with Goblin Trader."
 			]
 			disable_toast: true
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:dust_experience"
 			id: "2EBF210EDB5C5344"
 			shape: "diamond"
@@ -616,6 +1095,17 @@
 			tasks: [
 				{
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "22575A56065AC717"
 					points: true
 					type: "xp"
@@ -625,6 +1115,17 @@
 					consume_items: true
 					count: 32L
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "4CEFEB88C427B9DD"
 					item: "kubejs:dust_experience"
 					type: "item"
@@ -642,6 +1143,15 @@
 				"You can receive &2Experience dust&r by processing some materials in &aPortable Experience Disolver&r, find it as loot or trade with Goblin Trader."
 			]
 			disable_toast: true
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:dust_experience"
 			id: "139CDD4FD5A88E65"
 			shape: "diamond"
@@ -649,6 +1159,17 @@
 			tasks: [
 				{
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "5B2CC888A966477C"
 					points: true
 					type: "xp"
@@ -658,6 +1179,17 @@
 					consume_items: true
 					count: 64L
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "5200938B69FCAAD6"
 					item: "kubejs:dust_experience"
 					type: "item"
@@ -669,6 +1201,15 @@
 		}
 		{
 			dependencies: ["6414B5020209B983"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "ftbquests:custom_icon"
@@ -680,6 +1221,17 @@
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "702B4F1C16F2B5EE"
 				type: "checkmark"
 			}]
@@ -689,6 +1241,15 @@
 		}
 		{
 			dependencies: ["2EBF210EDB5C5344"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "ftbquests:custom_icon"
@@ -700,6 +1261,17 @@
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "78F324FDEB362DE7"
 				type: "checkmark"
 			}]
@@ -709,6 +1281,15 @@
 		}
 		{
 			dependencies: ["139CDD4FD5A88E65"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "ftbquests:custom_icon"
@@ -720,6 +1301,17 @@
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "0387EE6EACCFFB65"
 				type: "checkmark"
 			}]
@@ -730,6 +1322,15 @@
 		{
 			can_repeat: true
 			dependencies: ["1CCE0BB671E02BC3"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:essence_earth"
 			id: "165D6E3253F5BBE4"
 			rewards: [{
@@ -741,6 +1342,17 @@
 			tasks: [{
 				consume_items: true
 				count: 2L
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "010F9B0ADEA9F103"
 				item: "kubejs:essence_earth"
 				type: "item"
@@ -751,6 +1363,15 @@
 		{
 			can_repeat: true
 			dependencies: ["6415470142D7A281"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "5C98CBA6A4476B20"
 			rewards: [{
 				exclude_from_claim_all: true
@@ -762,6 +1383,17 @@
 				consume_items: true
 				count: 16L
 				disable_toast: true
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "1B92C6DFCF756EF9"
 				item: "kubejs:essence_monster"
 				type: "item"
@@ -773,6 +1405,15 @@
 		{
 			can_repeat: true
 			dependencies: ["76115E4AB84A7AEF"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "6588470CC1FFFFE9"
 			rewards: [{
 				exclude_from_claim_all: true
@@ -783,6 +1424,17 @@
 			tasks: [{
 				consume_items: true
 				count: 15L
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "3D4DD55DAFCE2B3E"
 				item: "kubejs:essence_earth"
 				type: "item"
@@ -793,6 +1445,15 @@
 		{
 			can_repeat: true
 			dependencies: ["76115E4AB84A7AEF"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "2F3FB3784D533319"
 			rewards: [{
 				exclude_from_claim_all: true
@@ -804,6 +1465,17 @@
 				consume_items: true
 				count: 16L
 				disable_toast: true
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "4EC4A4976101784D"
 				item: "kubejs:essence_monster"
 				type: "item"
@@ -815,6 +1487,15 @@
 		{
 			can_repeat: true
 			dependencies: ["76115E4AB84A7AEF"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "74A7621C680E9145"
 			rewards: [{
 				exclude_from_claim_all: true
@@ -824,6 +1505,17 @@
 			}]
 			tasks: [{
 				consume_items: true
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "56884DA00E3DE7E1"
 				item: "kubejs:essence_earth"
 				type: "item"
@@ -834,6 +1526,15 @@
 		{
 			can_repeat: true
 			dependencies: ["132E2FA2094CD5E2"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "57D453202729984A"
 			rewards: [{
 				exclude_from_claim_all: true
@@ -843,6 +1544,17 @@
 			}]
 			tasks: [{
 				consume_items: true
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "44F45806504846B0"
 				item: "kubejs:junk"
 				type: "item"
@@ -854,6 +1566,15 @@
 			can_repeat: true
 			dependencies: ["05B1E1D18C37306D"]
 			disable_toast: true
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "minecraft:enchanted_book"
@@ -876,6 +1597,17 @@
 			tasks: [
 				{
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "046CFF48AE482ACB"
 					points: false
 					type: "xp"
@@ -885,6 +1617,17 @@
 					consume_items: true
 					count: 8L
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "2FD4AF1C79779D97"
 					item: "kubejs:dust_experience"
 					type: "item"
@@ -896,6 +1639,15 @@
 		{
 			can_repeat: true
 			dependencies: ["38244A01FB371C21"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "075C9A5043FC9824"
 			rewards: [{
 				exclude_from_claim_all: true
@@ -905,6 +1657,17 @@
 			}]
 			tasks: [{
 				consume_items: true
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "165BCD50E7C52D4F"
 				item: "kubejs:coin_02"
 				type: "item"
@@ -915,6 +1678,15 @@
 		{
 			can_repeat: true
 			dependencies: ["6415470142D7A281"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "4AECE7DC3EE35D3E"
 			rewards: [{
 				id: "5B1B2939099123B6"
@@ -925,6 +1697,17 @@
 				consume_items: true
 				count: 9L
 				disable_toast: true
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "2786AED626EDF30A"
 				item: "minecraft:rotten_flesh"
 				type: "item"
@@ -937,6 +1720,15 @@
 			can_repeat: true
 			dependencies: ["1E9C1429B65E8B67"]
 			disable_toast: true
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:essence_monster_raw"
 			id: "650C412552ED7258"
 			rewards: [{
@@ -948,6 +1740,17 @@
 			tasks: [{
 				consume_items: true
 				disable_toast: true
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "66222AD54D2F318F"
 				item: "kubejs:essence_monster_raw"
 				type: "item"
@@ -958,6 +1761,15 @@
 		{
 			can_repeat: true
 			dependencies: ["1E9C1429B65E8B67"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "minecraft:enchanted_book"
@@ -979,6 +1791,17 @@
 			tasks: [
 				{
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "6D32F515E9E4A495"
 					points: false
 					type: "xp"
@@ -987,6 +1810,17 @@
 				{
 					consume_items: true
 					count: 16L
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "473E105AF9746755"
 					item: "kubejs:dust_experience"
 					type: "item"
@@ -998,6 +1832,15 @@
 		{
 			can_repeat: true
 			dependencies: ["1082AFB9D8CEFAD5"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "minecraft:enchanted_book"
@@ -1019,6 +1862,17 @@
 			tasks: [
 				{
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "0938772C82F41D26"
 					points: false
 					type: "xp"
@@ -1027,6 +1881,17 @@
 				{
 					consume_items: true
 					count: 32L
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "5315A815490975EC"
 					item: "kubejs:dust_experience"
 					type: "item"
@@ -1038,6 +1903,15 @@
 		{
 			can_repeat: true
 			dependencies: ["132E2FA2094CD5E2"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "08E879A642E1E795"
 			rewards: [{
 				exclude_from_claim_all: true
@@ -1047,6 +1921,17 @@
 			}]
 			tasks: [{
 				consume_items: true
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "3D3ABF00573FA483"
 				item: "kubejs:sifted_dust"
 				type: "item"
@@ -1057,6 +1942,15 @@
 		{
 			can_repeat: true
 			dependencies: ["62BC62A1467C3269"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "0C59FC359533AFF0"
 			rewards: [{
 				exclude_from_claim_all: true
@@ -1067,6 +1961,17 @@
 			tasks: [{
 				consume_items: true
 				count: 3L
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "4AD2ECE64AC80690"
 				item: "kubejs:junk"
 				type: "item"
@@ -1077,6 +1982,15 @@
 		{
 			can_repeat: true
 			dependencies: ["1E9C1429B65E8B67"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:spawnercore"
 			id: "59D946DF427124A8"
 			rewards: [{
@@ -1088,6 +2002,17 @@
 				{
 					consume_items: true
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "4BAC0D6105629055"
 					item: "kubejs:spawnercore"
 					type: "item"
@@ -1095,6 +2020,17 @@
 				{
 					consume_items: true
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "0F4B8D6E0A32798B"
 					item: "kubejs:dust_experience"
 					type: "item"
@@ -1106,6 +2042,15 @@
 		{
 			can_repeat: true
 			dependencies: ["6415470142D7A281"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:spawnercore"
 			id: "28D83515989F3082"
 			rewards: [{
@@ -1117,6 +2062,17 @@
 				{
 					consume_items: true
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "5CE691BC9EC5CFFC"
 					item: "kubejs:spawnercore"
 					type: "item"
@@ -1124,6 +2080,17 @@
 				{
 					consume_items: true
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "042E288FFBDF8341"
 					item: "kubejs:dust_alchemical"
 					type: "item"
@@ -1136,6 +2103,15 @@
 		{
 			can_repeat: true
 			dependencies: ["38244A01FB371C21"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:spawnercore"
 			id: "748568380DCC83F9"
 			rewards: [
@@ -1155,12 +2131,34 @@
 				{
 					consume_items: true
 					disable_toast: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "35E069A49A136201"
 					item: "kubejs:spawnercore"
 					type: "item"
 				}
 				{
 					consume_items: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "6384FD77994810CB"
 					item: "kubejs:scraps"
 					type: "item"
@@ -1173,6 +2171,15 @@
 			can_repeat: true
 			dependencies: ["05B1E1D18C37306D"]
 			disable_toast: true
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "5FE1084EFE6826BF"
 			rewards: [{
 				id: "1710B8E987BE191F"
@@ -1182,6 +2189,17 @@
 			subtitle: "With enough knowledge you're able to extract more experience from Experience Scroll"
 			tasks: [{
 				consume_items: true
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "17018AE31786CBFB"
 				item: "kubejs:scroll_exp"
 				type: "item"
@@ -1192,6 +2210,15 @@
 		{
 			can_repeat: true
 			dependencies: ["38244A01FB371C21"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "56F41293FB8092B0"
 			rewards: [{
 				exclude_from_claim_all: true
@@ -1202,6 +2229,17 @@
 			tasks: [{
 				consume_items: true
 				count: 2L
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "6DE2B03E96E4BB14"
 				item: "kubejs:junk"
 				type: "item"
@@ -1212,6 +2250,15 @@
 		{
 			can_repeat: true
 			dependencies: ["6415470142D7A281"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "17F6856DC91BA418"
 			rewards: [{
 				id: "32028830B2A0EAAE"
@@ -1223,6 +2270,17 @@
 				consume_items: true
 				count: 10L
 				disable_toast: true
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "3315BC5B8A8251AB"
 				item: "kubejs:essence_earth"
 				type: "item"
@@ -1234,6 +2292,15 @@
 			can_repeat: true
 			dependencies: ["62BC62A1467C3269"]
 			disable_toast: true
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "25F78253793427D2"
 			rewards: [{
 				id: "79E989A28BE7C8BD"
@@ -1243,6 +2310,17 @@
 			tasks: [{
 				consume_items: true
 				disable_toast: true
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "1D6E674E9FFEDFB4"
 				item: {
 					Count: 1
@@ -1272,6 +2350,15 @@
 				"- you will receive rewards automatically"
 			]
 			disable_toast: true
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "52A87B5763F261C2"
 			rewards: [{
 				exclude_from_claim_all: true
@@ -1282,6 +2369,17 @@
 			tasks: [{
 				consume_items: true
 				disable_toast: true
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "6A7C6A50C9B09E83"
 				item: {
 					Count: 1
@@ -1311,6 +2409,15 @@
 				"- select this quest"
 				"- you will receive rewards automatically"
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "38CA2285DA8C510D"
 			rewards: [{
 				exclude_from_claim_all: true
@@ -1321,6 +2428,17 @@
 			tasks: [{
 				consume_items: true
 				disable_toast: true
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "1AECD04324E3EB27"
 				item: {
 					Count: 1
@@ -1340,6 +2458,15 @@
 		{
 			can_repeat: true
 			dependencies: ["132E2FA2094CD5E2"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "48E8C1E0D395F743"
 			rewards: [{
 				exclude_from_claim_all: true
@@ -1349,6 +2476,17 @@
 			}]
 			tasks: [{
 				consume_items: true
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "70C3B396BA66907F"
 				item: "kubejs:gem_shard"
 				type: "item"
@@ -1358,6 +2496,15 @@
 		}
 		{
 			dependencies: ["1082AFB9D8CEFAD5"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "ftbquests:custom_icon"
@@ -1376,11 +2523,33 @@
 			tasks: [
 				{
 					consume_items: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "65C71D2FE8DFEB3D"
 					item: "minecraft:nether_star"
 					type: "item"
 				}
 				{
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "549B649C2BEB1766"
 					points: true
 					type: "xp"
@@ -1389,6 +2558,17 @@
 				{
 					consume_items: true
 					count: 256L
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "4030A37C97CBA65F"
 					item: { Count: 256, id: "kubejs:dust_experience" }
 					type: "item"
@@ -1400,6 +2580,15 @@
 		}
 		{
 			dependencies: ["76115E4AB84A7AEF"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: {
 				Count: 1
 				id: "ftbquests:custom_icon"
@@ -1418,11 +2607,33 @@
 			tasks: [
 				{
 					consume_items: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "2A8CCB69F44231B4"
 					item: "minecraft:nether_star"
 					type: "item"
 				}
 				{
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "1B1C3FD4D3E50E4F"
 					points: true
 					type: "xp"
@@ -1431,6 +2642,17 @@
 				{
 					consume_items: true
 					count: 256L
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "4E8D4707B26BCDF3"
 					item: { Count: 256, id: "kubejs:dust_alchemical" }
 					type: "item"
@@ -1442,6 +2664,15 @@
 		}
 		{
 			dependencies: ["62BC62A1467C3269"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			icon: "kubejs:levelup"
 			id: "71F8515A02EAFD99"
 			rewards: [{
@@ -1454,11 +2685,33 @@
 			tasks: [
 				{
 					consume_items: true
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "57FB33D3CDE49997"
 					item: "minecraft:nether_star"
 					type: "item"
 				}
 				{
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "1A98C159B94E0BC0"
 					points: true
 					type: "xp"
@@ -1467,6 +2720,17 @@
 				{
 					consume_items: true
 					count: 256L
+					extraquests_options: {
+						aggregation: "AUTO"
+						duration: 600L
+						minimum_contribution: 0L
+						reset_damage: 0b
+						reset_death: 1b
+						reset_logout: 0b
+						shared: 0b
+						timer_enabled: 0b
+						timer_start: "FIRST_PROGRESS"
+					}
 					id: "43349AB722754163"
 					item: { Count: 256, id: "kubejs:scraps" }
 					type: "item"
@@ -1480,6 +2744,15 @@
 			can_repeat: true
 			dependencies: ["1082AFB9D8CEFAD5"]
 			disable_toast: true
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "6EE38986014AB1F9"
 			rewards: [{
 				id: "183725BDB9639764"
@@ -1489,6 +2762,17 @@
 			tasks: [{
 				consume_items: true
 				disable_toast: true
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "7039201816E5CF31"
 				item: {
 					Count: 1
@@ -1508,6 +2792,15 @@
 			can_repeat: true
 			dependencies: ["1E9C1429B65E8B67"]
 			disable_toast: true
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "6D75294B482DCA0F"
 			rewards: [{
 				id: "405BBA7FEA5A3286"
@@ -1518,6 +2811,17 @@
 				consume_items: true
 				count: 16L
 				disable_toast: true
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "5E684B43BC2A5EEA"
 				item: {
 					Count: 1
@@ -1636,6 +2940,15 @@
 		{
 			can_repeat: true
 			dependencies: ["1082AFB9D8CEFAD5"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "3DB588DD1EA5A782"
 			rewards: [{
 				id: "5863FC6B24BEFF7F"
@@ -1645,6 +2958,17 @@
 			tasks: [{
 				consume_items: true
 				disable_toast: true
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "3EF92B7508A8A6D3"
 				item: {
 					Count: 1
@@ -1675,6 +2999,15 @@
 				"- select this quest"
 				"- you will receive rewards automatically"
 			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
 			id: "6972792A2C581BC7"
 			optional: true
 			rewards: [
@@ -1703,6 +3036,17 @@
 			]
 			tasks: [{
 				consume_items: true
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
 				id: "6F9744D64BA43B90"
 				item: {
 					Count: 1

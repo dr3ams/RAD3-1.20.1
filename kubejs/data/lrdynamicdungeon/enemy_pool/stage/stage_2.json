@@ -2,34 +2,25 @@
   "ground": [
     [
       ["minecraft:skeleton", 1, 0, 0, {"ArmorItems":[{"id":"minecraft:chainmail_helmet","Count":1}],"HandItems":[{"id":"minecraft:bow","Count":1}]}],
-	  ["graveyard:corrupted_pillager", 0, 0, 1, {"HandItems":[{"id":"minecraft:crossbow","Count":1}]}],
-	  ["graveyard:corrupted_pillager", 1, 0, 1, {"HandItems":[{"id":"minecraft:crossbow","Count":1}]}]
+	  ["graveyard:corrupted_pillager", 0, 0, 1, {"HandItems":[{"id":"minecraft:crossbow","Count":1}]}]
     ],
     [
-      ["minecraft:husk", 0, 0, 0, {"HandItems":[{"id":"minecraft:iron_axe","Count":1}]}],
       ["minecraft:husk", 1, 0, 1, {"ArmorItems":[{"id":"minecraft:chainmail_helmet","Count":1}],"HandItems":[{"id":"minecraft:iron_axe","Count":1}]}],
-	  ["minecraft:skeleton", 1, 0, 0, {"HandItems":[{"id":"minecraft:bow","Count":1}]}],
 	  ["minecraft:skeleton", 1, 0, 0, {"HandItems":[{"id":"minecraft:bow","Count":1}]}]
     ],
     [
       ["minecraft:zombie", 0, 0, 0, {"HandItems":[{"id":"minecraft:iron_axe","Count":1}]}],
-      ["minecraft:zombie", 1, 0, 1, {"HandItems":[{"id":"minecraft:iron_axe","Count":1}]}],
-	  ["minecraft:skeleton", 1, 0, 0, {"HandItems":[{"id":"minecraft:bow","Count":1}]}],
-      ["graveyard:nightmare", 1, 0, 1]
+	  ["minecraft:skeleton", 1, 0, 0, {"HandItems":[{"id":"minecraft:bow","Count":1}]}]
     ],
     [
-      ["graveyard:corrupted_vindicator", 1, 0, 0, {"HandItems":[{"id":"minecraft:iron_axe","Count":1}]}],
-      ["graveyard:corrupted_vindicator", 0, 0, 1, {"HandItems":[{"id":"minecraft:iron_axe","Count":1}]}],
-      ["graveyard:corrupted_vindicator", 1, 0, 1, {"HandItems":[{"id":"minecraft:iron_axe","Count":1}]}]
+      ["graveyard:corrupted_vindicator", 1, 0, 0, {"HandItems":[{"id":"minecraft:iron_axe","Count":1}]}]
     ],
     [
       ["minecraft:skeleton", 1, 0, 0, {"HandItems":[{"id":"minecraft:bow","Count":1}]}],
-	  ["minecraft:skeleton", 0, 0, 1, {"HandItems":[{"id":"minecraft:bow","Count":1}]}],
 	  ["graveyard:skeleton_creeper", 0, 0, 1]
     ],
     [
-      ["embers:ancient_golem", 0, 0, 0],
-      ["embers:ancient_golem", 1, 0, 0]
+      ["embers:ancient_golem", 0, 0, 0]
     ]
   ],
   "flying": [
@@ -39,7 +30,6 @@
     ],
 	[
 	  ["landsoficaria:ender_jellyfish", 1, 0, 0],
-	  ["landsoficaria:ender_jellyfish", 0, 0, 1],
 	  ["creatures_of_petrichor:wandering_lantern", 0, 1, 0],
 	  ["creatures_of_petrichor:wandering_lantern", 1, 0, 1]
 	],
@@ -66,8 +56,7 @@
     ],
 	[
       ["minecraft:drowned", 1, 0, 0],
-	  ["minecraft:drowned", 0, 0, 0],
-	  ["minecraft:drowned", 0, 0, 1]
+	  ["minecraft:drowned", 0, 0, 0]
     ]
   ],
   "miniboss": [
@@ -87,6 +76,12 @@
     ]
   ],
   "boss": [
+    [
+      ["rad_companion:foundry_brute", 0, 0, 0, {"DRBoss":1}]
+    ],
+    [
+      ["rad_companion:frost_sentinel", 0, 0, 0, {"DRBoss":1}]
+    ],
     [
       ["takesapillage:legioner", 0, 0, 0, {"HandItems":[{"id":"kubejs:boss_killer","Count":1},{"id":"minecraft:shield","Count":1}]}]
     ],

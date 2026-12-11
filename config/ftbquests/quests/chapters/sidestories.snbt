@@ -4426,7 +4426,13 @@
 			id: "52FFC777254F56BD"
 			rewards: [{
 				id: "0FC1836DDA15D963"
-				item: "kubejs:unstable_battery"
+				item: {
+					Count: 1
+					id: "kubejs:unstable_battery"
+					tag: {
+						Damage: 0
+					}
+				}
 				type: "item"
 			}]
 			subtitle: "Find a Red Merchant"

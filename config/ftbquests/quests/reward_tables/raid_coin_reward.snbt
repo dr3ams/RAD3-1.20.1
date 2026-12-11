@@ -1,10 +1,11 @@
 {
 	id: "49C22B0FC2D1114D"
 	loot_size: 1
-	order_index: 98
+	order_index: 97
 	rewards: [
 		{ item: "kubejs:dungeon_recall" }
 		{ item: "kubejs:guard_summon" }
+		{ item: "kubejs:ice_shard" }
 		{ item: "kubejs:kill_multiplier" }
 		{ count: 5, item: "kubejs:emergency_flare" }
 		{
@@ -17,7 +18,15 @@
 			}
 		}
 		{ count: 3, item: "kubejs:sentry_remote" }
-		{ item: "kubejs:unstable_battery" }
+		{
+			item: {
+				Count: 1
+				id: "kubejs:unstable_battery"
+				tag: {
+					Damage: 0
+				}
+			}
+		}
 		{ count: 5, item: "kubejs:bottled_ice" }
 	]
 	title: "Raid coin reward"

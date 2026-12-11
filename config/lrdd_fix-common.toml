@@ -14,6 +14,34 @@
 	#(vanilla keepInventory, but only for this dimension). No grave, nothing to recover.
 	#The punishment is the walk back from the start room.
 	keep-inventory-in-dungeon = true
+	#A lethal hit inside the dungeon does not kill the player: they are pulled back to the start
+	#room with full health, like a Totem of Undying that teleports. No death happens at all
+	#(no death screen, no drops, no grave). Harmful effects and fire are removed, and the player
+	#ignores damage for 3 seconds.
+	#Still a normal death (keep-inventory-in-dungeon applies): /kill, creative, holding a vanilla
+	#Totem of Undying (the totem is used), and always when reset-on-death = true.
+	rescue-instead-of-death = true
+	#When a player is rescued during a boss fight and no other player is still near the boss
+	#room, the boss room's mobs heal to full health, so the boss can't be worn down by dying.
+	rescue-heals-boss = true
+	#Fraction of the player's (vanilla) experience lost per rescue. 0 = none.
+	#RAD3: 0, because raid.js already takes raid XP through rescue-command.
+	#Range: 0.0 ~ 1.0
+	rescue-xp-loss = 0
+	#Rescues allowed per player per run. When they are used up, the next death is a real one
+	#(keep-inventory-in-dungeon still applies). The count starts again with every new run
+	#(Dungeon Pass, reset). 0 = no limit.
+	#Range: 0 ~ 1000
+	rescue-limit = 0
+	#Seconds of Weakness I after arriving in the start room, so a rescued player can't run
+	#straight back into the fight at full strength. 0 = none.
+	#Range: 0 ~ 600
+	rescue-weakness-seconds = 0
+	#Command run after every rescue, as the rescued player, with permission level 2 and no
+	#output (for example a KubeJS command that takes a penalty). Empty = nothing.
+	#RAD3: "raidrescued" (raid.js takes 10% of raid XP in the current rank and 20% of the run score).
+	#Runs in addition to rescue-xp-loss and rescue-weakness-seconds.
+	rescue-command = "raidrescued"
 
 #Full dungeon reset (same as using a Dungeon Pass on the portal).
 #A requested reset is stored in the world and runs as soon as the dungeon has no players
@@ -37,4 +65,15 @@
 	#(the original had no limit).
 	#Range: 1 ~ 64
 	dungeon-portal-max-height = 8
+
+#Lock blocks (the door before a treasure or boss room)
+[locks]
+	#While a player looks at a lock block (within 8 blocks), the mobs of that room that still
+	#have to be killed glow for a moment. The glow is visible to everyone who can see the mob.
+	lock-highlight = true
+	#While a player looks at a lock block, show "Mobs left to kill: N" above their hotbar.
+	lock-actionbar-counter = true
+	#When the last mob of a room dies, players within 64 blocks get the chat message
+	#"Room is cleared, the exit is now open."
+	room-cleared-message = true
 

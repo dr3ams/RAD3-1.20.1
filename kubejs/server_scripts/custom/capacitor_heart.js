@@ -6,7 +6,7 @@
 // 1 durability each. Normal repair and enchantments apply.
 
 const CAP_BASE_BONUS = 4;
-const CAP_MAX_BONUS = 60;
+const CAP_MAX_BONUS = 30;
 const CAP_HIT_STAMINA = 1200; // 4 units at zero health, ~0 at full health
 const CAP_CHECK_INTERVAL = 5; // ticks
 const CAP_ATTR = 'shieldinghealth:attribute.shieldinghealth.shield_value';

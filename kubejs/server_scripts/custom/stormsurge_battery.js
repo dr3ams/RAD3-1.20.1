@@ -2,10 +2,10 @@
 // Zap tempo follows stamina percentage: fast at full stamina, slow near empty.
 // Each zap costs 1 stamina unit and 1 durability. Enchantable by design.
 
-const STORM_RADIUS = 12;
-const STORM_MIN_INTERVAL = 20; // ticks between zaps at full stamina
+const STORM_RADIUS = 10;
+const STORM_MIN_INTERVAL = 60; // ticks between zaps at full stamina
 const STORM_MAX_INTERVAL = 100; // ticks between zaps near empty
-const STORM_STAMINA_PER_ZAP = 300;
+const STORM_STAMINA_PER_ZAP = 600;
 const STORM_ZAP_DAMAGE = 6.0;
 const STORM_SHOCK_TICKS = 100;
 const STORM_SHOCK_CHANCE = 0.35; // per strike: faster tempo keeps it applied
