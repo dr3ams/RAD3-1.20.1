@@ -387,7 +387,7 @@
 		}
 		{
 			dependencies: ["6BB9F5B1E1AE4BDE"]
-			description: ["The fourth and final looting charm. Equipping it will make Eternium nuggets drop from mobs with Ragnarok and the Imagine Breaker will drop from mobs with Dispell 3."]
+			description: ["The fourth and final looting charm. Equipping it will make &bEternium&r nuggets drop from mobs with &bRagnarok&r, and lets you craft the &bImagine Breaker&r (keeping the charm) since &bDispell&r is capped at Rank 1."]
 			extraquests_calendar: {
 				active_quests: 3
 				enabled: 0b
@@ -683,7 +683,7 @@
 		}
 		{
 			dependencies: ["6DF2981982ED9BAE"]
-			description: ["Equipping this allows you to bypass all protective traits and deal damage to the mob directly. Having this equipped is the ONLY way to kill a mob with both Dispell and Dementor. After you get your first one, any extras can be smelted down into chaos ingots."]
+			description: ["Equipping this allows you to bypass protective traits like &bDementor&r, &bDispell&r, and &bAdaptive&r to deal full damage directly. While no longer mandatory (all protective traits are now soft-counters and &bDementor + Dispell&r cannot spawn together), it remains a top-tier endgame DPS curio. Can also be crafted using a &bDispell&r symbol, &bMiracle Ingot&r, &bChaos Ingot&r, and &bMiraculous Looting Charm&r (not consumed)."]
 			extraquests_calendar: {
 				active_quests: 3
 				enabled: 0b
@@ -758,7 +758,7 @@
 		}
 		{
 			dependencies: ["07FAEDB31A2025A5"]
-			description: ["Despite the similar-looking tooltip, the Abrahadabra is far more powerful than the Ring of Reflection. The Abrahadabra gives you immunity to (almost) all traits. Pulling, Repelling, Killer Aura, Ragnarok, they all do nothing to you. Reprint, though, still hurts."]
+			description: ["Despite the similar-looking tooltip, the Abrahadabra is far more powerful than the Ring of Reflection. The Abrahadabra gives you immunity to (almost) all vanilla traits—Pulling, Repelling, Killer Aura, and Ragnarok do nothing to you. Watch out for &bTactical Soft-Traits&r, though!"]
 			extraquests_calendar: {
 				active_quests: 3
 				enabled: 0b
@@ -3181,29 +3181,9 @@
 			}
 			id: "36AF8F60D4EFD9ED"
 			rewards: [{
-				id: "4B8128DCE84350D5"
-				item: {
-					Count: 1
-					id: "relics:infinity_ham"
-					tag: {
-						abilities: {
-							autophagy: {
-								points: 0
-								stats: {
-									feed: 1.33384d
-								}
-							}
-							infusion: {
-								points: 0
-								stats: {
-									duration: 1.20923d
-								}
-							}
-						}
-						pieces: 10
-					}
-				}
-				type: "item"
+				id: "E567DD9A2D3F751D"
+				table_id: 3732160588574957545L
+				type: "random"
 			}]
 			tasks: [{
 				extraquests_options: {
@@ -3309,15 +3289,15 @@
 				""
 				"&oThese traits only appear after Lv.100&r"
 				""
-				"- &3Adaptive:&r Mobs will get memorize and get used to damage types. Higher level allows mobs to memorize more damage types"
-				"- &9Reflect:&r Mobs will reflect direct physical damage. Try to use arrow or magic."
+				"- &3Adaptive:&r Mobs gradually adapt to repeated damage types (softened so specialists are slowed, not walled). Mix damage sources to bypass."
+				"- &9Reflect:&r Mobs reflect a softened portion of direct melee damage. Counter with sustain, armor, burst windows, or ranged/magic."
 				"- &3Grenade:&r Shoot explosive bullet every few seconds after the previous bullet disappears."
 				"- &9Growth:&r Slime only. Slime will grow larger when healed to full health. Growth III slime can be very large."
 				"- &3Split:&r Mobs will split into 2 with half level and same trait (with 1 level lower split trait) when killed. Subsequent mobs won't drop anything."
 				"- &9Drain:&r Mobs will remove random positive potion effects, and increase duration of negative effects on target. Deals more damage if target has negative effects."
-				"- &3Reprint:&r When hit target, copy target equipment enchantments. Increase damage based on target total enchantment points"
-				"- &9Corrosion:&r Appears only after Lv.200. When mob hit target, it will consume target equipment durability based on lost durability. Use Hardened enchantment to mitigate this effect."
-				"- &3Erosion:&r Appears only after Lv.200. When mob hit target, it will consume target equipment durability based on remaining durability. Use Hardened enchantment to mitigate this effect."
+				"- &3Reprint (Replaced):&r Disabled on natural spawns in favor of the 8 &bTactical Soft-Traits&r. Its symbol can still be crafted with Miracle Powder, an Enchanted Book, and an Echo Shard."
+				"- &9Corrosion:&r Appears after Lv.150 (max Rank 2). Applies softened durability pressure based on remaining durability. &bHardened&r helps, but is no longer mandatory."
+				"- &3Erosion:&r Appears after Lv.150 (max Rank 2). Applies softened durability pressure based on lost durability. &bHardened&r helps, but is no longer mandatory."
 				""
 				"&n&4See more on the next page ->&r&r"
 				"{@pagebreak}"
@@ -3339,14 +3319,14 @@
 				"&6Legendary Traits&r"
 				"&oThese traits will only be unlocked when you kills a mob with Rank 5 traits, and appear only after Lv.100&r"
 				""
-				"- &4Dementor:&r Mobs will be immune to physical attack, and their damage will bypass armor"
-				"- &6Dispelling:&r Mobs will be immune to magic attack, and their damage will bypass magical protections. They can also disable enchantments on your equipments for a short time"
+				"- &4Dementor:&r Heavily resists physical attacks (no longer immune) and partially bypasses armor. Cannot spawn naturally alongside &bDispell&r."
+				"- &6Dispelling:&r Heavily resists magic attacks (no longer immune) and briefly disables enchantments (3s/rank). Cannot spawn naturally alongside &bDementor&r."
 				"- &4Teleport:&r Mobs can teleport to avoid physical damage. Try to use magic."
 				"- &6Repelling:&r Mobs will repel you. Use full set insulation enchantment to reduce the force."
 				"- &4Pulling:&r Mobs will pull you toward it. Use full set insulation enchantment to reduce the force."
 				"- &6Master:&r Mobs will summon allies. This trait is only found on special bosses."
 				"- &4Killer Aura:&r Appears only after Lv.300. Mobs will deal damage to nearby targets every few seconds, range indicated by particle effects."
-				"- &6Ragnarok:&r Appears only after Lv.600. When mob hit target, mob will \"seal\" some equipments or curios on target, which can be unsealed by hold using the item for a few seconds."
+				"- &6Ragnarok:&r Appears after Lv.600 (max Rank 1). Briefly seals a single piece of gear (never backpacks or slot-adders), which can be unsealed by holding right-click."
 			]
 			extraquests_calendar: {
 				active_quests: 3
@@ -3542,7 +3522,7 @@
 			}]
 			shape: "square"
 			size: 2.0d
-			subtitle: "Unlock: Kill a mob with both Dispell and Dementor traits"
+			subtitle: "Unlock: Kill a Dementor + Dispell mob (apply a Trait Item to trigger)"
 			tasks: [
 				{
 					advancement: "l2hostility:hostility/kill_dementor"
@@ -3650,6 +3630,62 @@
 			title: "Trait Shop IV"
 			x: -0.5d
 			y: 6.5d
+		}
+		{
+			dependencies: ["544FFD8F98E83BED"]
+			description: [
+				"&bTactical Soft-Traits&r replace hard loadout checks like &bReprint&r on high-level non-boss mobs (Lv. 120+). They test your spacing, burst timing, and sustain without ever vetoing your build."
+				""
+				"- &bFlashfreeze:&r Rapid melee hits stack Slowness (up to III) and chill. Counter with burst windows, hit-and-run, or cleanse."
+				"- &cSpines:&r Direct melee hits inflict a short, capped thorns bleed instead of instant reflection. Sustain or pace heavy blows."
+				"- &aSkittish:&r Ranged hits trigger a brief Speed burst and sideways strafe dash. Lead or time your shots."
+				"- &5Arcane Dampener:&r Rapid consecutive magic hits apply brief Weakness. Pace heavy spells instead of spamming."
+				""
+				"&n&4See more on the next page ->&r&r"
+				"{@pagebreak}"
+				"&bTactical Soft-Traits (Page 2)&r"
+				""
+				"- &7Plated:&r Grants bonus Armor and Toughness above 50% HP. Break through half health to shatter the plating permanently."
+				"- &4Cornered:&r Below 35% HP, becomes enraged with bonus Speed and Attack Damage (no healing or resistance)."
+				"- &6Skirmisher:&r Every 4th rapid melee hit triggers a disengage dash and briefly slows its own swing."
+				"- &dMirror Step:&r Marks your footing with dragon breath rings, then strikes that exact spot 1.5s later. Step or roll out to dodge."
+			]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
+			icon: "l2hostility:adaptive"
+			id: "7A4E91C2B8D305F1"
+			rewards: [{
+				id: "6C82D41E9A0F3B72"
+				type: "xp"
+				xp: 15
+			}]
+			subtitle: "8 custom soft-counters for Lv. 120+ mobs"
+			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
+				id: "5E19A7C34B28D604"
+				title: "Tactical Soft-Traits"
+				type: "checkmark"
+			}]
+			title: "&bTactical Soft-Traits&r"
+			x: -18.0d
+			y: 3.0d
 		}
 	]
 	title: "&7Hostile World&r"

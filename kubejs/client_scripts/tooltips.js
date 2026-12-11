@@ -1,6 +1,6 @@
 ItemEvents.tooltip(event =>{
     event.addAdvanced(Ingredient.all, (item, advanced, text) => {
-        if (item.maxDamage > 0){
+        if (item.maxDamage > 1){
             let durability = String(item.maxDamage - item.damageValue).split(".", 1)
             let maxDurability = String(item.maxDamage).split(".", 1)
             if (item.damageValue/item.maxDamage >= 0.9){
@@ -522,9 +522,7 @@ ItemEvents.tooltip(event =>{
     } else {
       text.add(1, [
         Text.of('• Acquired by disassembling ').white(),
-		Text.of('Artifacts ').gold(),
-		Text.of('or ').white(),
-		Text.of('Relics').darkPurple()
+		Text.of('Artifacts').gold()
 		])
 		text.add(2, [
 	    Text.of('• Looks like it can be re-assembled again in another place . . .').white()
@@ -1728,7 +1726,7 @@ ItemEvents.tooltip(event =>{
 		text.add(18, Text.of("haunt you...").gray().italic())
 		text.add(19, Text.of("The tragic tale of the most popular enchantment. Being famous and").gray().italic())
 		text.add(20, Text.of("powerful is an unescapable curse disguised as a blessing.").gray().italic())
-	})	
+	})
 
 // THE END	
 })

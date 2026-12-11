@@ -234,24 +234,20 @@ ItemEvents.tooltip((event) => {
         {
             id: 'kubejs:bottled_ice',
             lore: 'A glass flask containing a shard of true-ice',
-            mechanics: ['§f• Effective against liquids or entities', '§b• Must be thrown directly at a liquid'],
+            mechanics: [
+                '§f• Effective against liquids or entities', '§b• Must be thrown directly at a liquid',
+                '§e• 8 blocks range',
+                '§6• Used on water or lava: Freezes all water and lava in a 5x5 area',
+                '§6• Used on entity: Immobilizes and blocks healing of a targeted enemy',
+                '§d• Effect lasts 16 seconds, then minor slowing for 16 seconds afterwards.',
+                '§2• Consumable (1 use)',
+            ],
         },
         {
             id: 'kubejs:dungeon_recall',
             lore: 'A pulsating artifact that remembers where you started',
             mechanics: [
                 '§f• Teleports user to the dungeon entry coordinates',
-                '§2• Consumable (1 use)',
-                '§8• Only functions within the Raid dimension',
-            ],
-        },
-        {
-            id: 'kubejs:ice_shard',
-            lore: 'The frozen shard from an ancient ice elemental',
-            mechanics: [
-                '§6• Immobilizes and blocks healing of all nearby enemies',
-                '§e• 8 blocks radius',
-                '§d• Effect lasts 12 seconds',
                 '§2• Consumable (1 use)',
                 '§8• Only functions within the Raid dimension',
             ],

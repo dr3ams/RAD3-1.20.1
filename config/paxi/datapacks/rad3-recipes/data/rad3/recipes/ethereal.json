@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": {
+      "item": "hmag:soul_powder"
+    },
+    "B": {
+      "item": "minecraft:book"
+    },
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "E": {
+      "item": "endrem:undead_soul"
+    }
+  },
+  "pattern": [
+    "LAE",
+    "ABA",
+    "EAL"
+  ],
+  "result": {
+    "item": "minecraft:enchanted_book",
+    "nbt": {
+      "StoredEnchantments": [
+        {
+          "id": "radenchants:ethereal",
+          "lvl": 1
+        }
+      ]
+    }
+  }
+}

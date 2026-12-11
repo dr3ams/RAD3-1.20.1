@@ -961,31 +961,6 @@ ItemEvents.rightClicked(event => {
         item.count--;
     }
 
-    // --- FREEZE ITEM ---
-    if (item.id == 'kubejs:ice_shard') {
-		if (!player.persistentData.inRaid) {
-            player.tell(Text.of("§cThis item only hums with power inside a dungeon."));
-            return;
-        }
-        player.tell(Text.of("§9❄ Shattering the air around you!"));
-        level.playSound(null, player.blockX, player.blockY, player.blockZ, 'minecraft:entity.player.hurt_freeze', 'players', 1.0, 0.5);
-
-        // Find all monsters in radius
-        let targets = level.getEntities().filter(e => e.isMonster() && e.distanceToEntity(player) < RAID_CONFIG.freezeRadius);
-        
-        targets.forEach(mob => {
-            // Apply Mowzies Frozen (Complete immobilization) + no healing + Glowing
-            mob.potionEffects.add('mowziesmobs:frozen', RAID_CONFIG.freezeDuration, 0);
-            mob.potionEffects.add('attributeslib:grievous', RAID_CONFIG.freezeDuration, 4);
-            mob.potionEffects.add('minecraft:glowing', RAID_CONFIG.freezeDuration, 0);
-            
-            // Particle effect at each mob
-            server.runCommandSilent(`particle minecraft:snowflake ${mob.x} ${mob.y + 1} ${mob.z} 0.5 0.5 0.5 0.1 20`);
-        });
-
-        player.swing();
-        item.count--; // Consume item
-    }
     // --- KILL MULTIPLIER ITEM ---
     if (item.id == 'kubejs:kill_multiplier') {
         if (!player.persistentData.inRaid) {

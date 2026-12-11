@@ -176,7 +176,7 @@ enableEquipmentDatapack = true
 	greedDropFactor = 2.0
 	#Trait item drop rate per rank when using Curse of Envy
 	#Range: 0.0 ~ 1.0
-	envyDropRate = 0.025
+	envyDropRate = 0.06
 	#Bottle of Curse drop rate per level when using Curse of Gluttony
 	#Range: 0.0 ~ 1.0
 	gluttonyBottleDropRate = 0.025
@@ -226,16 +226,16 @@ enableEquipmentDatapack = true
 	speedy = 0.1
 	#Regen rate for Regeneration trait per second per level
 	#Range: 0.0 ~ 1000.0
-	regen = 0.005
+	regen = 0.003
 	#Damage factor for Adaptive. Higher means less reduction
 	#Range: 0.0 ~ 1000.0
-	adaptFactor = 0.8
+	adaptFactor = 0.88
 	#Reflect factor per level for Reflect. 0.5 means reflect 50% damage (then scaled by level bonus)
 	#Range: 0.0 ~ 1000.0
-	reflectFactor = 0.1
+	reflectFactor = 0.05
 	#Duration in ticks for enchantments to be disabled per level for Dispell
 	#Range: 1 ~ 60000
-	dispellTime = 200
+	dispellTime = 60
 	#Duration in seconds to set target on fire by Fiery
 	#Range: 0 ~ 3000
 	fieryTime = 5
@@ -283,19 +283,19 @@ enableEquipmentDatapack = true
 	repellStrength = 0.11
 	#Fraction of remaining durability to corrode, per trait rank
 	#Range: 0.0 ~ 1.0
-	corrosionDurability = 0.3
+	corrosionDurability = 0.08
 	#Damage bonus when nothing to corrode
 	#Range: 0.0 ~ 1.0
-	corrosionDamage = 0.25
+	corrosionDamage = 0.15
 	#Fraction of lost durability to erode, per trait rank
 	#Range: 0.0 ~ 1.0
-	erosionDurability = 0.1
+	erosionDurability = 0.05
 	#Damage bonus when nothing to erode
 	#Range: 0.0 ~ 1.0
-	erosionDamage = 0.25
+	erosionDamage = 0.1
 	#Seal time per level for Ragnarok
 	#Range: 1 ~ 1000
-	ragnarokTime = 20
+	ragnarokTime = 12
 	#Allow Ragnarok to seal items with Backpack in its id
 	ragnarokSealBackpack = false
 	#Allow Ragnarok to seal curios items that adds curios slot
@@ -338,10 +338,10 @@ enableEquipmentDatapack = true
 	pullingStrength = 0.125
 	#Reprint damage factor per enchantment point
 	#Range: 0.0 ~ 1.0
-	reprintDamage = 0.01
+	reprintDamage = 0.005
 	#Reprint will gain Void Touch 20 and Vanishing Curse when it hits a mob with max Enchantment level of X or higher
 	#Range: 0 ~ 10000
-	reprintBypass = 11
+	reprintBypass = 25
 	#Effect range for trait gravity
 	#Range: 0 ~ 100
 	gravityRange = 6
@@ -354,11 +354,11 @@ enableEquipmentDatapack = true
 	#Damage Bonus Factor for enchantment bypassing damage
 	#Example: 0.5 means +2% per level damage bonus becoming +1% per level
 	#Range: 0.0 ~ 1.0
-	dispellDamageFactor = 0.5
+	dispellDamageFactor = 0.3
 	#Damage Bonus Factor for dementor-affected damage
 	#Example: 0.5 means +2% per level damage bonus becoming +1% per level
 	#Range: 0.0 ~ 1.0
-	dementorDamageFactor = 0.5
+	dementorDamageFactor = 0.3
 	#Damage Bonus Factor for grenade damage
 	#Example: 0.5 means +2% per level damage bonus becoming +1% per level
 	#Range: 0.0 ~ 1.0
@@ -373,14 +373,14 @@ enableEquipmentDatapack = true
 	#Example: 2 means 16 -> 4, 1024 -> 10
 	#Example: 10 means 100 -> 2, 1000000 -> 6
 	#Range: 1.01 ~ 100.0
-	dispellDamageReductionBase = 2.0
+	dispellDamageReductionBase = 1.08
 	#Damage Reduction Base for Dementor
 	#Magic damage will take a log with base of this config number
 	#Example: 1.1 means 100 -> 48, 1000 -> 72
 	#Example: 2 means 16 -> 4, 1024 -> 10
 	#Example: 10 means 100 -> 2, 1000000 -> 6
 	#Range: 1.01 ~ 100.0
-	dementorDamageReductionBase = 2.0
+	dementorDamageReductionBase = 1.08
 
 ["Trait toggle"]
 	allow_tank = true
@@ -408,7 +408,7 @@ enableEquipmentDatapack = true
 	allow_teleport = true
 	allow_repelling = true
 	allow_pulling = true
-	allow_reprint = true
+	allow_reprint = false
 	allow_killer_aura = true
 	allow_ragnarok = true
 	allow_weakness = true

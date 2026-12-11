@@ -17,7 +17,7 @@
 		{
 			color: 8751494
 			height: 10.0d
-			image: "relics:textures/gui/description/ability/stats_background.png"
+			image: "minecraft:textures/gui/demo_background.png"
 			rotation: 0.0d
 			width: 20.0d
 			x: -5.0d
@@ -229,7 +229,7 @@
 		}
 		{
 			height: 1.0d
-			image: "relics:textures/hud/abilities/arrow_right.png"
+			image: "ftblibrary:textures/icons/right.png"
 			rotation: 0.0d
 			width: 1.0d
 			x: -12.0d
@@ -237,7 +237,7 @@
 		}
 		{
 			height: 1.0d
-			image: "relics:textures/hud/abilities/arrow_right.png"
+			image: "ftblibrary:textures/icons/right.png"
 			rotation: 0.0d
 			width: 1.0d
 			x: -12.0d
@@ -333,8 +333,8 @@
 			image: "apotheotic_additions:block/metal_barrel_bottom"
 			rotation: 0.0d
 			width: 1.0d
-			x: 2.5d
-			y: -1.0d
+			x: 1.0d
+			y: 1.0d
 		}
 		{
 			height: 1.0d
@@ -342,8 +342,42 @@
 			order: 1
 			rotation: 0.0d
 			width: 1.0d
-			x: 2.5d
-			y: -1.0d
+			x: 1.0d
+			y: 1.0d
+		}
+		{
+			height: 1.0d
+			image: "sophisticatedstorage:block/diamond_barrel_bottom"
+			order: 1
+			rotation: 0.0d
+			width: 1.0d
+			x: -9.5d
+			y: 1.0d
+		}
+		{
+			height: 1.0d
+			image: "sophisticatedstorage:block/diamond_barrel_bottom"
+			order: 1
+			rotation: 0.0d
+			width: 1.0d
+			x: -11.0d
+			y: 1.0d
+		}
+		{
+			height: 1.0d
+			image: "apotheotic_additions:block/metal_barrel_bottom"
+			rotation: 0.0d
+			width: 1.0d
+			x: -9.5d
+			y: 1.0d
+		}
+		{
+			height: 1.0d
+			image: "apotheotic_additions:block/metal_barrel_bottom"
+			rotation: 0.0d
+			width: 1.0d
+			x: -11.0d
+			y: 1.0d
 		}
 	]
 	order_index: 4
@@ -1719,9 +1753,75 @@
 				id: "62071BB5BB77A00F"
 				type: "checkmark"
 			}]
-			title: "Complete 'Hunt Never Stops' chapter and fill the Bestiary"
-			x: 2.5d
-			y: -1.0d
+			title: "Complete 'Hunt Never Stops' chapter"
+			x: 1.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["7EC189A69D6E239B"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
+			icon: "apotheosis:library"
+			id: "03D7554B2F76CC40"
+			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
+				id: "3A38947BA4CAE9C0"
+				title: "Enchanted"
+				type: "checkmark"
+			}]
+			title: "&6Complete&r &2'Enchanting'&r &6chapter&r"
+			x: -11.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["7F5EF3CC187F7DAE"]
+			extraquests_calendar: {
+				active_quests: 3
+				enabled: 0b
+				pool: ""
+				reset_time: "06:00"
+				timezone: "UTC"
+				weekday: 1
+				weekly: 0b
+			}
+			icon: "cataclysm:music_disc_maledictus"
+			id: "1402BA9DC08A6646"
+			tasks: [{
+				extraquests_options: {
+					aggregation: "AUTO"
+					duration: 600L
+					minimum_contribution: 0L
+					reset_damage: 0b
+					reset_death: 1b
+					reset_logout: 0b
+					shared: 0b
+					timer_enabled: 0b
+					timer_start: "FIRST_PROGRESS"
+				}
+				id: "3CA23D334256BF21"
+				title: "Ultimate Collector"
+				type: "checkmark"
+			}]
+			title: "&6Complete&r &2'Collections'&r &6chapter&r"
+			x: -9.5d
+			y: 1.0d
 		}
 	]
 	title: "&6⭐ Milestones&r"

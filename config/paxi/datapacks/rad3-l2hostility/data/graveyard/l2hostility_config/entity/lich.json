@@ -111,7 +111,13 @@
         ],
         "spawnInterval": 40
       },
-      "blacklist": [],
+      "blacklist": [
+        "l2hostility:adaptive",
+        "l2hostility:dementor",
+        "l2hostility:ragnarok",
+        "l2hostility:regenerate",
+        "l2hostility:reprint"
+      ],
       "difficulty": {
         "apply_chance": 1.0,
         "base": 30,
@@ -139,16 +145,6 @@
           "trait": "l2hostility:protection"
         },
         {
-          "free": 5,
-          "min": 5,
-          "trait": "l2hostility:adaptive"
-        },
-        {
-          "free": 5,
-          "min": 5,
-          "trait": "l2hostility:regenerate"
-        },
-        {
           "free": 3,
           "min": 3,
           "trait": "l2hostility:drain"
@@ -159,29 +155,14 @@
           "trait": "l2hostility:cursed"
         },
         {
-          "free": 3,
-          "min": 3,
+          "free": 1,
+          "min": 1,
           "trait": "l2hostility:dispell"
         },
         {
           "free": 3,
           "min": 3,
-          "trait": "l2hostility:ragnarok"
-        },
-        {
-          "free": 3,
-          "min": 3,
           "trait": "l2hostility:killer_aura"
-        },
-        {
-          "free": 1,
-          "min": 1,
-          "trait": "l2hostility:dementor"
-        },
-        {
-          "free": 1,
-          "min": 1,
-          "trait": "l2hostility:reprint"
         },
         {
           "free": 1,

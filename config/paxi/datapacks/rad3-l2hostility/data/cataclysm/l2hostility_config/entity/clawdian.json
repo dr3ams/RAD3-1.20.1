@@ -2,7 +2,13 @@
   "list": [
     {
       "attackScale": 0.8,
-      "blacklist": [ "l2hostility:invisible" ],
+      "blacklist": [
+        "l2hostility:invisible",
+        "l2hostility:dementor",
+        "l2hostility:regenerate",
+        "l2hostility:reprint",
+        "l2hostility:ragnarok"
+      ],
       "difficulty": {
         "apply_chance": 1.0,
         "base": 30,
@@ -43,16 +49,6 @@
           "free": 1,
           "min": 1,
           "trait": "l2hostility:dispell"
-        },
-        {
-          "cap": false,
-          "condition": {
-            "chance": 1.0,
-            "lv": 250
-          },
-          "free": 0,
-          "min": 1,
-          "trait": "l2hostility:regenerate"
         }
       ]
     }
