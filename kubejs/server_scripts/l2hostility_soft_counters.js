@@ -27,9 +27,13 @@ const L2SOFT_CONFIG = {
     // Prune check runs every N hurt events (no tick loop).
     pruneEveryHits: 200,
 
-    // Natural roll chance for high-level non-boss mobs (Lv. 120+)
+    // Extra script-side roll for high-level non-boss mobs. L2Hostility already rolls the soft traits itself
+    // (weights in data/rad_l2soft/l2hostility_config/trait/), so this is off by default to avoid a double roll.
     naturalSoftTraitMinLevel: 120,
-    naturalSoftTraitChance: 0.16,
+    naturalSoftTraitChance: 0.0,
+
+    // At most this many soft traits per mob. Extras that L2Hostility rolls are removed (counter-play stays readable).
+    maxSoftTraitsPerMob: 1,
 
     // 1. Flashfreeze (Melee chill ramp)
     flashfreeze: {
@@ -204,6 +208,21 @@ try {
     }
 } catch (e) {}
 
+// Entity-type tags for boss detection. EntityType.is() needs a real TagKey: passing a plain string from
+// Rhino throws, which is why the old tag checks silently never matched.
+let BOSS_ENTITY_TAGS = [];
+try {
+    // l2hostility:semiboss is deliberately NOT here: it also holds mini-bosses (ravager, mutants, dragons)
+    // that should keep soft traits and normal L2H traits.
+    let bossTagIds = ['forge:bosses', 'l2hostility:boss_trait_blacklist'];
+    for (let i = 0; i < bossTagIds.length; i++) {
+        BOSS_ENTITY_TAGS.push($TagKey.create($Registries.ENTITY_TYPE, new $ResourceLocation(bossTagIds[i])));
+    }
+} catch (e) {}
+
+// L2Hostility traits that must never stay on a boss (soft traits are stripped from bosses too)
+const BOSS_BANNED_TRAITS = ['l2hostility:adaptive', 'l2hostility:regenerate', 'l2hostility:reprint', 'l2hostility:ragnarok'];
+
 // ==============================================================================
 // RUNTIME TRACKERS (Cleaned up on mob death)
 // ==============================================================================
@@ -341,28 +360,51 @@ function getTraitMap(entity, cap) {
     return result;
 }
 
-function removeTraitById(cap, entity, targetId) {
-    if (!cap) return false;
+function traitIdOf(trait) {
+    if (!trait) return '';
+    try {
+        if (trait.getID) return String(trait.getID());
+        if (trait.getRegistryName) return String(trait.getRegistryName());
+    } catch (e) {}
+    return '';
+}
+
+/**
+ * Removes every trait whose id is a key of idSet. Returns the number removed.
+ * Keys are collected first and removed after the loop (removing while iterating throws a CME, which the old
+ * version swallowed). If MobTraitCap has no removeTrait() in this L2Hostility build, the map entry is removed directly.
+ */
+function removeTraitsByIds(cap, entity, idSet) {
+    if (!cap) return 0;
+    let removed = 0;
     try {
         let mapObj = cap.traits || (cap.getTraits ? cap.getTraits() : null);
-        if (!mapObj || !mapObj.keySet) return false;
-        let toRemove = null;
+        if (!mapObj || !mapObj.keySet) return 0;
+        let toRemove = [];
         let it = mapObj.keySet().iterator();
         while (it.hasNext()) {
             let trait = it.next();
-            let id = trait.getID ? String(trait.getID()) : (trait.getRegistryName ? String(trait.getRegistryName()) : '');
-            if (id === targetId) {
-                toRemove = trait;
-                break;
-            }
+            if (idSet[traitIdOf(trait)]) toRemove.push(trait);
         }
-        if (toRemove !== null) {
-            cap.removeTrait(toRemove);
-            if (cap.syncToClient) cap.syncToClient(entity);
-            return true;
+        for (let i = 0; i < toRemove.length; i++) {
+            let done = false;
+            try {
+                if (cap.removeTrait) { cap.removeTrait(toRemove[i]); done = true; }
+            } catch (e) {}
+            if (!done || mapObj.containsKey(toRemove[i])) mapObj.remove(toRemove[i]);
+            if (!mapObj.containsKey(toRemove[i])) removed++;
         }
-    } catch (e) {}
-    return false;
+        if (removed > 0 && cap.syncToClient) cap.syncToClient(entity);
+    } catch (e) {
+        if (L2SOFT_CONFIG.debug) console.warn('[RAD3 L2Soft] trait removal error: ' + e);
+    }
+    return removed;
+}
+
+function removeTraitById(cap, entity, targetId) {
+    let set = {};
+    set[targetId] = true;
+    return removeTraitsByIds(cap, entity, set) > 0;
 }
 
 function isBossEntity(entity) {
@@ -373,10 +415,45 @@ function isBossEntity(entity) {
         if (entity.isBoss && entity.isBoss()) return true;
     } catch (e) {}
     try {
-        if (entity.entityType.is('forge:bosses')) return true;
-        if (entity.entityType.is('l2hostility:boss_trait_blacklist')) return true;
+        let et = entity.getType ? entity.getType() : null;
+        // KubeJS may shadow getType() with a String id; fall back to the raw EntityType
+        if (!et || typeof et === 'string' || !et.is) et = entity.entityType;
+        if (et && et.is) {
+            for (let i = 0; i < BOSS_ENTITY_TAGS.length; i++) {
+                if (et.is(BOSS_ENTITY_TAGS[i])) return true;
+            }
+        }
     } catch (e) {}
     return false;
+}
+
+/**
+ * Strips boss-banned L2H traits and all soft traits from a boss. Safe to call often: it only touches the map
+ * when something banned is present. Returns true if anything was removed.
+ */
+function enforceBossRules(entity, cap, traits) {
+    let ban = {};
+    let any = false;
+    for (let i = 0; i < BOSS_BANNED_TRAITS.length; i++) {
+        if (traits[BOSS_BANNED_TRAITS[i]]) { ban[BOSS_BANNED_TRAITS[i]] = true; any = true; }
+    }
+    for (let i = 0; i < SOFT_TRAIT_POOL.length; i++) {
+        if (traits[SOFT_TRAIT_POOL[i]]) { ban[SOFT_TRAIT_POOL[i]] = true; any = true; }
+    }
+    if (entity.persistentData.contains('radSoftTrait')) {
+        entity.persistentData.remove('radSoftTrait');
+        any = true;
+    }
+    if (!any) return false;
+    clearAttrModifier(entity, 'minecraft:generic.armor', ATTR_IDS.platedArmor);
+    clearAttrModifier(entity, 'minecraft:generic.armor_toughness', ATTR_IDS.platedTough);
+    clearAttrModifier(entity, 'minecraft:generic.movement_speed', ATTR_IDS.corneredSpeed);
+    clearAttrModifier(entity, 'minecraft:generic.attack_damage', ATTR_IDS.corneredDamage);
+    let n = removeTraitsByIds(cap, entity, ban);
+    let keys = Object.keys(ban);
+    for (let i = 0; i < keys.length; i++) delete traits[keys[i]];
+    if (L2SOFT_CONFIG.debug) console.info('[RAD3 L2Soft] boss ' + entity.type + ': stripped ' + n + ' trait(s): ' + keys.join(', '));
+    return true;
 }
 
 function initPlatedIfNeeded(entity) {
@@ -441,6 +518,66 @@ function assignSoftTrait(entity, traitId, cap) {
     if (normalized === 'rad_l2soft:plated') {
         initPlatedIfNeeded(entity);
     }
+}
+
+/**
+ * All soft traits on the mob as a set ({ id: true }). L2Hostility can roll the registered soft traits on its own,
+ * so a mob may carry several (e.g. Flashfreeze + Spines): every one of them must be active, not just the first.
+ */
+function getEntitySoftTraits(entity, traitMap) {
+    let set = {};
+    let any = false;
+    for (let i = 0; i < SOFT_TRAIT_POOL.length; i++) {
+        if (traitMap[SOFT_TRAIT_POOL[i]]) { set[SOFT_TRAIT_POOL[i]] = true; any = true; }
+    }
+    if (entity.persistentData && entity.persistentData.contains('radSoftTrait')) {
+        let val = String(entity.persistentData.getString('radSoftTrait'));
+        if (val) { set[LEGACY_ALIASES[val] || val] = true; any = true; }
+    }
+    return any ? set : null;
+}
+
+/**
+ * Trims a mob down to maxSoftTraitsPerMob soft traits. The kept trait is stable across reloads:
+ * the one recorded in persistentData (radSoftTrait) wins, otherwise a random pick. Returns the kept set or null.
+ */
+function trimSoftTraits(entity, cap, traits) {
+    let softSet = getEntitySoftTraits(entity, traits);
+    if (!softSet) return null;
+    let ids = Object.keys(softSet);
+    let max = Math.max(0, L2SOFT_CONFIG.maxSoftTraitsPerMob);
+    if (ids.length <= max) return softSet;
+
+    let keep = [];
+    let recorded = entity.persistentData.contains('radSoftTrait') ? String(entity.persistentData.getString('radSoftTrait')) : '';
+    recorded = LEGACY_ALIASES[recorded] || recorded;
+    if (recorded && softSet[recorded] && max > 0) keep.push(recorded);
+    let rest = ids.filter(id => id !== recorded);
+    while (keep.length < max && rest.length > 0) {
+        keep.push(rest.splice(Math.floor(Math.random() * rest.length), 1)[0]);
+    }
+
+    let drop = {};
+    let kept = {};
+    for (let i = 0; i < keep.length; i++) kept[keep[i]] = true;
+    for (let i = 0; i < ids.length; i++) if (!kept[ids[i]]) drop[ids[i]] = true;
+
+    if (drop['rad_l2soft:plated']) {
+        clearAttrModifier(entity, 'minecraft:generic.armor', ATTR_IDS.platedArmor);
+        clearAttrModifier(entity, 'minecraft:generic.armor_toughness', ATTR_IDS.platedTough);
+    }
+    if (drop['rad_l2soft:cornered']) {
+        clearAttrModifier(entity, 'minecraft:generic.movement_speed', ATTR_IDS.corneredSpeed);
+        clearAttrModifier(entity, 'minecraft:generic.attack_damage', ATTR_IDS.corneredDamage);
+    }
+    removeTraitsByIds(cap, entity, drop);
+    let dropIds = Object.keys(drop);
+    for (let i = 0; i < dropIds.length; i++) delete traits[dropIds[i]];
+
+    if (keep.length > 0) entity.persistentData.putString('radSoftTrait', keep[0]);
+    else entity.persistentData.remove('radSoftTrait');
+    if (L2SOFT_CONFIG.debug) console.info('[RAD3 L2Soft] ' + entity.type + ': kept ' + (keep.join(', ') || 'none') + ', dropped ' + dropIds.join(', '));
+    return keep.length > 0 ? kept : null;
 }
 
 function getEntitySoftTrait(entity, traitMap) {
@@ -565,8 +702,17 @@ EntityEvents.spawned(event => {
         }
     } catch (e) {}
 
-    event.server.scheduleInTicks(1, () => {
-        if (!entity || !entity.isAlive()) return;
+    // L2Hostility generates traits on the mob's first tick with chunk difficulty available, which is not always
+    // before our 1-tick check (bosses loaded with their structure chunk are the usual case). So the sanitizer runs
+    // a few times after the spawn: 3 one-off scheduled calls per spawn, still no tick loop.
+    let passes = [1, 20, 100];
+    for (let p = 0; p < passes.length; p++) {
+        event.server.scheduleInTicks(passes[p], () => sanitizeMob(entity));
+    }
+});
+
+function sanitizeMob(entity) {
+        if (!entity || !entity.isAlive() || entity.isRemoved()) return;
         let cap = getTraitCap(entity);
         let traits = getTraitMap(entity, cap);
         let changed = false;
@@ -582,22 +728,17 @@ EntityEvents.spawned(event => {
                 }
             }
 
-            // B. Enforce Boss Blacklist
+            // B. Enforce Boss Blacklist (banned L2H traits + every soft trait)
             if (boss) {
-                let banned = ['l2hostility:adaptive', 'l2hostility:regenerate', 'l2hostility:reprint', 'l2hostility:ragnarok'];
-                for (let i = 0; i < banned.length; i++) {
-                    if (traits[banned[i]] && removeTraitById(cap, entity, banned[i])) {
-                        delete traits[banned[i]];
-                        changed = true;
-                    }
-                }
+                enforceBossRules(entity, cap, traits);
+                return;
             }
 
             // C. Replace Reprint, or roll a natural Soft-Trait ONCE on Lv. 120+ non-boss mobs
             if (traits['l2hostility:reprint']) {
                 removeTraitById(cap, entity, 'l2hostility:reprint');
                 delete traits['l2hostility:reprint'];
-                assignSoftTrait(entity, pickRandomSoftTrait(), cap);
+                if (!getEntitySoftTraits(entity, traits)) assignSoftTrait(entity, pickRandomSoftTrait(), cap);
                 changed = true;
             } else if (!boss && !entity.persistentData.getBoolean('radSoftRolled')
                     && cap.getLevel && cap.getLevel() >= L2SOFT_CONFIG.naturalSoftTraitMinLevel) {
@@ -612,20 +753,20 @@ EntityEvents.spawned(event => {
             }
         }
 
-        // Re-apply modifiers that do not survive a reload
-        let existingSoft = getEntitySoftTrait(entity, traits);
-        // Mobs from v3/v3.1 only have it in persistentData: add it to the trait list so it shows
-        if (existingSoft && cap && !traits[existingSoft]) addSoftTraitToCap(entity, cap, existingSoft);
-        if (existingSoft === 'rad_l2soft:plated') {
-            initPlatedIfNeeded(entity);
-        } else if (existingSoft === 'rad_l2soft:cornered' && entity.persistentData.getBoolean('radCorneredActive')) {
-            applyCornered(entity);
+        // One soft trait per mob, then re-apply modifiers that do not survive a reload
+        let softSet = trimSoftTraits(entity, cap, traits);
+        if (!softSet) return;
+        let softIds = Object.keys(softSet);
+        for (let i = 0; i < softIds.length; i++) {
+            // Mobs from v3/v3.1 only have it in persistentData: add it to the trait list so it shows
+            if (cap && !traits[softIds[i]]) addSoftTraitToCap(entity, cap, softIds[i]);
         }
-    });
-});
+        if (softSet['rad_l2soft:plated']) initPlatedIfNeeded(entity);
+        if (softSet['rad_l2soft:cornered'] && entity.persistentData.getBoolean('radCorneredActive')) applyCornered(entity);
+}
 
 // ==============================================================================
-// 2. COMBAT ENGINE: CURATED 7 SOFT-TRAITS & SUBTLE ACTIONBAR FEEDBACK
+// 2. COMBAT ENGINE: CURATED 8 SOFT-TRAITS & SUBTLE ACTIONBAR FEEDBACK
 // ==============================================================================
 EntityEvents.hurt(event => {
     const { entity, source, level, server } = event;
@@ -641,7 +782,10 @@ EntityEvents.hurt(event => {
     if (attacker && attacker.isPlayer() && !entity.isPlayer()) {
         let cap = getTraitCap(entity);
         let traits = getTraitMap(entity, cap);
-        let softTrait = getEntitySoftTrait(entity, traits);
+        // Lazy boss enforcement: catches traits generated after the spawn passes and bosses saved before this fix
+        let boss = isBossEntity(entity);
+        if (boss && cap) enforceBossRules(entity, cap, traits);
+        let softSet = boss ? null : trimSoftTraits(entity, cap, traits);
         let msgId = getDamageMsgId(source);
         let melee = isMeleeDamage(source);
         let magic = isMagicDamage(source);
@@ -650,7 +794,7 @@ EntityEvents.hurt(event => {
         let playerUuid = String(attacker.stringUuid);
 
         if (L2SOFT_CONFIG.debug) {
-            attacker.tell(Text.of('§8[L2Soft] §7msgId=§f' + msgId + ' §7melee=§e' + melee + ' §7ranged=§a' + ranged + ' §7magic=§d' + magic + ' §7soft=§b' + (softTrait || 'none')));
+            attacker.tell(Text.of('§8[L2Soft] §7msgId=§f' + msgId + ' §7melee=§e' + melee + ' §7ranged=§a' + ranged + ' §7magic=§d' + magic + ' §7soft=§b' + (softSet ? Object.keys(softSet).join(',') : 'none')));
         }
 
         // A1. Subtle Actionbar Feedback for Vanilla L2Hostility Traits
@@ -674,12 +818,12 @@ EntityEvents.hurt(event => {
             attacker.persistentData.putInt('radLastAdaptStreak', streak);
         }
 
-        if (!softTrait) return;
+        if (!softSet) return;
         let st = stateOf(mobUuid, now);
         let pair = pairOf(st, playerUuid);
 
         // 1. FLASHFREEZE (Melee chill ramp — stacks Slowness I -> III + freeze ticks)
-        if (softTrait === 'rad_l2soft:flashfreeze' && melee) {
+        if (softSet['rad_l2soft:flashfreeze'] && melee) {
             let cfg = L2SOFT_CONFIG.flashfreeze;
             pair.ffStacks = (now - pair.ffTick) > cfg.windowTicks ? 1 : Math.min(cfg.maxStacks, pair.ffStacks + 1);
             pair.ffTick = now;
@@ -695,7 +839,7 @@ EntityEvents.hurt(event => {
         }
 
         // 2. SPINES (Direct melee hit deals capped thorns as a 3-tick bleed)
-        if (softTrait === 'rad_l2soft:spines' && melee) {
+        if (softSet['rad_l2soft:spines'] && melee) {
             let cfg = L2SOFT_CONFIG.spines;
             if ((now - pair.spines) >= cfg.cooldownTicks) {
                 pair.spines = now;
@@ -720,7 +864,7 @@ EntityEvents.hurt(event => {
         }
 
         // 3. SKITTISH (Ranged hit triggers brief Speed II + sideways strafe dash)
-        if (softTrait === 'rad_l2soft:skittish' && ranged) {
+        if (softSet['rad_l2soft:skittish'] && ranged) {
             let cfg = L2SOFT_CONFIG.skittish;
             if ((now - st.skittish) >= cfg.cooldownTicks) {
                 st.skittish = now;
@@ -742,7 +886,7 @@ EntityEvents.hurt(event => {
         }
 
         // 4. PLATED (Armor & Toughness bonus above 50% HP; cracks below 50%)
-        if (softTrait === 'rad_l2soft:plated') {
+        if (softSet['rad_l2soft:plated']) {
             if (!entity.persistentData.getBoolean('radPlatedCracked')) {
                 if (!entity.persistentData.getBoolean('radPlatedActive')) {
                     initPlatedIfNeeded(entity);
@@ -766,7 +910,7 @@ EntityEvents.hurt(event => {
         }
 
         // 5. CORNERED (Below 35% HP, gains Speed & Attack Damage — no heal/resist)
-        if (softTrait === 'rad_l2soft:cornered' && !entity.persistentData.getBoolean('radCorneredActive')) {
+        if (softSet['rad_l2soft:cornered'] && !entity.persistentData.getBoolean('radCorneredActive')) {
             server.scheduleInTicks(1, () => {
                 if (!entity || !entity.isAlive()) return;
                 let ratio = entity.health / Math.max(1.0, entity.maxHealth);
@@ -781,7 +925,7 @@ EntityEvents.hurt(event => {
         }
 
         // 6. SKIRMISHER (Every 4th rapid hit -> disengage dash + brief self-Weakness)
-        if (softTrait === 'rad_l2soft:skirmisher' && melee) {
+        if (softSet['rad_l2soft:skirmisher'] && melee) {
             let cfg = L2SOFT_CONFIG.skirmisher;
             pair.skHits = (now - pair.skTick) > cfg.windowTicks ? 1 : pair.skHits + 1;
             pair.skTick = now;
@@ -805,7 +949,7 @@ EntityEvents.hurt(event => {
         }
 
         // 7. MIRROR STEP (Marks player's spot, strikes after 1.5s if player stays put)
-        if (softTrait === 'rad_l2soft:mirror_step') {
+        if (softSet['rad_l2soft:mirror_step']) {
             let cfg = L2SOFT_CONFIG.mirrorStep;
             if ((now - st.mirror) >= cfg.cooldownTicks) {
                 st.mirror = now;
@@ -854,7 +998,7 @@ EntityEvents.hurt(event => {
         }
 
         // 8. ARCANE DAMPENER (Caster soft-counter: 3 rapid magic hits give the caster brief Weakness I)
-        if (softTrait === 'rad_l2soft:arcane_dampener' && magic) {
+        if (softSet['rad_l2soft:arcane_dampener'] && magic) {
             let cfg = L2SOFT_CONFIG.arcaneDampener;
             pair.arcHits = (now - pair.arcTick) > cfg.windowTicks ? 1 : pair.arcHits + 1;
             pair.arcTick = now;
@@ -875,6 +1019,7 @@ EntityEvents.hurt(event => {
     if (entity.isPlayer() && attacker && !attacker.isPlayer()) {
         let cap = getTraitCap(attacker);
         let traits = getTraitMap(attacker, cap);
+        if (cap && isBossEntity(attacker)) enforceBossRules(attacker, cap, traits);
         if (traits['l2hostility:ragnarok']) {
             sendSubtleHint(entity, '§c✦ Ragnarok: §7A piece of gear was briefly sealed!');
         } else if (traits['l2hostility:corrosion'] || traits['l2hostility:erosion']) {
@@ -928,6 +1073,19 @@ ServerEvents.commandRegistry(event => {
                 .then(Commands.literal('mirror_step').executes(ctx => { spawnDummy(ctx.source.player, 'rad_l2soft:mirror_step', 400); return 1; }))
                 .then(Commands.literal('arcane').executes(ctx => { spawnDummy(ctx.source.player, 'rad_l2soft:arcane_dampener', 400); return 1; }))
             )
+            .then(Commands.literal('purge').executes(ctx => {
+                // Force the boss rules on every boss within 32 blocks (for bosses already rolled before the fix)
+                let p = ctx.source.player;
+                let mobs = p.level.getEntitiesWithin(p.boundingBox.inflate(32.0)).filter(e => e.isLiving() && !e.isPlayer());
+                let cleaned = 0;
+                for (let i = 0; i < mobs.length; i++) {
+                    if (!isBossEntity(mobs[i])) continue;
+                    let cap = getTraitCap(mobs[i]);
+                    if (cap && enforceBossRules(mobs[i], cap, getTraitMap(mobs[i], cap))) cleaned++;
+                }
+                p.tell(Text.of('§6[L2Soft] §7Cleaned §e' + cleaned + '§7 boss(es) within 32 blocks.'));
+                return 1;
+            }))
             .then(Commands.literal('inspect').executes(ctx => {
                 let p = ctx.source.player;
                 let nearest = p.level.getEntitiesWithin(p.boundingBox.inflate(8.0))
@@ -939,8 +1097,10 @@ ServerEvents.commandRegistry(event => {
                 let mob = nearest[0];
                 let cap = getTraitCap(mob);
                 let traits = getTraitMap(mob, cap);
-                let soft = getEntitySoftTrait(mob, traits);
-                p.tell(Text.of('§6[L2Soft Inspect] §f' + mob.type + ' §7| Soft: §b' + (soft || 'none') + ' §7| L2Traits: §a' + (Object.keys(traits).join(', ') || 'none')));
+                let boss = isBossEntity(mob);
+                let softSet = getEntitySoftTraits(mob, traits);
+                p.tell(Text.of('§6[L2Soft Inspect] §f' + mob.type + (boss ? ' §c[BOSS]' : '') + ' §7| api=' + (cap ? '§aok' : '§cnone')
+                    + ' §7| Soft: §b' + (softSet ? Object.keys(softSet).join(', ') : 'none') + ' §7| L2Traits: §a' + (Object.keys(traits).join(', ') || 'none')));
                 return 1;
             }))
     );

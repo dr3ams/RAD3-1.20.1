@@ -2,7 +2,12 @@
   "list": [
     {
       "attackScale": 0.8,
-      "blacklist": [],
+      "blacklist": [
+        "l2hostility:adaptive",
+        "l2hostility:regenerate",
+        "l2hostility:reprint",
+        "l2hostility:ragnarok"
+      ],
       "difficulty": {
         "apply_chance": 1.0,
         "base": 50,
