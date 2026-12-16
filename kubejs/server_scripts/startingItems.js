@@ -7,26 +7,23 @@ const CuriosAPI = Java.loadClass("top.theillusivec4.curios.api.CuriosApi");
 const qbook = Item.of('ftbquests:book', '{affix_data:{rarity:"apotheotic_additions:esoteric"},display:{Name:\'{"text":"RAD 3 Quest Book"}\'}}');
 
 const startingItems = [
-
   [0, Item.of('minecraft:stone_sword')],
   [1, Item.of('minecraft:golden_pickaxe').enchant('minecraft:unbreaking', 3)],
   [3, qbook],
   [4, tome],
   [7, sack],
-  [9, 'sophisticatedbackpacks:backpack']
+  [9, Item.of('sophisticatedbackpacks:backpack')] // Fixed
 ]
 
-PlayerEvents.loggedIn(event =>{
-
+PlayerEvents.loggedIn(event => {
   if (!event.player.stages.has('starting_items')) {
-      
-      startingItems.forEach(item => {
-          event.player.inventory.setStackInSlot(item[0], item[1].copy());
-      })
-      
-      event.player.setFeetArmorItem(Item.of('minecraft:leather_boots').copy());
-      event.player.setLegsArmorItem(Item.of('minecraft:leather_leggings').copy());
+    event.player.stages.add('starting_items');
 
-      event.player.stages.add('starting_items');
+    startingItems.forEach(item => {
+      event.player.inventory.setStackInSlot(item[0], item[1].copy());
+    });
+
+    event.player.setFeetArmorItem(Item.of('minecraft:leather_boots'));
+    event.player.setLegsArmorItem(Item.of('minecraft:leather_leggings'));
   }
 })
