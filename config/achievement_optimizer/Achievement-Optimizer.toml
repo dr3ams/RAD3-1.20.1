@@ -1,6 +1,32 @@
 
-[general]
-	#Number of ticks to skip to check achievements [0 for disable skip]
-	#Range: > 0
-	skipTicksAdvancements = 5
+#Criterion trigger optimizations.
+#They keep vanilla results: no advancement is skipped, delayed or granted differently.
+#Changes apply immediately.
+[triggers]
+	#Index 'inventory_changed' criteria by item. An inventory change only checks the criteria
+	#that can match the changed item, instead of every criterion of the player.
+	#Slot counting is also skipped when no checked criterion needs it.
+	indexInventoryTrigger = true
+	#Index 'recipe_unlocked' criteria by recipe id. Unlocking many recipes at once
+	#(join, /recipe give, quest rewards) no longer checks every recipe advancement per recipe.
+	indexRecipeTrigger = true
+	#Only build the player loot context for a criterion trigger when a criterion
+	#actually has player conditions to test. Applies to every criterion trigger, modded ones included.
+	lazyLootContext = true
+
+#Player advancement saving.
+[saving]
+	#Do not rewrite a player's advancement file on autosave when their progress did not change.
+	skipUnchangedSaves = true
+
+#Opt-in advancement removal. Changes apply on /reload or restart.
+#On the first login afterwards the log lists the removed advancements once per player; that is harmless.
+[advancements]
+	#Remove recipe unlock advancements (every 'namespace:recipes/...' except the roots).
+	#These are usually most of the advancements in a modpack. Recipes still work and can be crafted,
+	#but the recipe book no longer unlocks them automatically when you pick up items.
+	disableRecipeAdvancements = false
+	#Advancement ids to remove. '*' is a wildcard, an id without a namespace means 'minecraft:'.
+	#Examples: "somemod:*", "minecraft:adventure/*". Children of a removed advancement are removed too.
+	disabledAdvancements = []
 

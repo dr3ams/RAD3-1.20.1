@@ -42,7 +42,7 @@ ServerEvents.loaded(event => {
     }
 
 	let bcc = JsonIO.read('config/bcc.json')
-    let version = (bcc && bcc.modpackVersion) ? String(bcc.modpackVersion) : '0.20'
+    let version = (bcc && bcc.modpackVersion) ? String(bcc.modpackVersion) : '0.27'
 
     Utils.server.scheduleInTicks(120, e => {
         NetJS.getGists(gists_id, result => {
