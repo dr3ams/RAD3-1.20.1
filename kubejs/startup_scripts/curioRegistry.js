@@ -81,14 +81,14 @@ ItemEvents.modification(event => {
 ItemEvents.modification((event) => {
     event.modify('cataclysm:ring_of_grudged', (item) => {
         item.attachCuriosCapability(
-            CuriosJSCapabilityBuilder.create().addAttribute('attributeslib:crit_damage', 'identifier', 0.1, 'addition')
+            CuriosJSCapabilityBuilder.create().addAttribute('attributeslib:crit_damage', '5800d2c5-924c-459d-935c-97a7ee345fd3', 0.1, 'addition')
         );
     });
     event.modify('cataclysm:vitality_ankh', (item) => {
         item.attachCuriosCapability(
             CuriosJSCapabilityBuilder.create().addAttribute(
                 'attributeslib:healing_received',
-                'identifier',
+                '5800d2c5-924c-459d-935c-97a7ee345fd3',
                 0.2,
                 'addition'
             )
