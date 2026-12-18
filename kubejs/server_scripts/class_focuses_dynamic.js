@@ -9,6 +9,7 @@
 let FOCUS_DYN = {
     enabled: true,
     interval: 20,                 // ticks between checks
+    vanilla: { healing: 0.25 },
     bloodPact: { burn: true, burnSeconds: 3, hunger: true },
     lastStand: { hpThreshold: 12, effects: [        // 12 HP = 6 hearts
         ['minecraft:strength', 2],
@@ -50,6 +51,11 @@ LevelEvents.tick(event => {
     event.level.getEntities().filter(e => e.isPlayer()).forEach(p => {
         try {
             let worn = focusWornIds(p);
+
+            // --- vanilla. ---
+            if (worn['kubejs:vanilla_focus']) {
+                    p.heal(FOCUS_DYN.vanilla.healing);
+            }
 
             // --- BLOOD PACT ---
             if (worn['kubejs:blood_pact_focus']) {

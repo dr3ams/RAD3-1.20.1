@@ -15,8 +15,7 @@ let CLASS_FOCUSES = [
         texture: 'kubejs:item/crafterfp',
         attrs: [
             // upsides
-            ['minecraft:generic.max_health', 10, 'addition'],
-            ['skilltree:regeneration', 0.25, 'addition'],
+            ['minecraft:generic.max_health', 8, 'addition'],
             ['forge:block_reach', 1, 'addition'],
             ['attributeslib:mining_speed', 1, 'multiply_base'],
             ['betterparagliders:base_melee_stamina_reduction', 6, 'addition'],
