@@ -43,7 +43,7 @@ let CLASS_FOCUSES = [
             ['betterparagliders:sprinting_stamina_reduction', 1, 'addition'],
             ['combatroll:recharge', 0.25, 'multiply_base'],
             // neutral
-            ['enchancedai:push_resistance', -0.5, 'addition'],
+            ['enhancedai:push_resistance', -0.5, 'addition'],
             // drawbacks
             ['attributeslib:crit_damage', -0.25, 'addition'],
             ['minecraft:generic.knockback_resistance', -0.5, 'addition'],
