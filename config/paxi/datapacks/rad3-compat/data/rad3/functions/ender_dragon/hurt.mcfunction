@@ -1,2 +1,2 @@
-execute if entity @e[type=end_crystal] run function rad3:ender_dragon/crystal_shield
-execute unless entity @e[type=end_crystal] run function rad3:ender_dragon/no_crystals
+execute if entity @e[type=end_crystal,distance=..500,nbt={ShowBottom:1b}] run function rad3:ender_dragon/crystal_shield
+execute unless entity @e[type=end_crystal,distance=..500,nbt={ShowBottom:1b}] run function rad3:ender_dragon/no_crystals

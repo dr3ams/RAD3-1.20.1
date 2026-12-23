@@ -22,8 +22,14 @@
 	    "operation": "addition"
 	},
         {
-	    "property": "raw_nbt",
-	    "nbt": "{Tags:[\"sh_shielded\"]}"
+	    "property": "attribute_modifier",
+	    "attribute": "l2damagetracker:damage_reduction",
+	    "modifier_name": "Cat Damage Reduction",
+	    "amount": {
+	        "min": -0.5,
+	        "max": -0.5
+	    },
+	    "operation": "multiply_base"
 	}
     ],
     "conditions": [
