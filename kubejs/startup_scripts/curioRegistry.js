@@ -94,6 +94,16 @@ ItemEvents.modification((event) => {
             )
         );
     });
+    event.modify('cataclysm:belt_of_beginner', (item) => {
+        item.attachCuriosCapability(
+            CuriosJSCapabilityBuilder.create().addAttribute('l2hostility:extra_scale', '5800d2c5-924c-459d-935c-97a7ee345fd3', -0.5, 'addition')
+        );
+    });
+    event.modify('cataclysm:unbreakable_skull', (item) => {
+        item.attachCuriosCapability(
+            CuriosJSCapabilityBuilder.create().addAttribute('minecraft:generic.armor', '5800d2c5-924c-459d-935c-97a7ee345fd3', 1, 'addition').addAttribute('minecraft:generic.armor_toughness', '5800d2c5-924c-459d-935c-97a7ee345fd3', 1, 'addition')
+        );
+    });
 });
 
 StartupEvents.registry('item', (event) => {
