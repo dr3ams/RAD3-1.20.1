@@ -1,0 +1,26 @@
+{
+    "target": "#forge:creepers",
+    "properties": [
+        {
+	    "property": "attribute_modifier",
+	    "attribute": "attributeslib:armor_shred",
+	    "modifier_name": "Creeper Armor Shred",
+	    "amount": {
+	        "value": 0.25,
+	        "modifiers": [
+	            {
+	                "modifier": "difficulty",
+	                "operation": "add",
+	                "easy": -0.05,
+	                "hard": 0.05
+	            }
+	        ]
+	    },
+	    "operation": "addition"
+	}
+    ],
+    "conditions": [
+    ],
+    "priority": 0,
+    "event_priority": "LOW"
+}

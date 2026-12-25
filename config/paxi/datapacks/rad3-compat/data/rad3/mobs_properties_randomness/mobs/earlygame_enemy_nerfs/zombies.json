@@ -1,0 +1,28 @@
+{
+    "target": "#forge:zombies",
+    "properties": [
+	{
+	    "property": "attribute_modifier",
+	    "attribute": "minecraft:generic.attack_damage",
+	    "modifier_name": "Earlygame Damage Nerf",
+	    "amount": -1,
+	    "operation": "addition"
+	},
+	{
+	    "property": "attribute_modifier",
+	    "attribute": "attributeslib:arrow_damage",
+	    "modifier_name": "Drowned Trident Damage Nerf",
+	    "amount": -0.25,
+	    "operation": "multiply_base"
+	}
+    ],
+    "conditions": [
+        {
+            "condition": "advancement",
+	    "inverted": true,
+            "advancements": ["minecraft:story/mine_diamond"]
+        }
+    ],
+    "priority": 2,
+    "event_priority": "LOW"
+}

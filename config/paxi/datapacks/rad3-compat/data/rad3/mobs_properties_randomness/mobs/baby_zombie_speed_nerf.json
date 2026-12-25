@@ -1,0 +1,19 @@
+{
+    "target": "#forge:zombies",
+    "properties": [
+	{
+	    "property": "attribute_modifier",
+	    "attribute": "minecraft:generic.movement_speed",
+	    "modifier_name": "Baby Crawl",
+	    "amount": -0.35,
+	    "operation": "multiply_base"
+	}
+    ],
+    "conditions": [
+        {
+            "condition": "is_baby"
+        }
+    ],
+    "priority": 3,
+    "event_priority": "LOW"
+}

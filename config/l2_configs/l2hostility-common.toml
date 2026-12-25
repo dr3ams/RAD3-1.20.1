@@ -3,7 +3,7 @@ enableEntitySpecificDatapack = true
 #Allow structure specific difficulty configs to load
 enableStructureSpecificDatapack = true
 #Allow datapack configs to add extra items and enchantments to entities
-enableEquipmentDatapack = true
+enableEquipmentDatapack = false
 
 [scaling]
 	#Health factor per level
@@ -23,7 +23,7 @@ enableEquipmentDatapack = true
 	#Note: use it only when Apotheosis is installed
 	#Otherwise too high enchantment level will yield no enchantment
 	#Range: 0.0 ~ 1000.0
-	enchantmentFactor = 0.001
+	enchantmentFactor = 0.0
 	#Difficulty bonus per level visited
 	#Range: 0 ~ 1000
 	dimensionFactor = 0
@@ -49,7 +49,7 @@ enableEquipmentDatapack = true
 	#Allow difficulty clearing bypass mob minimum level
 	allowBypassMinimum = true
 	#Allow level-related extra enchantment spawning
-	allowExtraEnchantments = true
+	allowExtraEnchantments = false
 	#Default dimension base difficulty for mod dimensions
 	#Range: 0 ~ 1000
 	defaultLevelBase = 5
@@ -81,7 +81,7 @@ enableEquipmentDatapack = true
 	dropRateFromSpawner = 0.5
 	#Drop rate of equipments spawned via hostility
 	#Range: 0.0 ~ 1.0
-	equipmentDropRate = 0.085
+	equipmentDropRate = 0.035
 	#Max number of traits on mobs
 	#Range: 1 ~ 100
 	maxTraitCount = 9

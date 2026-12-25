@@ -1,0 +1,21 @@
+{
+    "target": "minecraft:phantom",
+    "properties": [
+	{
+	    "property": "attribute_modifier",
+	    "attribute": "minecraft:generic.max_health",
+	    "modifier_name": "Earlygame Health Nerf",
+	    "amount": -0.5,
+	    "operation": "multiply_base"
+	}
+    ],
+    "conditions": [
+        {
+            "condition": "advancement",
+	    "inverted": true,
+            "advancements": ["minecraft:story/mine_diamond"]
+        }
+    ],
+    "priority": 0,
+    "event_priority": "LOW"
+}

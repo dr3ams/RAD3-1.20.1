@@ -1,0 +1,50 @@
+{
+    "target": "#rad3:axe_wielders",
+    "properties": [
+	{
+	    "property": "attribute_modifier",
+	    "attribute": "minecraft:generic.attack_damage",
+	    "modifier_name": "Earlygame Damage Nerf",
+	    "amount": -2,
+	    "operation": "addition"
+	},
+	{
+	    "property": "attribute_modifier",
+	    "attribute": "minecraft:generic.movement_speed",
+	    "modifier_name": "Earlygame Speed Nerf",
+	    "amount": -0.1,
+	    "operation": "multiply_base"
+	},
+	{
+	    "property": "equipment",
+	    "slot": "mainhand",
+	    "items": [
+	        {
+	            "item": "minecraft:wooden_axe",
+	            "functions": [
+	                {
+	                    "function": "set_drop_chance",
+	                    "drop_chance": 0.01
+	                }
+	            ]
+	        }
+	    ],
+	    "conditions": [
+	        {
+	            "condition": "equipment",
+		    "slot": "mainhand",
+		    "items": "minecraft:iron_axe"
+	        }
+	    ]
+	}
+    ],
+    "conditions": [
+        {
+            "condition": "advancement",
+	    "inverted": true,
+            "advancements": ["minecraft:story/mine_diamond"]
+        }
+    ],
+    "priority": 1,
+    "event_priority": "LOW"
+}

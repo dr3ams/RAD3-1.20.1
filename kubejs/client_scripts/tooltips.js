@@ -1549,6 +1549,9 @@ ItemEvents.tooltip(event =>{
     text.add(1, Text.of('Not strong enough to contain powerful monsters').red()) 
 	})
 	
+	event.addAdvanced('shieldinghealth:power_token', (item, advanced, text) => {
+    text.add(1, Text.of('Eat to heal to full').aqua()) 
+	})
 
 	//Gear Upgrades
 	event.addAdvanced('kubejs:upgrade_swift', (item, advanced, text) => {

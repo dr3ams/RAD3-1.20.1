@@ -1,0 +1,51 @@
+{
+    "target": "#rad3:bow_wielders",
+    "properties": [
+	{
+	    "property": "attribute_modifier",
+	    "attribute": "minecraft:generic.movement_speed",
+	    "modifier_name": "Earlygame Speed Nerf",
+	    "amount": -0.1,
+	    "operation": "multiply_base"
+	},
+	{
+            "property": "presets",
+            "presets": [
+                {
+                    "preset": "rad3:wob",
+                    "weight": 1
+                }
+            ],
+	    "conditions": [
+	        {
+	            "condition": "equipment",
+		    "slot": "mainhand",
+		    "items": "minecraft:bow"
+	        },
+                {
+                    "condition": "chance",
+                    "chance": {
+		        "value": 0.05,
+		        "modifiers": [
+		            {
+		                "modifier": "difficulty",
+		                "operation": "add",
+		                "easy": 0.02,
+		                "hard": -0.01
+		            }
+		        ]
+		    }
+                }
+	    ]
+	}
+    ],
+    "conditions": [
+        {
+            "condition": "advancement",
+	    "inverted": true,
+            "advancements": ["minecraft:story/mine_diamond"]
+        }
+    ],
+    "priority": 1,
+    "event_priority": "LOW"
+}

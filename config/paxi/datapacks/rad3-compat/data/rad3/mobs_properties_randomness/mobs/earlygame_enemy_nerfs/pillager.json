@@ -1,0 +1,28 @@
+{
+    "target": "minecraft:pillager",
+    "properties": [
+	{
+	    "property": "attribute_modifier",
+	    "attribute": "attributeslib:arrow_damage",
+	    "modifier_name": "Earlygame Damage Nerf",
+	    "amount": -0.1,
+	    "operation": "multiply_base"
+	},
+	{
+	    "property": "attribute_modifier",
+	    "attribute": "minecraft:generic.max_health",
+	    "modifier_name": "Earlygame Health Nerf",
+	    "amount": -2,
+	    "operation": "addition"
+	}
+    ],
+    "conditions": [
+        {
+            "condition": "advancement",
+	    "inverted": true,
+            "advancements": ["minecraft:story/mine_diamond"]
+        }
+    ],
+    "priority": 2,
+    "event_priority": "LOW"
+}

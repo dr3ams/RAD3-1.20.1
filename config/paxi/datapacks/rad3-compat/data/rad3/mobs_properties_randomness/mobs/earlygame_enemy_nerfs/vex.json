@@ -1,0 +1,36 @@
+{
+    "target": "minecraft:vex",
+    "properties": [
+	{
+	    "property": "equipment",
+	    "slot": "mainhand",
+	    "items": [
+	        {
+	            "item": "minecraft:wooden_sword",
+	            "functions": [
+	                {
+	                    "function": "set_drop_chance",
+	                    "drop_chance": 0.0
+	                }
+	            ]
+	        }
+	    ],
+	    "conditions": [
+	        {
+	            "condition": "equipment",
+		    "slot": "mainhand",
+		    "items": "minecraft:iron_sword"
+	        }
+	    ]
+	}
+    ],
+    "conditions": [
+        {
+            "condition": "advancement",
+	    "inverted": true,
+            "advancements": ["minecraft:story/mine_diamond"]
+        }
+    ],
+    "priority": 1,
+    "event_priority": "LOW"
+}
