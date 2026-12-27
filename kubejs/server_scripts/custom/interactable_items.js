@@ -30,6 +30,13 @@ try {
 ItemEvents.rightClicked((event) => {
     const { player, item, level, server } = event;
 
+    // Goat Horn: Only Vanilla item here and uses datapack functions simply because tiger is more familiar with that. See kubejs/data/rad3/functions/goat_horn_actives/goat_horn_effects.mcfunction
+    if (item.id == 'minecraft:goat_horn') {
+        level.spawnParticles('campfire_cosy_smoke', true, player.x, player.y + 1, player.z, 0.5, 0.5, 0.5, 10, 0.05);
+	server.runCommandSilent(`execute as ${player.uuid} at @s run function rad3:goat_horn_actives/goat_horn_effects`);
+    }
+
+
     // UNSTABLE BATTERY: refills ParCool stamina, but the lightning fuse shortens with every use
     if (item.id == 'kubejs:unstable_battery') {
         if ($ParagliderStamina === null) {
