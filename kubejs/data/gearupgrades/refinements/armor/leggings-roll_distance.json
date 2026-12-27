@@ -1,0 +1,19 @@
+
+{
+  "id": "armor_roll_distance",
+  "key": "refinement.armor.roll_distance",
+  "type": ["legs"],
+  "proficiency_cost": 10,
+  "material": "undergarden:ink_mushroom",
+  "material_count": 1,
+  "anvil_levels": 10,
+  "bonuses": [
+	{
+      "property": "combatroll:distance",
+      "amount": 0.05,
+      "operation": "multiply_base"
+    }
+  ],
+  "allowed_steps": [1, 2, 3],
+  "color": "green"
+}

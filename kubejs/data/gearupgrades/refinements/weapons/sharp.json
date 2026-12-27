@@ -1,0 +1,21 @@
+
+{
+  "id": "melee_sharp",
+  "key": "refinement.melee.sharp",
+  "incompat": [],
+  "type": ["melee_weapon"],
+  "proficiency_cost": 20,
+  "material": "minecraft:quartz",
+  "material_count": 1,
+  "anvil_levels": 10,
+  "bonuses": [
+    {
+      "property": "minecraft:generic.attack_damage",
+      "amount": 0.05,
+      "operation": "multiply_base",
+      "slots": ["minecraft:mainhand"]
+    }
+  ],
+  "allowed_steps": [1, 2, 3],
+  "color": "green"
+}

@@ -1,0 +1,27 @@
+
+{
+  "id": "light_stamina",
+  "key": "refinement.light.stamina",
+  "incompat": [],
+  "type": ["#rad3:light"],
+  "proficiency_cost": 40,
+  "material": "aether:leather_gloves",
+  "material_count": 1,
+  "anvil_levels": 20,
+  "bonuses": [
+    {
+      "property": "betterparagliders:one_handed_stamina_reduction",
+      "amount": 1,
+      "operation": "addition",
+      "slots": ["minecraft:mainhand"]
+    },
+    {
+      "property": "attributeslib:overheal",
+      "amount": 0.03,
+      "operation": "addition",
+      "slots": ["minecraft:mainhand"]
+    }
+  ],
+  "allowed_steps": [4],
+  "color": "yellow"
+}

@@ -1,0 +1,21 @@
+
+{
+  "id": "ranged_ergonomic",
+  "key": "refinement.ranged.ergonomic",
+  "incompat": [],
+  "type": ["bxbow","cataclysm:cursed_bow","!radweaponry:cinderstorm"],
+  "proficiency_cost": 15,
+  "material": "farmersdelight:rope",
+  "material_count": 3,
+  "anvil_levels": 10,
+  "bonuses": [
+    {
+      "property": "attributeslib:draw_speed",
+      "amount": 0.05,
+      "operation": "multiply_base",
+      "slots": ["minecraft:mainhand"]
+    }
+  ],
+  "allowed_steps": [1, 2, 3],
+  "color": "green"
+}

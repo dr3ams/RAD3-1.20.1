@@ -1,0 +1,21 @@
+
+{
+  "id": "pick_promotion",
+  "key": "refinement.pick.promotion",
+  "incompat": [],
+  "type": ["digger_only","!#rad3:light"],
+  "proficiency_cost": 40,
+  "material": "#forge:gems/diamond",
+  "material_count": 1,
+  "anvil_levels": 10,
+  "bonuses": [
+    {
+      "property": "radattributes:mining_level",
+      "amount": 1,
+      "operation": "addition",
+      "slots": ["minecraft:mainhand"]
+    }
+  ],
+  "allowed_steps": [4],
+  "color": "yellow"
+}

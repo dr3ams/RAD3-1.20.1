@@ -1,0 +1,27 @@
+
+{
+  "id": "crossbow_broadhead",
+  "key": "refinement.crossbow.broadhead",
+  "incompat": [],
+  "type": ["xbow"],
+  "proficiency_cost": 30,
+  "material": "comforts:rope_and_nail",
+  "material_count": 8,
+  "anvil_levels": 10,
+  "bonuses": [
+    {
+      "property": "attributeslib:arrow_damage",
+      "amount": 0.2,
+      "operation": "multiply_base",
+      "slots": ["minecraft:mainhand"]
+    },
+    {
+      "property": "attributeslib:armor_pierce",
+      "amount": 3,
+      "operation": "addition",
+      "slots": ["minecraft:mainhand"]
+    }
+  ],
+  "allowed_steps": [4],
+  "color": "yellow"
+}

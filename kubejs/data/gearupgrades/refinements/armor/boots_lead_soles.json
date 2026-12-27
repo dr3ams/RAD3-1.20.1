@@ -1,0 +1,25 @@
+
+{
+  "id": "armor_lead_soles",
+  "key": "refinement.armor.lead_soles",
+  "incompat": [],
+  "type": ["feet"],
+  "proficiency_cost": 15,
+  "material": "#forge:plates/lead",
+  "material_count": 4,
+  "anvil_levels": 5,
+  "bonuses": [
+	{
+      "property": "minecraft:generic.knockback_resistance",
+      "amount": 0.1,
+      "operation": "addition"
+	},
+	{
+      "property": "forge:entity_gravity",
+      "amount": 0.1,
+      "operation": "multiply_base"
+	}
+  ],
+  "allowed_steps": [4],
+  "color": "red"
+}

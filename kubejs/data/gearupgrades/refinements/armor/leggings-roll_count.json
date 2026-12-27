@@ -1,0 +1,19 @@
+
+{
+  "id": "armor_roll_count",
+  "key": "refinement.armor.roll_count",
+  "type": ["legs"],
+  "proficiency_cost": 30,
+  "material": "supplementaries:cannonball",
+  "material_count": 3,
+  "anvil_levels": 30,
+  "bonuses": [
+	{
+      "property": "combatroll:count",
+      "amount": 1,
+      "operation": "addition"
+    }
+  ],
+  "allowed_steps": [4],
+  "color": "yellow"
+}

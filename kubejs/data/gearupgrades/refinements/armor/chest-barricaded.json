@@ -1,0 +1,40 @@
+
+{
+  "id": "armor_barricaded",
+  "key": "refinement.armor.barricaded",
+  "incompat": ["barricaded"],
+  "type": ["chest","!#rad3:magicarmor"],
+  "proficiency_cost": 30,
+  "material": "minecraft:bricks",
+  "material_count": 8,
+  "anvil_levels": 25,
+  "bonuses": [
+	{
+      "property": "minecraft:generic.movement_speed",
+      "amount": -0.4,
+      "operation": "multiply_base"
+        },
+	{
+      "property": "forge:swim_speed",
+      "amount": -0.4,
+      "operation": "multiply_base"
+        },
+	{
+      "property": "forge:entity_gravity",
+      "amount": 0.4,
+      "operation": "multiply_base"
+        },
+	{
+      "property": "minecraft:generic.armor",
+      "amount": 5,
+      "operation": "addition"
+        },
+	{
+      "property": "minecraft:generic.armor_toughness",
+      "amount": 5,
+      "operation": "addition"
+    }
+  ],
+  "allowed_steps": [4],
+  "color": "red"
+}

@@ -1,0 +1,25 @@
+
+{
+  "id": "cold_boost",
+  "key": "refinement.curio.cold_boost",
+  "incompat": [],
+  "type": ["#rad3:ice_boost"],
+  "proficiency_cost": 20,
+  "material": "kubejs:bottled_ice",
+  "material_count": 1,
+  "anvil_levels": 10,
+  "bonuses": [
+    {
+      "property": "attributeslib:cold_damage",
+      "amount": 0.1,
+      "operation": "multiply_base"
+    },
+    {
+      "property": "attributeslib:arrow_damage",
+      "amount": 0.05,
+      "operation": "multiply_base"
+    }
+  ],
+  "allowed_steps": [1, 2],
+  "color": "green"
+}

@@ -1,0 +1,27 @@
+
+{
+  "id": "melee_dual_wield",
+  "key": "refinement.melee.dual_wield",
+  "incompat": [],
+  "type": ["melee_weapon","!#rad3:twohanded"],
+  "proficiency_cost": 25,
+  "material": "minecraft:light_weighted_pressure_plate",
+  "material_count": 3,
+  "anvil_levels": 10,
+  "bonuses": [
+    {
+      "property": "minecraft:generic.attack_damage",
+      "amount": 0.1,
+      "operation": "multiply_total",
+      "slots": ["minecraft:offhand"]
+    },
+    {
+      "property": "minecraft:generic.attack_speed",
+      "amount": 0.1,
+      "operation": "multiply_total",
+      "slots": ["minecraft:offhand"]
+    }
+  ],
+  "allowed_steps": [4],
+  "color": "yellow"
+}

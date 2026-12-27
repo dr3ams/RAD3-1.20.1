@@ -1,0 +1,26 @@
+{
+  "id": "melee_ice_conversion",
+  "key": "refinement.melee.ice_conversion",
+  "incompat": [],
+  "type": ["#rad3:ice_weapons"],
+  "proficiency_cost": 50,
+  "material": "l2complements:hard_ice",
+  "material_count": 2,
+  "anvil_levels": 10,
+  "bonuses": [
+    {
+      "property": "minecraft:generic.attack_damage",
+      "amount": -3,
+      "operation": "addition",
+      "slots": ["minecraft:mainhand"]
+    },
+    {
+      "property": "attributeslib:cold_damage",
+      "amount": 6,
+      "operation": "addition",
+      "slots": ["minecraft:mainhand"]
+    }
+  ],
+  "allowed_steps": [4, 5],
+  "color": "aqua"
+}

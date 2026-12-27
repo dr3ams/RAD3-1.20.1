@@ -1,0 +1,20 @@
+
+{
+  "id": "armor_ghostly",
+  "key": "refinement.armor.ghostly",
+  "incompat": ["ghostly"],
+  "type": ["#rad3:magicarmor"],
+  "proficiency_cost": 30,
+  "material": "hmag:soul_powder",
+  "material_count": 5,
+  "anvil_levels": 5,
+  "bonuses": [
+	{
+      "property": "attributeslib:dodge_chance",
+      "amount": 0.02,
+      "operation": "addition"
+	}
+  ],
+  "allowed_steps": [1, 2, 3],
+  "color": "green"
+}

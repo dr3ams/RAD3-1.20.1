@@ -1,0 +1,27 @@
+
+{
+  "id": "buckled",
+  "key": "refinement.shield.buckled",
+  "incompat": [],
+  "type": ["shield"],
+  "proficiency_cost": 10,
+  "material": "minecraft:tripwire_hook",
+  "material_count": 6,
+  "anvil_levels": 10,
+  "bonuses": [
+    {
+      "property": "minecraft:generic.movement_speed",
+      "amount": 0.15,
+      "operation": "multiply_base",
+      "slots": ["minecraft:offhand"]
+    },
+    {
+      "property": "minecraft:generic.armor",
+      "amount": -1.0,
+      "operation": "addition",
+      "slots": ["minecraft:offhand"]
+    }
+  ],
+  "allowed_steps": [4],
+  "color": "red"
+}

@@ -1,0 +1,20 @@
+
+{
+  "id": "armor_reinforced",
+  "key": "refinement.armor.reinforced",
+  "incompat": [],
+  "type": ["head","chest","legs","!#rad3:magicarmor"],
+  "proficiency_cost": 5,
+  "material": "#forge:ingots/lead",
+  "material_count": 3,
+  "anvil_levels": 5,
+  "bonuses": [
+	{
+      "property": "minecraft:generic.armor_toughness",
+      "amount": 0.5,
+      "operation": "addition"
+    }
+  ],
+  "allowed_steps": [1, 2, 3],
+  "color": "green"
+}

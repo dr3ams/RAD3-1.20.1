@@ -1,0 +1,33 @@
+
+{
+  "id": "bow_sniper",
+  "key": "refinement.bow.sniper",
+  "incompat": [],
+  "type": ["bow","cataclysm:cursed_bow"],
+  "proficiency_cost": 50,
+  "material": "minecraft:spyglass",
+  "material_count": 1,
+  "anvil_levels": 15,
+  "bonuses": [
+	{
+      "property": "attributeslib:draw_speed",
+      "amount": -0.3,
+      "operation": "multiply_base",
+      "slots": ["minecraft:mainhand"]
+    },
+	{
+      "property": "minecraft:generic.movement_speed",
+      "amount": -0.25,
+      "operation": "multiply_base",
+      "slots": ["minecraft:mainhand"]
+    },
+	{
+      "property": "attributeslib:arrow_velocity",
+      "amount": 0.5,
+      "operation": "multiply_base",
+      "slots": ["minecraft:mainhand"]
+    }
+  ],
+  "allowed_steps": [4],
+  "color": "red"
+}

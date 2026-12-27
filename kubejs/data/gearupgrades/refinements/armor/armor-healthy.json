@@ -1,0 +1,20 @@
+
+{
+  "id": "healthy",
+  "key": "refinement.armor.healthy",
+  "incompat": [],
+  "type": ["armor"],
+  "proficiency_cost": 5,
+  "material": "minecraft:red_mushroom",
+  "material_count": 1,
+  "anvil_levels": 5,
+  "bonuses": [
+	{
+      "property": "minecraft:generic.max_health",
+      "amount": 0.5,
+      "operation": "addition"
+    }
+  ],
+  "allowed_steps": [1, 2, 3],
+  "color": "green"
+}

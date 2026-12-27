@@ -1,0 +1,20 @@
+
+{
+  "id": "armor_highheel",
+  "key": "refinement.armor.highheel",
+  "type": ["feet"],
+  "proficiency_cost": 0,
+  "material": "supplementaries:timber_brace",
+  "material_count": 2,
+  "anvil_levels": 1,
+  "bonuses": [
+	{
+      "property": "forge:step_height_addition",
+      "amount": 0.5,
+      "operation": "addition",
+      "slots": ["minecraft:feet"]
+    }
+  ],
+  "allowed_steps": [1, 2, 3],
+  "color": "green"
+}

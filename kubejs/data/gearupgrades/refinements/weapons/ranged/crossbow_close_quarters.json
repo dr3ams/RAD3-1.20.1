@@ -1,0 +1,39 @@
+
+{
+  "id": "crossbow_close_quarters",
+  "key": "refinement.crossbow.close_quarters",
+  "incompat": [],
+  "type": ["xbow"],
+  "proficiency_cost": 50,
+  "material": "minecraft:barrel",
+  "material_count": 2,
+  "anvil_levels": 15,
+  "bonuses": [
+    {
+      "property": "attributeslib:draw_speed",
+      "amount": 0.3,
+      "operation": "multiply_base",
+      "slots": ["minecraft:mainhand"]
+    },
+    {
+      "property": "minecraft:generic.movement_speed",
+      "amount": 0.2,
+      "operation": "multiply_base",
+      "slots": ["minecraft:mainhand"]
+    },
+    {
+      "property": "attributeslib:arrow_velocity",
+      "amount": -0.5,
+      "operation": "multiply_base",
+      "slots": ["minecraft:mainhand"]
+    },
+    {
+      "property": "attributeslib:arrow_damage",
+      "amount": 2.0,
+      "operation": "multiply_base",
+      "slots": ["minecraft:mainhand"]
+    }
+  ],
+  "allowed_steps": [4],
+  "color": "red"
+}

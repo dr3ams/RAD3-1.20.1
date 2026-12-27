@@ -1,0 +1,21 @@
+
+{
+  "id": "melee_pierce",
+  "key": "refinement.melee.pierce",
+  "incompat": [],
+  "type": ["melee_weapon","farmersdelight:skillet","!#rad3:twohanded","!#rad3:light","!#rad3:fire_weapons","!#rad3:ice_weapons"],
+  "proficiency_cost": 25,
+  "material": "hmag:evil_thorn",
+  "material_count": 3,
+  "anvil_levels": 10,
+  "bonuses": [
+    {
+      "property": "attributeslib:armor_shred",
+      "amount": 0.15,
+      "operation": "addition",
+      "slots": ["minecraft:mainhand"]
+    }
+  ],
+  "allowed_steps": [4],
+  "color": "yellow"
+}

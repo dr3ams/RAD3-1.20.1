@@ -1,0 +1,21 @@
+
+{
+  "id": "shield_deflecting",
+  "key": "refinement.shield.deflecting",
+  "incompat": [],
+  "type": ["shield"],
+  "proficiency_cost": 50,
+  "material": "minecraft:glass_pane",
+  "material_count": 10,
+  "anvil_levels": 10,
+  "bonuses": [
+    {
+      "property": "radattributes:ranged_damage_taken_rate",
+      "amount": -0.1,
+      "operation": "multiply_base",
+      "slots": ["minecraft:mainhand"]
+    }
+  ],
+  "allowed_steps": [4],
+  "color": "yellow"
+}

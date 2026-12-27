@@ -1,0 +1,21 @@
+
+{
+  "id": "armor_cushioned",
+  "key": "refinement.armor.cushioned",
+  "incompat": ["feetquick"],
+  "type": ["feet"],
+  "proficiency_cost": 30,
+  "material": "#quark:stools",
+  "material_count": 1,
+  "anvil_levels": 20,
+  "bonuses": [
+    {
+      "property": "radattributes:fall_damage_rate",
+      "amount": -0.1,
+      "operation": "multiply_base",
+      "slots": ["minecraft:feet"]
+    }
+  ],
+  "allowed_steps": [4],
+  "color": "yellow"
+}

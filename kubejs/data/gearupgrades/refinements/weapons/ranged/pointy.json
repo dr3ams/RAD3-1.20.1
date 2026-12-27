@@ -1,0 +1,21 @@
+
+{
+  "id": "ranged_pointy",
+  "key": "refinement.ranged.pointy",
+  "incompat": [],
+  "type": ["bxbow","cataclysm:cursed_bow"],
+  "proficiency_cost": 15,
+  "material": "minecraft:flint",
+  "material_count": 16,
+  "anvil_levels": 10,
+  "bonuses": [
+	{
+      "property": "attributeslib:arrow_damage",
+      "amount": 0.05,
+      "operation": "multiply_base",
+      "slots": ["minecraft:mainhand"]
+    }
+  ],
+  "allowed_steps": [1, 2, 3],
+  "color": "green"
+}

@@ -1,0 +1,33 @@
+
+{
+  "id": "pick_tremor",
+  "key": "refinement.pick.tremor",
+  "incompat": [],
+  "type": ["digger_only","!#rad3:light"],
+  "proficiency_cost": 40,
+  "material": "spelunkery:mineomite",
+  "material_count": 3,
+  "anvil_levels": 10,
+  "bonuses": [
+    {
+      "property": "minecraft:generic.attack_damage",
+      "amount": 5,
+      "operation": "addition",
+      "slots": ["minecraft:mainhand"]
+    },
+    {
+      "property": "attributeslib:armor_pierce",
+      "amount": 3,
+      "operation": "addition",
+      "slots": ["minecraft:mainhand"]
+    },
+    {
+      "property": "minecraft:generic.attack_knockback",
+      "amount": 1,
+      "operation": "addition",
+      "slots": ["minecraft:mainhand"]
+    }
+  ],
+  "allowed_steps": [4],
+  "color": "yellow"
+}

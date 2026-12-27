@@ -294,28 +294,6 @@ StartupEvents.registry('item', (event) => {
 
     event.create('great_soul').displayName('Great Soul').rarity('epic');
 
-    // ── Gear upgrades ────────────────────────────────────────
-    event.create('scroll_proficiency').displayName('Proficiency Scroll').rarity('epic').texture('kubejs:item/manuscript');
-    event.create('upgrade_blank').displayName('Blank Gear Upgrade').texture('kubejs:item/upgrades/gear_upgrade_blank');
-
-    event.create('upgrade_swift').displayName('Gear Upgrade: Swift I').rarity('uncommon').maxStackSize(1).texture('kubejs:item/upgrades/upgrade');
-    event.create('upgrade_swift2').displayName('Gear Upgrade: Swift II').rarity('rare').maxStackSize(1).texture('kubejs:item/upgrades/upgrade2');
-    event.create('upgrade_swift3').displayName('Gear Upgrade: Swift III').rarity('epic').maxStackSize(1).texture('kubejs:item/upgrades/upgrade3');
-    event.create('upgrade_sharp').displayName('Gear Upgrade: Sharp I').rarity('uncommon').maxStackSize(1).texture('kubejs:item/upgrades/sharp');
-    event.create('upgrade_sharp2').displayName('Gear Upgrade: Sharp II').rarity('rare').maxStackSize(1).texture('kubejs:item/upgrades/sharp2');
-    event.create('upgrade_sharp3').displayName('Gear Upgrade: Sharp III').rarity('epic').maxStackSize(1).texture('kubejs:item/upgrades/sharp3');
-    event.create('upgrade_force').displayName('Gear Upgrade: Forceful').rarity('uncommon').maxStackSize(1).texture('kubejs:item/upgrades/force');
-    event.create('upgrade_prof').displayName('Gear Upgrade: Proficiency Gain').rarity('uncommon').maxStackSize(1).texture('kubejs:item/upgrades/profgain');
-    event.create('upgrade_heart').displayName('Gear Upgrade: Bulky').rarity('uncommon').maxStackSize(1).texture('kubejs:item/upgrades/hp');
-    event.create('upgrade_gilded').displayName('Gear Upgrade: Gilded').rarity('uncommon').maxStackSize(1).texture('kubejs:item/upgrades/shieldheart2');
-    event.create('upgrade_guarding').displayName('Gear Upgrade: Guarding').rarity('uncommon').maxStackSize(1).texture('kubejs:item/upgrades/shield2');
-    event.create('upgrade_sniping').displayName('Gear Upgrade: Sniping').rarity('uncommon').maxStackSize(1).texture('kubejs:item/upgrades/eye');
-    event.create('upgrade_quick').displayName('Gear Upgrade: Quick').rarity('uncommon').maxStackSize(1).texture('kubejs:item/upgrades/arrow');
-    event.create('upgrade_reach').displayName('Gear Upgrade: Block Reach').rarity('uncommon').maxStackSize(1).texture('kubejs:item/upgrades/reach');
-    event.create('upgrade_quickfeet').displayName('Gear Upgrade: Quickfeet').rarity('uncommon').maxStackSize(1).texture('kubejs:item/upgrades/speed');
-    event.create('upgrade_lifesteal').displayName('Gear Upgrade: Lifesteal').rarity('uncommon').maxStackSize(1).texture('kubejs:item/upgrades/lifesteal');
-    event.create('upgrade_fortress').displayName('Gear Upgrade: Fortress').rarity('uncommon').maxStackSize(1).texture('kubejs:item/upgrades/pillar');
-
     // ── Skill icons ──────────────────────────────────────────
     event.create('defence').displayName('defence');
     event.create('armorpen').displayName('armorpen');

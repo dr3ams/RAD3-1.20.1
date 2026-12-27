@@ -1,0 +1,27 @@
+
+{
+  "id": "twohanded_handguard",
+  "key": "refinement.twohanded.handguard",
+  "incompat": [],
+  "type": ["#rad3:twohanded"],
+  "proficiency_cost": 50,
+  "material": "celestial_core:sakura_fragment",
+  "material_count": 20,
+  "anvil_levels": 10,
+  "bonuses": [
+    {
+      "property": "minecraft:generic.armor",
+      "amount": 2,
+      "operation": "addition",
+      "slots": ["minecraft:mainhand"]
+    },
+    {
+      "property": "minecraft:generic.armor_toughness",
+      "amount": 2,
+      "operation": "addition",
+      "slots": ["minecraft:mainhand"]
+    }
+  ],
+  "allowed_steps": [4],
+  "color": "yellow"
+}

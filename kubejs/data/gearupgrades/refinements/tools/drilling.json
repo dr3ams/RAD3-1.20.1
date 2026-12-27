@@ -1,0 +1,27 @@
+
+{
+  "id": "pick_drilling",
+  "key": "refinement.pick.drilling",
+  "incompat": [],
+  "type": ["digger_only","!#rad3:light"],
+  "proficiency_cost": 50,
+  "material": "spelunkery:raw_magnetite",
+  "material_count": 3,
+  "anvil_levels": 5,
+  "bonuses": [
+    {
+      "property": "forge:block_reach",
+      "amount": -1,
+      "operation": "addition",
+      "slots": ["minecraft:mainhand"]
+    },
+    {
+      "property": "attributeslib:mining_speed",
+      "amount": 0.7,
+      "operation": "multiply_base",
+      "slots": ["minecraft:mainhand"]
+    }
+  ],
+  "allowed_steps": [4],
+  "color": "red"
+}

@@ -1,0 +1,21 @@
+
+{
+  "id": "melee_deft",
+  "key": "refinement.melee.deft",
+  "incompat": [],
+  "type": ["melee_weapon","farmersdelight:skillet"],
+  "proficiency_cost": 25,
+  "material": "zombie_fabrics:fabric",
+  "material_count": 2,
+  "anvil_levels": 10,
+  "bonuses": [
+    {
+      "property": "minecraft:generic.attack_speed",
+      "amount": 0.05,
+      "operation": "multiply_base",
+      "slots": ["minecraft:mainhand"]
+    }
+  ],
+  "allowed_steps": [1, 2, 3],
+  "color": "green"
+}

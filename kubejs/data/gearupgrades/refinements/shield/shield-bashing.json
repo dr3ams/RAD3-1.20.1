@@ -1,0 +1,27 @@
+
+{
+  "id": "shield_bashing",
+  "key": "refinement.shield.bashing",
+  "incompat": [],
+  "type": ["shield"],
+  "proficiency_cost": 20,
+  "material": "minecraft:honeycomb",
+  "material_count": 6,
+  "anvil_levels": 10,
+  "bonuses": [
+    {
+      "property": "attributeslib:arrow_damage",
+      "amount": 0.1,
+      "operation": "multiply_base",
+      "slots": ["minecraft:offhand"]
+    },
+    {
+      "property": "enhancedai:push_resistance",
+      "amount": -0.1,
+      "operation": "multiply_base",
+      "slots": ["minecraft:offhand"]
+    }
+  ],
+  "allowed_steps": [4],
+  "color": "red"
+}

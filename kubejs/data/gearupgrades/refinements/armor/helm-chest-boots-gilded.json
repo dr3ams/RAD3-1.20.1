@@ -1,0 +1,20 @@
+
+{
+  "id": "armor_gilded",
+  "key": "refinement.armor.gilded",
+  "incompat": [],
+  "type": ["head","chest","feet"],
+  "proficiency_cost": 10,
+  "material": "supplementaries:soap",
+  "material_count": 1,
+  "anvil_levels": 5,
+  "bonuses": [
+    {
+      "property": "shieldinghealth:attribute.shieldinghealth.shield_delay",
+      "amount": -0.05,
+      "operation": "multiply_base"
+    }
+  ],
+  "allowed_steps": [1, 2, 3],
+  "color": "green"
+}

@@ -1,0 +1,21 @@
+
+{
+  "id": "shield_repulsive",
+  "key": "refinement.shield.repulsive",
+  "incompat": [],
+  "type": ["shield"],
+  "proficiency_cost": 30,
+  "material": "minecraft:piston",
+  "material_count": 1,
+  "anvil_levels": 10,
+  "bonuses": [
+	{
+      "property": "minecraft:generic.attack_knockback",
+      "amount": 0.5,
+      "operation": "addition",
+      "slots": ["minecraft:offhand"]
+    }
+  ],
+  "allowed_steps": [4],
+  "color": "yellow"
+}

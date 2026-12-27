@@ -1,0 +1,20 @@
+{
+  "id": "melee_ice_imbued",
+  "key": "refinement.melee.ice_imbued",
+  "incompat": [],
+  "type": ["#rad3:ice_weapons"],
+  "proficiency_cost": 10,
+  "material": "minecraft:ice",
+  "material_count": 1,
+  "anvil_levels": 5,
+  "bonuses": [
+    {
+      "property": "attributeslib:cold_damage",
+      "amount": 1,
+      "operation": "addition",
+      "slots": ["minecraft:mainhand"]
+    }
+  ],
+  "allowed_steps": [1, 2, 3],
+  "color": "aqua"
+}

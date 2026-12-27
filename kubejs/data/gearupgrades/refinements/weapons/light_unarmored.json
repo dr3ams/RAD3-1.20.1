@@ -1,0 +1,33 @@
+
+{
+  "id": "light_unarmored",
+  "key": "refinement.light.unarmored",
+  "incompat": [],
+  "type": ["#rad3:light"],
+  "proficiency_cost": 25,
+  "material": "#forge:rods/iron",
+  "material_count": 2,
+  "anvil_levels": 20,
+  "bonuses": [
+    {
+      "property": "minecraft:generic.attack_damage",
+      "amount": 4,
+      "operation": "addition",
+      "slots": ["minecraft:mainhand"]
+    },
+    {
+      "property": "celestial_core:armor_penetration",
+      "amount": -0.3,
+      "operation": "multiply_base",
+      "slots": ["minecraft:mainhand"]
+    },
+    {
+      "property": "celestial_core:toughness_penetration",
+      "amount": -0.3,
+      "operation": "multiply_base",
+      "slots": ["minecraft:mainhand"]
+    }
+  ],
+  "allowed_steps": [4],
+  "color": "red"
+}

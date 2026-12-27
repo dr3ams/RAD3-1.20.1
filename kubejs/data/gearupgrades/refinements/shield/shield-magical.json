@@ -1,0 +1,21 @@
+
+{
+  "id": "magical",
+  "key": "refinement.shield.magical",
+  "incompat": [],
+  "type": ["shield"],
+  "proficiency_cost": 20,
+  "material": "ars_nouveau:magebloom_fiber",
+  "material_count": 3,
+  "anvil_levels": 10,
+  "bonuses": [
+  	{
+      "property": "ars_nouveau:ars_nouveau.perk.spell_damage",
+      "amount": 0.2,
+      "operation": "addition",
+      "slots": ["minecraft:offhand"]
+    }
+  ],
+  "allowed_steps": [1, 2, 3],
+  "color": "light_purple"
+}

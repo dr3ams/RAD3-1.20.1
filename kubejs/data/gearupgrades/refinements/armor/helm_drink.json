@@ -1,0 +1,33 @@
+
+{
+  "id": "armor_drink",
+  "key": "refinement.armor.drink",
+  "incompat": [],
+  "type": ["head"],
+  "proficiency_cost": 50,
+  "material": "farmersdelight:straw",
+  "material_count": 16,
+  "anvil_levels": 10,
+  "bonuses": [
+    {
+      "property": "radattributes:potion_length",
+      "amount": 0.1,
+      "operation": "multiply_base",
+      "slots": ["minecraft:head"]
+    },
+    {
+      "property": "radattributes:oxygen_supply",
+      "amount": 0.1,
+      "operation": "multiply_base",
+      "slots": ["minecraft:head"]
+    },
+    {
+      "property": "attributeslib:healing_received",
+      "amount": -0.1,
+      "operation": "multiply_base",
+      "slots": ["minecraft:head"]
+    }
+  ],
+  "allowed_steps": [4],
+  "color": "red"
+}

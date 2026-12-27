@@ -1,0 +1,20 @@
+
+{
+  "id": "armor_finned",
+  "key": "refinement.armor.finned",
+  "type": ["feet"],
+  "proficiency_cost": 0,
+  "material": "aquaculture:algae",
+  "material_count": 3,
+  "anvil_levels": 5,
+  "bonuses": [
+    {
+      "property": "forge:swim_speed",
+      "amount": 0.1,
+      "operation": "multiply_base",
+      "slots": ["minecraft:feet"]
+    }
+  ],
+  "allowed_steps": [1, 2, 3],
+  "color": "green"
+}

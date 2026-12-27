@@ -1,0 +1,20 @@
+
+{
+  "id": "armor_chanting",
+  "key": "refinement.armor.chanting",
+  "incompat": [],
+  "type": ["#rad3:magicarmor"],
+  "proficiency_cost": 20,
+  "material": "ars_nouveau:sourceberry_bush",
+  "material_count": 4,
+  "anvil_levels": 5,
+  "bonuses": [
+	{
+      "property": "ars_nouveau:ars_nouveau.perk.mana_regen",
+      "amount": 0.05,
+      "operation": "multiply_total"
+    }
+  ],
+  "allowed_steps": [1, 2, 3],
+  "color": "light_purple"
+}

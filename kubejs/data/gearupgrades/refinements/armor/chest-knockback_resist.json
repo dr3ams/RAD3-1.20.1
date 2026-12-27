@@ -1,0 +1,20 @@
+
+{
+  "id": "armor_knockback_resist",
+  "key": "refinement.armor.knockback_resist",
+  "incompat": [],
+  "type": ["chest"],
+  "proficiency_cost": 25,
+  "material": "#forge:plates/lead",
+  "material_count": 3,
+  "anvil_levels": 15,
+  "bonuses": [
+    {
+      "property": "minecraft:generic.knockback_resistance",
+      "amount": 0.10,
+      "operation": "addition"
+    }
+  ],
+  "allowed_steps": [4],
+  "color": "yellow"
+}

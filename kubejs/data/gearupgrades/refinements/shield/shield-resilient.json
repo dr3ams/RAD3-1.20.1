@@ -1,0 +1,22 @@
+
+{
+  "id": "shield_resilient",
+  "key": "refinement.shield.resilient",
+  "incompat": [],
+  "type": ["shield"],
+  "proficiency_cost": 10,
+  "material": "minecraft:sticky_piston",
+  "material_count": 1,
+  "anvil_levels": 10,
+  "bonuses": [
+
+	{
+      "property": "minecraft:generic.knockback_resistance",
+      "amount": 0.05,
+      "operation": "addition",
+      "slots": ["minecraft:offhand"]
+    }
+  ],
+  "allowed_steps": [1, 2, 3],
+  "color": "green"
+}

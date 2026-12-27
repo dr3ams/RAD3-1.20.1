@@ -1,0 +1,27 @@
+
+{
+  "id": "bow_punch",
+  "key": "refinement.bow.punch",
+  "incompat": [],
+  "type": ["bow","cataclysm:cursed_bow"],
+  "proficiency_cost": 20,
+  "material": "minecraft:piston",
+  "material_count": 1,
+  "anvil_levels": 10,
+  "bonuses": [
+    {
+      "property": "attributeslib:armor_pierce",
+      "amount": 2.0,
+      "operation": "addition",
+      "slots": ["minecraft:mainhand"]
+    },
+    {
+      "property": "celestial_core:arrow_knock",
+      "amount": 2.0,
+      "operation": "addition",
+      "slots": ["minecraft:mainhand"]
+    }
+  ],
+  "allowed_steps": [4],
+  "color": "yellow"
+}

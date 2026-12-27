@@ -17,19 +17,19 @@
     },
     {
       "property": "shieldinghealth:attribute.shieldinghealth.shield_regen",
-      "amount": -0.9,
+      "amount": -0.95,
       "operation": "multiply_base",
       "slots": ["minecraft:mainhand","minecraft:offhand"]
     },
     {
       "property": "shieldinghealth:attribute.shieldinghealth.shield_delay",
-      "amount": -0.9,
+      "amount": -0.95,
       "operation": "multiply_base",
       "slots": ["minecraft:mainhand","minecraft:offhand"]
     },
     {
-      "property": "minecraft:generic.knockback_resistance",
-      "amount": -2,
+      "property": "radattributes:explosion_knockback_rate",
+      "amount": 2,
       "operation": "addition",
       "slots": ["minecraft:mainhand","minecraft:offhand"]
     }
