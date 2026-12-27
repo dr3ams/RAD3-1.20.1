@@ -1,0 +1,66 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "weight": 40,
+          "name": "simplehats:hatbag_common"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 30,
+          "name": "simplehats:hatbag_uncommon"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 20,
+          "name": "simplehats:hatbag_rare"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 10,
+          "name": "simplehats:hatbag_epic"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:any_of",
+          "terms": [
+            {
+              "condition": "minecraft:all_of",
+              "terms": [
+                {
+                  "condition": "minecraft:entity_properties",
+                  "entity": "killer",
+                  "predicate": {
+                    "equipment": {
+                      "mainhand": {
+                        "enchantments": [
+                          {
+                            "enchantment": "minecraft:bane_of_arthropods"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.01
+                }
+              ]
+            },
+            {
+              "condition": "minecraft:random_chance_with_looting",
+              "chance": 0.001,
+              "looting_multiplier": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
