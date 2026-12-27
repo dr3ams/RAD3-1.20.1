@@ -1,0 +1,78 @@
+{
+  "id": "skilltree:main_tree_160",
+  "bonuses": [
+    {
+      "type": "skilltree:crafted_item_bonus",
+      "item_condition": {
+        "equipment_type": "melee_weapon",
+        "type": "skilltree:equipment_type"
+      },
+      "item_bonus": {
+        "type": "skilltree:item_bonus_list",
+        "inner_bonuses": [
+          {
+            "type": "skilltree:item_bonus_list",
+            "inner_bonuses": [
+              {
+                "type": "skilltree:skill_bonus",
+                "skill_bonus": {
+                  "type": "skilltree:attribute",
+                  "attribute": "attributeslib:fire_damage",
+                  "id": "baaa3c57-6049-4df9-9666-593c890ac600",
+                  "name": "Default Modifier",
+                  "amount": 5.0,
+                  "operation": 0
+                }
+              },
+              {
+                "type": "skilltree:skill_bonus",
+                "skill_bonus": {
+                  "type": "skilltree:attribute",
+                  "attribute": "attributeslib:life_steal",
+                  "id": "d89700d7-f93e-4746-9783-b8c198fed90b",
+                  "name": "Skill",
+                  "amount": 0.1,
+                  "operation": 0
+                }
+              },
+              {
+                "type": "skilltree:skill_bonus",
+                "skill_bonus": {
+                  "type": "skilltree:inflict_effect",
+                  "chance": 0.15,
+                  "max_stacks": 1,
+                  "effect": "l2complements:curse",
+                  "duration": 100,
+                  "amplifier": 0,
+                  "event_listener": {
+                    "damage_condition": {
+                      "type": "skilltree:melee"
+                    },
+                    "target": "player",
+                    "type": "skilltree:attack"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_88"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Curseforge",
+  "positionX": -220.596,
+  "positionY": -172.573,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

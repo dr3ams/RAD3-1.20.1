@@ -1,0 +1,45 @@
+{
+  "id": "skilltree:main_tree_194",
+  "bonuses": [
+    {
+      "type": "skilltree:inflict_ignite",
+      "chance": 1.0,
+      "duration": 5,
+      "event_listener": {
+        "damage_condition": {
+          "type": "skilltree:none"
+        },
+        "target": "enemy",
+        "type": "skilltree:attack"
+      }
+    },
+    {
+      "type": "skilltree:damage",
+      "amount": 0.3,
+      "operation": 1,
+      "damage_condition": {
+        "type": "skilltree:none"
+      },
+      "target_condition": {
+        "reverse_logic": true,
+        "type": "skilltree:burning"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_176"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Burning Spite",
+  "positionX": 43.837,
+  "positionY": 339.499,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

@@ -1,0 +1,87 @@
+{
+  "id": "skilltree:main_tree_134",
+  "bonuses": [
+    {
+      "type": "skilltree:inflict_effect",
+      "chance": 0.5,
+      "max_stacks": 3,
+      "effect": "undergarden:brittleness",
+      "duration": 100,
+      "amplifier": 1,
+      "event_listener": {
+        "damage_condition": {
+          "type": "skilltree:projectile"
+        },
+        "enemy_condition": {
+          "effect": "minecraft:glowing",
+          "amplifier": 0,
+          "type": "skilltree:has_effect"
+        },
+        "target": "enemy",
+        "type": "skilltree:attack"
+      }
+    },
+    {
+      "type": "skilltree:inflict_effect",
+      "chance": 0.5,
+      "max_stacks": 3,
+      "effect": "attributeslib:grievous",
+      "duration": 100,
+      "amplifier": 1,
+      "event_listener": {
+        "damage_condition": {
+          "type": "skilltree:projectile"
+        },
+        "enemy_condition": {
+          "effect": "minecraft:glowing",
+          "amplifier": 0,
+          "type": "skilltree:has_effect"
+        },
+        "target": "enemy",
+        "type": "skilltree:attack"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_104"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Hunter\u0027s Mark",
+  "positionX": 39.156,
+  "positionY": 277.332,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "text": "+50% Chance to inflict Brittleness II for 5 seconds on Projectile hit if enemy is affected by Glowing, stacks up to 3 times"
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "text": "+50% Chance to inflict Grievous Wounds II for 5 seconds on Projectile hit if enemy is affected by Glowing, stacks up to 3 times"
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 11184810
+      },
+      "text": "Brittleness: Enemies take true damage equal to armor"
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 11184810
+      },
+      "text": "Grievous Wounds: Reduces healing by 40% per level"
+    }
+  ]
+}

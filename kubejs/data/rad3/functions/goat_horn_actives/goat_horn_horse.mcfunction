@@ -1,0 +1,1 @@
+execute if entity @s[nbt={Inventory:[{Slot:-106b,id:"minecraft:goat_horn"}]}] if predicate rad3:sneaking run teleport @e[nbt={Tame:1b},nbt=!{Leash:{}},limit=1,sort=nearest] @s

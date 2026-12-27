@@ -1,0 +1,32 @@
+{
+  "id": "skilltree:main_tree_24",
+  "bonuses": [
+    {
+      "type": "skilltree:healing",
+      "chance": 1.0,
+      "amount": 0.5,
+      "event_listener": {
+        "item_condition": {
+          "tag_id": "rad3:flask",
+          "type": "skilltree:tag"
+        },
+        "type": "skilltree:item_used"
+      },
+      "percentage_healing": false
+    }
+  ],
+  "requirements": [],
+  "directConnections": [],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "A pinch of melon juice",
+  "positionX": 98.723,
+  "positionY": -57.006,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

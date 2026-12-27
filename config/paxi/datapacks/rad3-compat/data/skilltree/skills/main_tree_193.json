@@ -1,0 +1,33 @@
+{
+  "id": "skilltree:main_tree_193",
+  "bonuses": [
+    {
+      "type": "skilltree:free_enchantment",
+      "chance": 0.01,
+      "player_multiplier": {
+        "value_provider": {
+          "attribute": "ars_nouveau:ars_nouveau.perk.spell_damage",
+          "type": "skilltree:attribute_value"
+        },
+        "divisor": 1.0,
+        "type": "skilltree:numeric_value"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_181"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Shwadaa!",
+  "positionX": 303.821,
+  "positionY": 115.987,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

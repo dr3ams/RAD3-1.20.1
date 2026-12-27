@@ -1,0 +1,82 @@
+{
+  "id": "skilltree:main_tree_88",
+  "bonuses": [
+    {
+      "type": "skilltree:crafted_item_bonus",
+      "item_condition": {
+        "equipment_type": "melee_weapon",
+        "type": "skilltree:equipment_type"
+      },
+      "item_bonus": {
+        "type": "skilltree:item_bonus_list",
+        "inner_bonuses": [
+          {
+            "type": "skilltree:item_bonus_list",
+            "inner_bonuses": [
+              {
+                "type": "skilltree:skill_bonus",
+                "skill_bonus": {
+                  "type": "skilltree:attribute",
+                  "attribute": "minecraft:generic.attack_damage",
+                  "id": "30a1a154-a882-481f-a76b-d0577626de40",
+                  "name": "Default Modifier",
+                  "amount": 0.1,
+                  "operation": 1
+                }
+              },
+              {
+                "type": "skilltree:skill_bonus",
+                "skill_bonus": {
+                  "type": "skilltree:attribute",
+                  "attribute": "attributeslib:armor_pierce",
+                  "id": "dc966c0c-b6a1-4a9e-903e-3bdf976eef3a",
+                  "name": "Default Modifier",
+                  "amount": 0.5,
+                  "operation": 0
+                }
+              },
+              {
+                "type": "skilltree:skill_bonus",
+                "skill_bonus": {
+                  "type": "skilltree:attribute",
+                  "attribute": "celestial_core:toughness_penetration",
+                  "id": "182e4972-d47d-4eda-a053-0b0fa9d59ce6",
+                  "name": "Skill",
+                  "amount": 0.1,
+                  "operation": 0
+                }
+              },
+              {
+                "type": "skilltree:skill_bonus",
+                "skill_bonus": {
+                  "type": "skilltree:attribute",
+                  "attribute": "attributeslib:prot_pierce",
+                  "id": "c774f215-2e42-4b0c-a997-d1b0d46c0974",
+                  "name": "Skill",
+                  "amount": 0.5,
+                  "operation": 0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_82"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Protection Piercing Enhancement",
+  "positionX": -220.596,
+  "positionY": -141.573,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

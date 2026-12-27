@@ -1,0 +1,67 @@
+{
+  "id": "skilltree:main_tree_218",
+  "bonuses": [
+    {
+      "type": "skilltree:crafted_item_bonus",
+      "item_condition": {
+        "equipment_type": "crossbow",
+        "type": "skilltree:equipment_type"
+      },
+      "item_bonus": {
+        "type": "skilltree:item_bonus_list",
+        "inner_bonuses": [
+          {
+            "type": "skilltree:item_bonus_list",
+            "inner_bonuses": [
+              {
+                "type": "skilltree:skill_bonus",
+                "skill_bonus": {
+                  "type": "skilltree:attribute",
+                  "attribute": "attributeslib:arrow_damage",
+                  "id": "b2dcc31a-89f8-409e-84c2-a8cb4a6f28bc",
+                  "name": "Default Modifier",
+                  "amount": 0.25,
+                  "operation": 0
+                }
+              },
+              {
+                "type": "skilltree:skill_bonus",
+                "skill_bonus": {
+                  "type": "skilltree:attribute",
+                  "attribute": "attributeslib:draw_speed",
+                  "id": "355a1993-8a8a-43ed-8480-c53304876874",
+                  "name": "Default Modifier",
+                  "amount": 0.2,
+                  "operation": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "skilltree:vanilla_recipe_unlock",
+      "item_condition": {
+        "equipment_type": "crossbow",
+        "type": "skilltree:equipment_type"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_182"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Pillager\u0027s Finest",
+  "positionX": -51.459,
+  "positionY": 321.115,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

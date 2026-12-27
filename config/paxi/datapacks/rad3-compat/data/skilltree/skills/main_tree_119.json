@@ -1,0 +1,68 @@
+{
+  "id": "skilltree:main_tree_119",
+  "bonuses": [
+    {
+      "type": "skilltree:crafted_item_bonus",
+      "item_condition": {
+        "type": "skilltree:food"
+      },
+      "item_bonus": {
+        "type": "skilltree:item_bonus_list",
+        "inner_bonuses": [
+          {
+            "type": "skilltree:skill_bonus",
+            "skill_bonus": {
+              "type": "skilltree:inflict_effect",
+              "chance": 0.05,
+              "max_stacks": 1,
+              "effect": "vinery:armor_effect",
+              "duration": 400,
+              "amplifier": 0,
+              "event_listener": {
+                "item_condition": {
+                  "type": "skilltree:food"
+                },
+                "type": "skilltree:item_used"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_65"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Iron",
+  "positionX": -39.16,
+  "positionY": -199.328,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "translate": "skill_bonus.skilltree.crafted_item_bonus",
+      "with": [
+        {
+          "translate": "item_condition.skilltree.food"
+        }
+      ]
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "text": " • +5% Chance to gain +8 Armor and +4 Armor Toughness for 20 seconds on Food use"
+    }
+  ]
+}

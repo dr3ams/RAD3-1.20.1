@@ -1,0 +1,41 @@
+{
+  "id": "skilltree:main_tree_185",
+  "bonuses": [
+    {
+      "type": "skilltree:attribute",
+      "attribute": "minecraft:generic.attack_damage",
+      "id": "0c1bc783-43dc-49a4-bf71-0a574a7af140",
+      "name": "Skill",
+      "amount": 0.2,
+      "operation": 1,
+      "player_condition": {
+        "value_provider": {
+          "percentage": true,
+          "missing": true,
+          "type": "skilltree:health_level"
+        },
+        "required_value": 0.5,
+        "logic": "AT_LEAST",
+        "type": "skilltree:numeric_value"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_113"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [
+    "Subclass"
+  ],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Berserker",
+  "positionX": 25.453,
+  "positionY": -321.116,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

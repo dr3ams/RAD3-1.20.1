@@ -1,0 +1,37 @@
+{
+  "id": "skilltree:main_tree_37",
+  "bonuses": [
+    {
+      "type": "skilltree:grant_item",
+      "item_id": "ars_nouveau:novice_spell_book",
+      "amount": 1
+    },
+    {
+      "type": "skilltree:attribute",
+      "attribute": "ars_nouveau:ars_nouveau.perk.max_mana",
+      "id": "77c68a3f-973d-4c17-ae11-94621526e54b",
+      "name": "Skill",
+      "amount": 0.1,
+      "operation": 1
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_25"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [
+    "skilltree:main_tree_56",
+    "skilltree:main_tree_43"
+  ],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/keystone.png",
+  "title": "Wizard",
+  "positionX": 129.906,
+  "positionY": 74.996,
+  "buttonSize": 24,
+  "isStartingPoint": true,
+  "isAlwaysStartingPoint": false
+}

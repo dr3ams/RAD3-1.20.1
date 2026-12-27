@@ -1,0 +1,41 @@
+{
+  "id": "skilltree:main_tree_200",
+  "bonuses": [
+    {
+      "type": "skilltree:damage_taken",
+      "amount": -0.2,
+      "operation": 1,
+      "damage_condition": {
+        "type": "skilltree:none"
+      },
+      "attacker_condition": {
+        "reverse_logic": false,
+        "type": "skilltree:burning"
+      }
+    },
+    {
+      "type": "skilltree:damage_taken",
+      "amount": -0.1,
+      "operation": 1,
+      "damage_condition": {
+        "type": "skilltree:fire"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_176"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Firewall",
+  "positionX": 25.453,
+  "positionY": 347.115,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

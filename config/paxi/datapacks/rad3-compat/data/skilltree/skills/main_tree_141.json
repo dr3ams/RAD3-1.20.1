@@ -1,0 +1,37 @@
+{
+  "id": "skilltree:main_tree_141",
+  "bonuses": [
+    {
+      "type": "skilltree:stealth",
+      "amount": 0.5,
+      "player_condition": {
+        "reverse_logic": false,
+        "type": "skilltree:crouching"
+      }
+    },
+    {
+      "type": "skilltree:attribute",
+      "attribute": "combatroll:recharge",
+      "id": "cbebd632-56cc-4657-ac70-a4ccf9aed200",
+      "name": "Skill",
+      "amount": 0.1,
+      "operation": 1
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_69"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Stealth Mode",
+  "positionX": -192.198,
+  "positionY": 65.744,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

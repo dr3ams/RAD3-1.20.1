@@ -1,0 +1,61 @@
+{
+  "id": "skilltree:main_tree_152",
+  "bonuses": [
+    {
+      "type": "skilltree:attribute",
+      "attribute": "minecraft:generic.knockback_resistance",
+      "id": "5a3b9db2-1b9e-42e8-ae6c-c604280c0b82",
+      "name": "Skill",
+      "amount": -0.1,
+      "operation": 0
+    },
+    {
+      "type": "skilltree:attribute",
+      "attribute": "enhancedai:push_resistance",
+      "id": "f5d932e1-b0c2-4be5-be7d-15b05a43c981",
+      "name": "Skill",
+      "amount": -0.1,
+      "operation": 0
+    },
+    {
+      "type": "skilltree:attribute",
+      "attribute": "radattributes:explosion_knockback_rate",
+      "id": "9607145f-aac0-461b-83a4-38b44c7cf23d",
+      "name": "Skill",
+      "amount": 0.1,
+      "operation": 0
+    },
+    {
+      "type": "skilltree:attribute",
+      "attribute": "forge:entity_gravity",
+      "id": "b86292c2-76b7-4675-afd1-701509ddb5c1",
+      "name": "Skill",
+      "amount": -0.1,
+      "operation": 1
+    },
+    {
+      "type": "skilltree:damage_taken",
+      "amount": -2.0,
+      "operation": 0,
+      "damage_condition": {
+        "type": "skilltree:fall"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_80"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Malleable",
+  "positionX": -39.16,
+  "positionY": 251.328,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

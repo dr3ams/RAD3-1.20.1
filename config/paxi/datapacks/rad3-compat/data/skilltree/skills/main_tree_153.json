@@ -1,0 +1,45 @@
+{
+  "id": "skilltree:main_tree_153",
+  "bonuses": [
+    {
+      "type": "skilltree:damage",
+      "amount": -0.3,
+      "operation": 1,
+      "damage_condition": {
+        "type": "skilltree:none"
+      }
+    },
+    {
+      "type": "skilltree:attribute",
+      "attribute": "attributeslib:crit_chance",
+      "id": "c339453a-a89a-448b-b2f6-1fd5529d4d9d",
+      "name": "Skill",
+      "amount": 0.3,
+      "operation": 0
+    },
+    {
+      "type": "skilltree:attribute",
+      "attribute": "attributeslib:crit_damage",
+      "id": "287db0ae-200d-4351-afab-c0813f14f312",
+      "name": "Skill",
+      "amount": 1.0,
+      "operation": 0
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_81"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "High Rolling",
+  "positionX": -237.23,
+  "positionY": 91.743,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

@@ -1,0 +1,71 @@
+{
+  "id": "skilltree:main_tree_142",
+  "bonuses": [
+    {
+      "type": "skilltree:crafted_item_bonus",
+      "item_condition": {
+        "equipment_type": "melee_weapon",
+        "type": "skilltree:equipment_type"
+      },
+      "item_bonus": {
+        "type": "skilltree:item_bonus_list",
+        "inner_bonuses": [
+          {
+            "type": "skilltree:item_bonus_list",
+            "inner_bonuses": [
+              {
+                "type": "skilltree:skill_bonus",
+                "skill_bonus": {
+                  "type": "skilltree:attribute",
+                  "attribute": "minecraft:generic.attack_damage",
+                  "id": "2fcfc60e-774c-4cd3-a24a-fa8e359f93b5",
+                  "name": "Default Modifier",
+                  "amount": 0.35,
+                  "operation": 1
+                }
+              },
+              {
+                "type": "skilltree:skill_bonus",
+                "skill_bonus": {
+                  "type": "skilltree:attribute",
+                  "attribute": "celestial_core:armor_penetration",
+                  "id": "2dd0731d-29aa-4839-8f35-a10e93baae1e",
+                  "name": "Default Modifier",
+                  "amount": -0.25,
+                  "operation": 0
+                }
+              },
+              {
+                "type": "skilltree:skill_bonus",
+                "skill_bonus": {
+                  "type": "skilltree:attribute",
+                  "attribute": "celestial_core:toughness_penetration",
+                  "id": "3ff9e285-cb29-4289-8c60-d2f4bf3f9e84",
+                  "name": "Skill",
+                  "amount": -0.25,
+                  "operation": 0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_70"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Skinny Foil",
+  "positionX": -153.044,
+  "positionY": -133.575,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

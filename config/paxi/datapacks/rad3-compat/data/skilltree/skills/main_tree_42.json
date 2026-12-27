@@ -1,0 +1,99 @@
+{
+  "id": "skilltree:main_tree_42",
+  "bonuses": [
+    {
+      "type": "skilltree:crafted_item_bonus",
+      "item_condition": {
+        "type": "skilltree:food"
+      },
+      "item_bonus": {
+        "type": "skilltree:item_bonus_list",
+        "inner_bonuses": [
+          {
+            "type": "skilltree:skill_bonus",
+            "skill_bonus": {
+              "type": "skilltree:inflict_effect",
+              "chance": 1.0,
+              "max_stacks": 1,
+              "effect": "fruitsdelight:sweetening",
+              "duration": 200,
+              "amplifier": 0,
+              "event_listener": {
+                "item_condition": {
+                  "type": "skilltree:food"
+                },
+                "type": "skilltree:item_used"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "1% Added Sugar",
+  "positionX": 98.722,
+  "positionY": -93.007,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "translate": "skill_bonus.skilltree.crafted_item_bonus",
+      "with": [
+        {
+          "translate": "item_condition.skilltree.food"
+        }
+      ]
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "extra": [
+        {
+          "f_131101_": {
+            "f_131257_": 8092645
+          },
+          "translate": "event_listener.skilltree.item_used",
+          "with": [
+            {
+              "translate": "skill_bonus.skilltree.inflict_effect.player",
+              "with": [
+                {
+                  "translate": "effect.fruitsdelight.sweetening"
+                },
+                {
+                  "translate": "skill_bonus.skilltree.inflict_effect.seconds",
+                  "with": [
+                    "10"
+                  ]
+                }
+              ]
+            },
+            {
+              "translate": "item_condition.skilltree.food"
+            }
+          ]
+        }
+      ],
+      "translate": "skill_bonus.skilltree.crafted_item_bonus.list_item_prefix"
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 11184810
+      },
+      "text": "Sweetening: Immune to Slowness"
+    }
+  ]
+}

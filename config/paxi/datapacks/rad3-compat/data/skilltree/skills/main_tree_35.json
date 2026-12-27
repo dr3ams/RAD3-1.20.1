@@ -1,0 +1,58 @@
+{
+  "id": "skilltree:main_tree_35",
+  "bonuses": [
+    {
+      "type": "skilltree:crafted_item_bonus",
+      "item_condition": {
+        "type": "skilltree:food"
+      },
+      "item_bonus": {
+        "type": "skilltree:item_bonus_list",
+        "inner_bonuses": [
+          {
+            "type": "skilltree:skill_bonus",
+            "skill_bonus": {
+              "type": "skilltree:inflict_effect",
+              "chance": 100.0,
+              "max_stacks": 1,
+              "effect": "minecraft:instant_health",
+              "duration": 0,
+              "amplifier": 0,
+              "event_listener": {
+                "item_condition": {
+                  "type": "skilltree:food"
+                },
+                "type": "skilltree:item_used"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "skilltree:vanilla_recipe_unlock",
+      "item_condition": {
+        "type": "skilltree:food"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_23"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [
+    "skilltree:main_tree_60",
+    "skilltree:main_tree_41"
+  ],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/keystone.png",
+  "title": "Cook",
+  "positionX": 0.0,
+  "positionY": -150.0,
+  "buttonSize": 24,
+  "isStartingPoint": true,
+  "isAlwaysStartingPoint": false
+}

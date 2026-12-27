@@ -1,26 +1,16 @@
 {
-  "type": "skilltree:crafting_shaped",
-  "category": "misc",
-  "group": "bombs",
-  "key": {
-    "I": {
-      "item": "minecraft:iron_ingot"
+  "type": "skilltree:workbench_crafting",
+  "requires_passive_skill": false,
+  "baseIngredient": {
+        "item": "minecraft:tnt",
+	"count": 1
     },
-    "T": {
-      "item": "minecraft:tnt"
-    },
-    "S": {
-      "item": "minecraft:string"
-    }
-  },
-  "pattern": [
-    " IS",
-    "ITI",
-    " I "
-  ],
+  "additionalIngredients": [{
+        "tag": "forge:ingots/iron",
+	"count": 4
+    }],
   "result": {
     "item": "supplementaries:bomb",
-	"count": 8
-  },
-  "show_notification": true
+    "count": 8
+  }
 }

@@ -1,0 +1,49 @@
+{
+  "id": "skilltree:main_tree_70",
+  "bonuses": [
+    {
+      "type": "skilltree:crafted_item_bonus",
+      "item_condition": {
+        "equipment_type": "melee_weapon",
+        "type": "skilltree:equipment_type"
+      },
+      "item_bonus": {
+        "type": "skilltree:item_bonus_list",
+        "inner_bonuses": [
+          {
+            "type": "skilltree:item_bonus_list",
+            "inner_bonuses": [
+              {
+                "type": "skilltree:skill_bonus",
+                "skill_bonus": {
+                  "type": "skilltree:attribute",
+                  "attribute": "minecraft:generic.attack_damage",
+                  "id": "3a1ce1a3-3c11-4a99-b7b2-f3d9f28cbfcd",
+                  "name": "Default Modifier",
+                  "amount": 0.05,
+                  "operation": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_34"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Weaponsmithing",
+  "positionX": -153.044,
+  "positionY": -102.575,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

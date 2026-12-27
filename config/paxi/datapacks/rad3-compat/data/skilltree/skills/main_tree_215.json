@@ -1,0 +1,44 @@
+{
+  "id": "skilltree:main_tree_215",
+  "bonuses": [
+    {
+      "type": "skilltree:damage",
+      "amount": 5.0,
+      "operation": 0,
+      "damage_condition": {
+        "type": "skilltree:thorns"
+      }
+    },
+    {
+      "type": "skilltree:inflict_damage",
+      "chance": 0.25,
+      "damage": 3.0,
+      "event_listener": {
+        "damage_condition": {
+          "type": "skilltree:none"
+        },
+        "target": "enemy",
+        "type": "skilltree:damage_taken"
+      },
+      "damage_type": {
+        "type": "skilltree:thorns"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_185"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Spiky",
+  "positionX": 43.836,
+  "positionY": -339.502,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

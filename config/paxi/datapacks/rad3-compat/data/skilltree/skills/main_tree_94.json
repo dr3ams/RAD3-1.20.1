@@ -1,0 +1,55 @@
+{
+  "id": "skilltree:main_tree_94",
+  "bonuses": [
+    {
+      "type": "skilltree:crafted_item_bonus",
+      "item_condition": {
+        "equipment_type": "armor",
+        "type": "skilltree:equipment_type"
+      },
+      "item_bonus": {
+        "type": "skilltree:item_bonus_list",
+        "inner_bonuses": [
+          {
+            "type": "skilltree:skill_bonus",
+            "skill_bonus": {
+              "type": "skilltree:attribute",
+              "attribute": "minecraft:generic.armor",
+              "id": "76e28107-e4c6-4620-9f51-8565d6fe3b56",
+              "name": "Skill",
+              "amount": 0.5,
+              "operation": 0
+            }
+          },
+          {
+            "type": "skilltree:skill_bonus",
+            "skill_bonus": {
+              "type": "skilltree:attribute",
+              "attribute": "minecraft:generic.armor_toughness",
+              "id": "de6968b1-e78d-43b9-8a3e-b3c1e928b47e",
+              "name": "Skill",
+              "amount": 0.5,
+              "operation": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_64"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Armorer",
+  "positionX": -187.876,
+  "positionY": -94.245,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

@@ -1,0 +1,40 @@
+{
+  "id": "skilltree:main_tree_206",
+  "bonuses": [
+    {
+      "type": "skilltree:attribute",
+      "attribute": "minecraft:generic.attack_knockback",
+      "id": "909182fb-4f7f-485b-82f4-d278704982a7",
+      "name": "Skill",
+      "amount": 2.0,
+      "operation": 0,
+      "player_condition": {
+        "type": "skilltree:fishing"
+      }
+    },
+    {
+      "type": "skilltree:attribute",
+      "attribute": "combatroll:distance",
+      "id": "f6bad51a-753f-4cbe-a6da-59cbc94f17cb",
+      "name": "Skill",
+      "amount": 0.1,
+      "operation": 1
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_182"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Go away I\u0027m fishing here!",
+  "positionX": -25.459,
+  "positionY": 347.115,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

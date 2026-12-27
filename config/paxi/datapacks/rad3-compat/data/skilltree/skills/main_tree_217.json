@@ -1,0 +1,55 @@
+{
+  "id": "skilltree:main_tree_217",
+  "bonuses": [
+    {
+      "type": "skilltree:inflict_effect",
+      "chance": 0.666,
+      "max_stacks": 1,
+      "effect": "l2complements:curse",
+      "duration": 134,
+      "amplifier": 0,
+      "event_listener": {
+        "damage_condition": {
+          "type": "skilltree:magic"
+        },
+        "enemy_condition": {
+          "effect": "ars_nouveau:hex",
+          "amplifier": 0,
+          "type": "skilltree:has_effect"
+        },
+        "target": "enemy",
+        "type": "skilltree:attack"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_187"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Cursed Hex",
+  "positionX": 272.098,
+  "positionY": 207.71,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "text": "+66.6% Chance to inflict Cursed for 6.66 seconds on Magic hit if enemy is affected by Hex"
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 11184810
+      },
+      "text": "Hex is applied by the Hex Spell"
+    }
+  ]
+}

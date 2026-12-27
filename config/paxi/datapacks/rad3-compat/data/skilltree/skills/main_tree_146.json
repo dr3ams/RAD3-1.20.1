@@ -1,0 +1,67 @@
+{
+  "id": "skilltree:main_tree_146",
+  "bonuses": [
+    {
+      "type": "skilltree:attribute",
+      "attribute": "minecraft:generic.attack_damage",
+      "id": "a453778f-47b2-4b77-9573-746e3222775c",
+      "name": "Skill",
+      "amount": 0.01,
+      "operation": 1,
+      "player_multiplier": {
+        "value_provider": {
+          "attribute": "minecraft:generic.movement_speed",
+          "type": "skilltree:attribute_value"
+        },
+        "divisor": 0.001,
+        "type": "skilltree:numeric_value"
+      },
+      "player_condition": {
+        "item_condition": {
+          "tag_id": "rad3:spear",
+          "type": "skilltree:tag"
+        },
+        "type": "skilltree:has_item_in_hand"
+      }
+    },
+    {
+      "type": "skilltree:attribute",
+      "attribute": "minecraft:generic.attack_damage",
+      "id": "403c414c-cada-4545-bff5-fe79a6d15afe",
+      "name": "Skill",
+      "amount": -0.99,
+      "operation": 1,
+      "player_condition": {
+        "item_condition": {
+          "tag_id": "rad3:spear",
+          "type": "skilltree:tag"
+        },
+        "type": "skilltree:has_item_in_hand"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_74"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Skewer",
+  "positionX": -39.16,
+  "positionY": 225.328,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "text": "Spears deal +1% more Damage for every +1% extra Movement Speed you have"
+    }
+  ]
+}

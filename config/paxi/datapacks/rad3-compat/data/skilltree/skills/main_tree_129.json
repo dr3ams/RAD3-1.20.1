@@ -1,0 +1,34 @@
+{
+  "id": "skilltree:main_tree_129",
+  "bonuses": [
+    {
+      "type": "skilltree:attribute",
+      "attribute": "attributeslib:dodge_chance",
+      "id": "2b3a1608-c4fe-4535-821d-a3c295f1ecbc",
+      "name": "Skill",
+      "amount": 0.2,
+      "operation": 0,
+      "player_condition": {
+        "effect": "minecraft:invisibility",
+        "amplifier": 0,
+        "type": "skilltree:has_effect"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_99"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Into Shadow",
+  "positionX": -198.069,
+  "positionY": 159.572,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

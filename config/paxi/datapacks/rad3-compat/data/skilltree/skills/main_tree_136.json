@@ -1,0 +1,41 @@
+{
+  "id": "skilltree:main_tree_136",
+  "bonuses": [
+    {
+      "type": "skilltree:more_item_bonuses",
+      "amount": 2
+    },
+    {
+      "type": "skilltree:all_attributes",
+      "id": "3930abf7-5027-4a6b-a5a0-29de5ccff14f",
+      "name": "Skill",
+      "amount": -0.1,
+      "operation": 1
+    }
+  ],
+  "requirements": [
+    {
+      "type": "skilltree:numeric_value",
+      "value_provider": {
+        "type": "skilltree:learned_skills_amount"
+      },
+      "required_value": 15.0,
+      "logic": "MORE"
+    }
+  ],
+  "directConnections": [
+    "skilltree:main_tree_106"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Retired Adventurer",
+  "positionX": -259.756,
+  "positionY": -104.745,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

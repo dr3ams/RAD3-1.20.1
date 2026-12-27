@@ -1,0 +1,55 @@
+{
+  "id": "skilltree:main_tree_190",
+  "bonuses": [
+    {
+      "type": "skilltree:attribute",
+      "attribute": "minecraft:generic.attack_damage",
+      "id": "8203dbbb-e92c-458e-9231-e1adc60da7ea",
+      "name": "Skill",
+      "amount": 0.4,
+      "operation": 1,
+      "player_condition": {
+        "value_provider": {
+          "attribute": "minecraft:generic.attack_speed",
+          "type": "skilltree:attribute_value"
+        },
+        "required_value": 1.6,
+        "logic": "LESS",
+        "type": "skilltree:numeric_value"
+      }
+    },
+    {
+      "type": "skilltree:attribute",
+      "attribute": "attributeslib:armor_shred",
+      "id": "1c14f66d-f81e-4814-9f2d-69f2d0dfbe89",
+      "name": "Skill",
+      "amount": 0.4,
+      "operation": 0,
+      "player_condition": {
+        "value_provider": {
+          "attribute": "minecraft:generic.attack_speed",
+          "type": "skilltree:attribute_value"
+        },
+        "required_value": 1.6,
+        "logic": "LESS",
+        "type": "skilltree:numeric_value"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_178"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Heavy Weapon Specialist",
+  "positionX": -303.821,
+  "positionY": -115.992,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

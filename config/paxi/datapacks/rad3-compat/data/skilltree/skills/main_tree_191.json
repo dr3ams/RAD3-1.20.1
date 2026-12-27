@@ -1,0 +1,181 @@
+{
+  "id": "skilltree:main_tree_191",
+  "bonuses": [
+    {
+      "type": "skilltree:crafted_item_bonus",
+      "item_condition": {
+        "tag_id": "rad3:primal",
+        "type": "skilltree:tag"
+      },
+      "item_bonus": {
+        "type": "skilltree:item_bonus_list",
+        "inner_bonuses": [
+          {
+            "type": "skilltree:item_bonus_list",
+            "inner_bonuses": [
+              {
+                "type": "skilltree:skill_bonus",
+                "skill_bonus": {
+                  "type": "skilltree:attribute",
+                  "attribute": "minecraft:generic.attack_damage",
+                  "id": "1d3f9567-e2da-4507-8563-ce3461c1a7c9",
+                  "name": "Default Modifier",
+                  "amount": 4.0,
+                  "operation": 0
+                }
+              },
+              {
+                "type": "skilltree:skill_bonus",
+                "skill_bonus": {
+                  "type": "skilltree:attribute",
+                  "attribute": "minecraft:generic.attack_speed",
+                  "id": "6dd56ffb-4e3b-4fdd-a50e-ba1cd8ed320a",
+                  "name": "Default Modifier",
+                  "amount": 0.2,
+                  "operation": 1
+                }
+              },
+              {
+                "type": "skilltree:skill_bonus",
+                "skill_bonus": {
+                  "type": "skilltree:attribute",
+                  "attribute": "attributeslib:arrow_damage",
+                  "id": "0c7f21e5-54a2-4edb-a0c6-324917fb8934",
+                  "name": "Skill",
+                  "amount": 0.5,
+                  "operation": 0
+                }
+              },
+              {
+                "type": "skilltree:skill_bonus",
+                "skill_bonus": {
+                  "type": "skilltree:block_break_speed",
+                  "multiplier": 0.5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "skilltree:vanilla_recipe_unlock",
+      "item_condition": {
+        "tag_id": "rad3:primal",
+        "type": "skilltree:tag"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_179"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Primative Crafting",
+  "positionX": -51.456,
+  "positionY": -321.113,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "translate": "skill_bonus.skilltree.crafted_item_bonus",
+      "with": [
+        {
+          "translate": "item_tag.rad3:primal"
+        }
+      ]
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "extra": [
+        {
+          "f_131101_": {
+            "f_131257_": 8092645
+          },
+          "translate": "attribute.modifier.plus.0",
+          "with": [
+            "4",
+            {
+              "translate": "attribute.name.generic.attack_damage"
+            }
+          ]
+        }
+      ],
+      "translate": "skill_bonus.skilltree.crafted_item_bonus.list_item_prefix"
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "extra": [
+        {
+          "f_131101_": {
+            "f_131257_": 8092645
+          },
+          "translate": "attribute.modifier.plus.1",
+          "with": [
+            "20",
+            {
+              "translate": "attribute.name.generic.attack_speed"
+            }
+          ]
+        }
+      ],
+      "translate": "skill_bonus.skilltree.crafted_item_bonus.list_item_prefix"
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "extra": [
+        {
+          "f_131101_": {
+            "f_131257_": 8092645
+          },
+          "translate": "attribute.modifier.plus.0",
+          "with": [
+            "0.5",
+            {
+              "translate": "attributeslib:arrow_damage"
+            }
+          ]
+        }
+      ],
+      "translate": "skill_bonus.skilltree.crafted_item_bonus.list_item_prefix"
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "text": " • +50% Block break speed"
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "translate": "skill_bonus.skilltree.vanilla_recipe_unlock",
+      "with": [
+        {
+          "translate": "item_tag.rad3:primal"
+        }
+      ]
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 11184810
+      },
+      "text": "Primal Tools include but not limited to: basic wooden and stone tools from all dimensions, flint and bone tools, mowzies mobs spear \u0026 blowgun, bee stinger spear, dart shooters"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "id": "skilltree:main_tree_139",
+  "bonuses": [
+    {
+      "type": "skilltree:attribute",
+      "attribute": "ars_nouveau:ars_nouveau.perk.spell_damage",
+      "id": "bf0f2ba6-a937-447d-837f-0a5f5ff3571f",
+      "name": "Skill",
+      "amount": 0.5,
+      "operation": 0,
+      "player_multiplier": {
+        "value_provider": {
+          "attribute": "minecraft:generic.attack_damage",
+          "type": "skilltree:attribute_value"
+        },
+        "divisor": 1.0,
+        "type": "skilltree:numeric_value"
+      }
+    },
+    {
+      "type": "skilltree:attribute",
+      "attribute": "minecraft:generic.attack_damage",
+      "id": "780132c9-46d6-4c00-acfc-2ef1e7d1387e",
+      "name": "Skill",
+      "amount": -0.25,
+      "operation": 1
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_109"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Spellblade",
+  "positionX": 259.756,
+  "positionY": 104.742,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "translate": "value_provider.skilltree.attribute_value.multiplier.player",
+      "with": [
+        {
+          "translate": "attribute.modifier.plus.0",
+          "with": [
+            "0.5",
+            {
+              "translate": "ars_nouveau.perk.spell_damage"
+            }
+          ]
+        },
+        {
+          "translate": "attribute.name.generic.attack_damage"
+        }
+      ]
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 14834266
+      },
+      "translate": "attribute.modifier.take.1",
+      "with": [
+        "25",
+        {
+          "translate": "attribute.name.generic.attack_damage"
+        }
+      ]
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 11184810
+      },
+      "text": "Your sword is your staff"
+    }
+  ]
+}

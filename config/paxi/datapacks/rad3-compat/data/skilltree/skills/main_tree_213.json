@@ -1,0 +1,83 @@
+{
+  "id": "skilltree:main_tree_213",
+  "bonuses": [
+    {
+      "type": "skilltree:attribute",
+      "attribute": "attributeslib:crit_chance",
+      "id": "a24bf2ea-484e-4208-a304-790fe261713f",
+      "name": "Skill",
+      "amount": 0.15,
+      "operation": 0,
+      "player_condition": {
+        "effect": "radenchants:chain_attack",
+        "amplifier": 0,
+        "type": "skilltree:has_effect"
+      }
+    },
+    {
+      "type": "skilltree:effect_duration",
+      "effect_predicate": {
+        "effect": "radenchants:chain_attack",
+        "type": "skilltree:effect_id"
+      },
+      "duration": 0.5,
+      "target": "player",
+      "player_condition": {
+        "item_condition": {
+          "equipment_type": "weapon",
+          "type": "skilltree:equipment_type"
+        },
+        "type": "skilltree:dual_wielding"
+      }
+    },
+    {
+      "type": "skilltree:attribute",
+      "attribute": "attributeslib:crit_chance",
+      "id": "908324d2-d57d-46db-8ca7-6d1631111a4b",
+      "name": "Skill",
+      "amount": 0.05,
+      "operation": 0,
+      "player_condition": {
+        "effect": "radenchants:chain_attack",
+        "amplifier": 2,
+        "type": "skilltree:has_effect"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_183"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Bash and Thrash",
+  "positionX": -315.927,
+  "positionY": 131.778,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "text": "+0.15 Crit Chance if you are affected by Chain Attack, increased to +0.2 if you have at least Chain Attack III"
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "text": "+50% Duration of Chain Attack on you if you have Weapon in both hands"
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 11184810
+      },
+      "text": "Chain Attack is obtained by attacking foes with the Bash enchantment"
+    }
+  ]
+}

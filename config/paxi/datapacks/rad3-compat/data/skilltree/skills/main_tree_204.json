@@ -1,0 +1,47 @@
+{
+  "id": "skilltree:main_tree_204",
+  "bonuses": [
+    {
+      "type": "skilltree:attribute",
+      "attribute": "minecraft:generic.attack_speed",
+      "id": "5d1e48f0-5625-444a-84ae-93bf3b96229c",
+      "name": "Skill",
+      "amount": 0.3,
+      "operation": 1,
+      "player_condition": {
+        "effect": "aether_redux:adrenaline_rush",
+        "amplifier": 0,
+        "type": "skilltree:has_effect"
+      }
+    },
+    {
+      "type": "skilltree:attribute",
+      "attribute": "minecraft:generic.attack_damage",
+      "id": "36e703e8-f7e7-417e-855a-30ddcf36d9aa",
+      "name": "Skill",
+      "amount": -0.2,
+      "operation": 1,
+      "player_condition": {
+        "effect": "aether_redux:adrenal_fatigue",
+        "amplifier": 0,
+        "type": "skilltree:has_effect"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_180"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Double Down",
+  "positionX": 287.869,
+  "positionY": -195.617,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

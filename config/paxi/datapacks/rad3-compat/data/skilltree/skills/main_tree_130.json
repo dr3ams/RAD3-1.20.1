@@ -1,0 +1,55 @@
+{
+  "id": "skilltree:main_tree_130",
+  "bonuses": [
+    {
+      "type": "skilltree:crafted_item_bonus",
+      "item_condition": {
+        "equipment_type": "shield",
+        "type": "skilltree:equipment_type"
+      },
+      "item_bonus": {
+        "type": "skilltree:item_bonus_list",
+        "inner_bonuses": [
+          {
+            "type": "skilltree:skill_bonus",
+            "skill_bonus": {
+              "type": "skilltree:damage_taken",
+              "amount": -0.15,
+              "operation": 1,
+              "damage_condition": {
+                "type": "skilltree:projectile"
+              }
+            }
+          },
+          {
+            "type": "skilltree:skill_bonus",
+            "skill_bonus": {
+              "type": "skilltree:damage_taken",
+              "amount": 0.1,
+              "operation": 1,
+              "damage_condition": {
+                "type": "skilltree:fire"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_100"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Wooden Bracers",
+  "positionX": -237.239,
+  "positionY": -91.745,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

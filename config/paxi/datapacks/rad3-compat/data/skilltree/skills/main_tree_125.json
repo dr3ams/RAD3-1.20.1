@@ -1,0 +1,74 @@
+{
+  "id": "skilltree:main_tree_125",
+  "bonuses": [
+    {
+      "type": "skilltree:crafted_item_bonus",
+      "item_condition": {
+        "type": "skilltree:food"
+      },
+      "item_bonus": {
+        "type": "skilltree:item_bonus_list",
+        "inner_bonuses": [
+          {
+            "type": "skilltree:skill_bonus",
+            "skill_bonus": {
+              "type": "skilltree:inflict_effect",
+              "chance": 0.5,
+              "max_stacks": 1,
+              "effect": "runiclib:lesser_strength",
+              "duration": 400,
+              "amplifier": 0,
+              "event_listener": {
+                "item_condition": {
+                  "type": "skilltree:food"
+                },
+                "type": "skilltree:item_used"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_95"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Protein",
+  "positionX": -39.16,
+  "positionY": -225.328,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "translate": "skill_bonus.skilltree.crafted_item_bonus",
+      "with": [
+        {
+          "translate": "item_condition.skilltree.food"
+        }
+      ]
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "text": " • +50% Chance to gain Lesser Strength for 20 seconds on Food use"
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 11184810
+      },
+      "text": "Lesser Strength: +1 Attack Damage per level"
+    }
+  ]
+}

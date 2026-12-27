@@ -1,0 +1,101 @@
+{
+  "id": "skilltree:main_tree_163",
+  "bonuses": [
+    {
+      "type": "skilltree:inflict_effect",
+      "chance": 0.25,
+      "max_stacks": 99,
+      "effect": "attributeslib:sundering",
+      "duration": 200,
+      "amplifier": 1,
+      "event_listener": {
+        "damage_condition": {
+          "type": "skilltree:magic"
+        },
+        "enemy_condition": {
+          "effect": "attributeslib:sundering",
+          "amplifier": 0,
+          "type": "skilltree:has_effect"
+        },
+        "target": "enemy",
+        "type": "skilltree:attack"
+      }
+    },
+    {
+      "type": "skilltree:inflict_effect",
+      "chance": 0.25,
+      "max_stacks": 1,
+      "effect": "attributeslib:sundering",
+      "duration": 200,
+      "amplifier": 0,
+      "event_listener": {
+        "damage_condition": {
+          "type": "skilltree:magic"
+        },
+        "target": "enemy",
+        "type": "skilltree:attack"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_91"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Sunder",
+  "positionX": 220.596,
+  "positionY": 173.099,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "translate": "skill_bonus.skilltree.inflict_effect.stacks",
+      "with": [
+        {
+          "translate": "event_listener.skilltree.attack.damage",
+          "with": [
+            {
+              "translate": "attribute.modifier.plus.1",
+              "with": [
+                "25",
+                {
+                  "translate": "skill_bonus.skilltree.inflict_effect.enemy.chance",
+                  "with": [
+                    {
+                      "translate": "effect.attributeslib.sundering"
+                    },
+                    {
+                      "translate": "skill_bonus.skilltree.inflict_effect.seconds",
+                      "with": [
+                        "10"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "translate": "damage_condition.skilltree.magic.type"
+            }
+          ]
+        },
+        "99"
+      ]
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 11184810
+      },
+      "text": "Sundering: Take 20% more Damage per level"
+    }
+  ]
+}

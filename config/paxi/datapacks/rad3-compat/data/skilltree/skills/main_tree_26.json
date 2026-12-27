@@ -1,0 +1,29 @@
+{
+  "id": "skilltree:main_tree_26",
+  "bonuses": [
+    {
+      "type": "skilltree:command",
+      "command": "tag @s add pet_horn",
+      "description": "Using Goat Horn: All nearby tamed pets within 16 blocks gain Absorption V for 10 seconds",
+      "event_listener": {
+        "type": "skilltree:skill_learned"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_1"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Taming",
+  "positionX": 30.498,
+  "positionY": 52.829,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

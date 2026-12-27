@@ -1,0 +1,49 @@
+{
+  "id": "skilltree:main_tree_179",
+  "bonuses": [
+    {
+      "type": "skilltree:attribute",
+      "attribute": "minecraft:generic.attack_damage",
+      "id": "f826cab5-3e84-4dce-b101-0a989b3d22f0",
+      "name": "Skill",
+      "amount": 0.8,
+      "operation": 1
+    },
+    {
+      "type": "skilltree:attribute",
+      "attribute": "minecraft:generic.attack_damage",
+      "id": "306653b1-5162-4f85-a2e3-f1cdb0ab3077",
+      "name": "Skill",
+      "amount": -0.8,
+      "operation": 1,
+      "player_condition": {
+        "item_condition": {
+          "item_condition": {
+            "equipment_type": "weapon",
+            "type": "skilltree:equipment_type"
+          },
+          "type": "skilltree:enchanted"
+        },
+        "type": "skilltree:has_item_in_hand"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_113"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [
+    "Subclass"
+  ],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Caveman",
+  "positionX": -25.456,
+  "positionY": -321.113,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

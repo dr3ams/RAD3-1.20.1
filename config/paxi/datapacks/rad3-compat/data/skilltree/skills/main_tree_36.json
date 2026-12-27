@@ -1,0 +1,43 @@
+{
+  "id": "skilltree:main_tree_36",
+  "bonuses": [
+    {
+      "type": "skilltree:grant_item",
+      "item_id": "minecraft:brewing_stand",
+      "amount": 1
+    },
+    {
+      "type": "skilltree:grant_item",
+      "item_id": "minecraft:nether_wart",
+      "amount": 3
+    },
+    {
+      "type": "skilltree:effect_duration",
+      "effect_predicate": {
+        "effect_type": "beneficial",
+        "type": "skilltree:effect_category"
+      },
+      "duration": 0.1,
+      "target": "player"
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_24"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [
+    "skilltree:main_tree_42",
+    "skilltree:main_tree_61"
+  ],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/keystone.png",
+  "title": "Alchemist",
+  "positionX": 129.899,
+  "positionY": -75.008,
+  "buttonSize": 24,
+  "isStartingPoint": true,
+  "isAlwaysStartingPoint": false
+}

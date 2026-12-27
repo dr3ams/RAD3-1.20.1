@@ -1,0 +1,45 @@
+{
+  "id": "skilltree:main_tree_189",
+  "bonuses": [
+    {
+      "type": "skilltree:attribute",
+      "attribute": "attributeslib:arrow_velocity",
+      "id": "865fceee-a4b7-489a-8f2e-ab0ec953c4bb",
+      "name": "Skill",
+      "amount": 0.25,
+      "operation": 1,
+      "player_condition": {
+        "reverse_logic": false,
+        "type": "skilltree:crouching"
+      }
+    },
+    {
+      "type": "skilltree:attribute",
+      "attribute": "attributeslib:draw_speed",
+      "id": "fa3c4733-0f13-4838-83fc-79597bf0b483",
+      "name": "Skill",
+      "amount": -0.25,
+      "operation": 0,
+      "player_condition": {
+        "reverse_logic": false,
+        "type": "skilltree:crouching"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_177"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Focus Shot",
+  "positionX": -252.354,
+  "positionY": 205.111,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

@@ -1,0 +1,66 @@
+{
+  "id": "skilltree:main_tree_100",
+  "bonuses": [
+    {
+      "type": "skilltree:crafted_item_bonus",
+      "item_condition": {
+        "equipment_type": "armor",
+        "type": "skilltree:equipment_type"
+      },
+      "item_bonus": {
+        "type": "skilltree:item_bonus_list",
+        "inner_bonuses": [
+          {
+            "type": "skilltree:skill_bonus",
+            "skill_bonus": {
+              "type": "skilltree:attribute",
+              "attribute": "minecraft:generic.armor",
+              "id": "b508bc77-135c-4e53-b2e2-fe10610427f0",
+              "name": "Skill",
+              "amount": 1.0,
+              "operation": 0
+            }
+          },
+          {
+            "type": "skilltree:skill_bonus",
+            "skill_bonus": {
+              "type": "skilltree:attribute",
+              "attribute": "minecraft:generic.armor_toughness",
+              "id": "569c41e7-8bbb-4f9c-a4d1-a1b6917ab5a4",
+              "name": "Skill",
+              "amount": 0.5,
+              "operation": 0
+            }
+          },
+          {
+            "type": "skilltree:skill_bonus",
+            "skill_bonus": {
+              "type": "skilltree:attribute",
+              "attribute": "minecraft:generic.knockback_resistance",
+              "id": "1e9490ad-c289-4bec-b0dc-a494813351ce",
+              "name": "Skill",
+              "amount": 0.05,
+              "operation": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_94"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "A pinch of debris",
+  "positionX": -210.393,
+  "positionY": -107.244,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

@@ -1,0 +1,52 @@
+{
+  "id": "skilltree:main_tree_128",
+  "bonuses": [
+    {
+      "type": "skilltree:inflict_effect",
+      "chance": 1.0,
+      "max_stacks": 1,
+      "effect": "minecraft:glowing",
+      "duration": 200,
+      "amplifier": 0,
+      "event_listener": {
+        "damage_condition": {
+          "type": "skilltree:projectile"
+        },
+        "player_condition": {
+          "value_provider": {
+            "type": "skilltree:distance_to_target"
+          },
+          "required_value": 5.0,
+          "logic": "MORE",
+          "type": "skilltree:numeric_value"
+        },
+        "target": "enemy",
+        "type": "skilltree:damage_taken"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_98"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Watcher",
+  "positionX": 39.156,
+  "positionY": 251.332,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "text": "Enemies hitting you with projectiles from more than 5 blocks away will be inflicted with Glowing for 10 seconds"
+    }
+  ]
+}

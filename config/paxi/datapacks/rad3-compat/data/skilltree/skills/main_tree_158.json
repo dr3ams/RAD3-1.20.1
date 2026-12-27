@@ -1,0 +1,51 @@
+{
+  "id": "skilltree:main_tree_158",
+  "bonuses": [
+    {
+      "type": "skilltree:attribute",
+      "attribute": "minecraft:generic.movement_speed",
+      "id": "42ad0f23-a3d2-43d2-81e5-7785d1ffe2a4",
+      "name": "Skill",
+      "amount": 0.15,
+      "operation": 1,
+      "player_condition": {
+        "effect": "minecraft:slowness",
+        "amplifier": 0,
+        "type": "skilltree:has_effect"
+      }
+    },
+    {
+      "type": "skilltree:damage_taken",
+      "amount": -0.5,
+      "operation": 1,
+      "player_condition": {
+        "value_provider": {
+          "attribute": "minecraft:generic.movement_speed",
+          "type": "skilltree:attribute_value"
+        },
+        "required_value": 0.0,
+        "logic": "EQUAL",
+        "type": "skilltree:numeric_value"
+      },
+      "damage_condition": {
+        "type": "skilltree:none"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_86"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Slowguard",
+  "positionX": -39.16,
+  "positionY": 277.328,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

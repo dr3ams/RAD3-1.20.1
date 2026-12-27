@@ -1,0 +1,1 @@
+execute as @e[distance=..16] if data entity @s Owner run effect give @s minecraft:absorption 10 4 false

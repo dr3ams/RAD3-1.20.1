@@ -1,0 +1,63 @@
+{
+  "id": "skilltree:main_tree_164",
+  "bonuses": [
+    {
+      "type": "skilltree:attribute",
+      "attribute": "radattributes:exhaustion_rate",
+      "id": "a25339cd-24bf-4ab1-9b9e-06b56b08b38b",
+      "name": "Skill",
+      "amount": -0.2,
+      "operation": 1
+    },
+    {
+      "type": "skilltree:attribute",
+      "attribute": "forge:step_height_addition",
+      "id": "0412572e-6f56-45c3-9d8c-f84ed17a6f5e",
+      "name": "Skill",
+      "amount": 0.5,
+      "operation": 0
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_27"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Explorer",
+  "positionX": -30.498,
+  "positionY": 78.826,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "translate": "attribute.modifier.take.1",
+      "with": [
+        "20",
+        {
+          "translate": "attribute.name.radattributes.exhaustion_rate"
+        }
+      ]
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "translate": "attribute.modifier.plus.0",
+      "with": [
+        "0.5",
+        {
+          "translate": "forge.step_height"
+        }
+      ]
+    }
+  ]
+}

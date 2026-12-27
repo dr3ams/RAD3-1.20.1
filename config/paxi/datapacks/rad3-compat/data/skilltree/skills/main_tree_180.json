@@ -1,0 +1,78 @@
+{
+  "id": "skilltree:main_tree_180",
+  "bonuses": [
+    {
+      "type": "skilltree:inflict_effect",
+      "chance": 0.55,
+      "max_stacks": 10,
+      "effect": "aether_redux:adrenaline_rush",
+      "duration": 400,
+      "amplifier": 1,
+      "event_listener": {
+        "item_condition": {
+          "tag_id": "rad3:flask",
+          "type": "skilltree:tag"
+        },
+        "player_condition": {
+          "effect": "aether_redux:adrenaline_rush",
+          "amplifier": 0,
+          "type": "skilltree:has_effect"
+        },
+        "type": "skilltree:item_used"
+      }
+    },
+    {
+      "type": "skilltree:inflict_effect",
+      "chance": 0.55,
+      "max_stacks": 1,
+      "effect": "aether_redux:adrenaline_rush",
+      "duration": 400,
+      "amplifier": 0,
+      "event_listener": {
+        "item_condition": {
+          "tag_id": "rad3:flask",
+          "type": "skilltree:tag"
+        },
+        "type": "skilltree:item_used"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_114"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [
+    "Subclass"
+  ],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Addict",
+  "positionX": 265.353,
+  "positionY": -182.615,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "text": "+55% Chance to gain Adrenaline Rush I for 20 seconds on Potions and Flasks use, stacks up to 10 times"
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 11184810
+      },
+      "text": "Adrenaline Rush: Grants +10% Movement Speed, +10% Attack Damage and +1 Armor per level, but if the effect ends you get Adrenal Fatigue II"
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 11184810
+      },
+      "text": "Adrenal Fatigue: Level II reduces Movement Speed by 20%, Attack Speed by 70% and Armor by 4."
+    }
+  ]
+}

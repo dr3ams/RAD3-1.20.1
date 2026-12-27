@@ -1,0 +1,71 @@
+{
+  "id": "skilltree:main_tree_82",
+  "bonuses": [
+    {
+      "type": "skilltree:crafted_item_bonus",
+      "item_condition": {
+        "equipment_type": "melee_weapon",
+        "type": "skilltree:equipment_type"
+      },
+      "item_bonus": {
+        "type": "skilltree:item_bonus_list",
+        "inner_bonuses": [
+          {
+            "type": "skilltree:item_bonus_list",
+            "inner_bonuses": [
+              {
+                "type": "skilltree:skill_bonus",
+                "skill_bonus": {
+                  "type": "skilltree:attribute",
+                  "attribute": "minecraft:generic.attack_damage",
+                  "id": "8612ba96-d783-4fa9-bc7e-36ca53c1401e",
+                  "name": "Default Modifier",
+                  "amount": 0.1,
+                  "operation": 1
+                }
+              },
+              {
+                "type": "skilltree:skill_bonus",
+                "skill_bonus": {
+                  "type": "skilltree:attribute",
+                  "attribute": "attributeslib:armor_pierce",
+                  "id": "1b605d18-4660-4e4e-b544-d148f3d5a38f",
+                  "name": "Default Modifier",
+                  "amount": 0.5,
+                  "operation": 0
+                }
+              },
+              {
+                "type": "skilltree:skill_bonus",
+                "skill_bonus": {
+                  "type": "skilltree:attribute",
+                  "attribute": "celestial_core:toughness_penetration",
+                  "id": "7caf7b8a-a2ba-4b48-85af-fb0c9d2bad2d",
+                  "name": "Skill",
+                  "amount": 0.1,
+                  "operation": 0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_76"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Forceful Pierce",
+  "positionX": -198.078,
+  "positionY": -128.574,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

@@ -1,0 +1,231 @@
+{
+  "id": "skilltree:main_tree_162",
+  "bonuses": [
+    {
+      "type": "skilltree:attribute",
+      "attribute": "minecraft:generic.attack_damage",
+      "id": "5b747cdb-f435-4873-a29b-4e64c6d443dc",
+      "name": "Skill",
+      "amount": 3.0,
+      "operation": 0,
+      "player_condition": {
+        "effect": "minecraft:strength",
+        "amplifier": 0,
+        "type": "skilltree:has_effect"
+      }
+    },
+    {
+      "type": "skilltree:attribute",
+      "attribute": "minecraft:generic.movement_speed",
+      "id": "03b014f3-c2d3-4061-8665-b6cf214ba792",
+      "name": "Skill",
+      "amount": 0.2,
+      "operation": 1,
+      "player_condition": {
+        "effect": "minecraft:speed",
+        "amplifier": 0,
+        "type": "skilltree:has_effect"
+      }
+    },
+    {
+      "type": "skilltree:healing",
+      "chance": 1.0,
+      "amount": 1.0,
+      "event_listener": {
+        "player_condition": {
+          "effect": "minecraft:regeneration",
+          "amplifier": 0,
+          "type": "skilltree:has_effect"
+        },
+        "cooldown": 80,
+        "type": "skilltree:ticking"
+      },
+      "percentage_healing": false
+    },
+    {
+      "type": "skilltree:attribute",
+      "attribute": "minecraft:generic.attack_damage",
+      "id": "a7aa2220-333a-482b-84cb-644ecd1ad3c5",
+      "name": "Skill",
+      "amount": -4.0,
+      "operation": 0,
+      "player_condition": {
+        "effect": "minecraft:weakness",
+        "amplifier": 0,
+        "type": "skilltree:has_effect"
+      }
+    },
+    {
+      "type": "skilltree:attribute",
+      "attribute": "minecraft:generic.movement_speed",
+      "id": "306c5ee4-0c21-4caf-9f07-bf9d8b9e2e3b",
+      "name": "Skill",
+      "amount": -0.15,
+      "operation": 1,
+      "player_condition": {
+        "effect": "minecraft:slowness",
+        "amplifier": 0,
+        "type": "skilltree:has_effect"
+      }
+    },
+    {
+      "type": "skilltree:inflict_damage",
+      "chance": 1.0,
+      "damage": 1.0,
+      "event_listener": {
+        "player_condition": {
+          "effect": "minecraft:poison",
+          "amplifier": 0,
+          "type": "skilltree:has_effect"
+        },
+        "cooldown": 80,
+        "type": "skilltree:ticking"
+      },
+      "damage_type": {
+        "type": "skilltree:magic"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_90"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Intensify",
+  "positionX": 259.746,
+  "positionY": -104.76,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "translate": "living_condition.skilltree.has_effect",
+      "with": [
+        {
+          "translate": "attribute.modifier.plus.0",
+          "with": [
+            "3",
+            {
+              "translate": "attribute.name.generic.attack_damage"
+            }
+          ]
+        },
+        {
+          "translate": "living_condition.skilltree.has_effect.target.player"
+        },
+        {
+          "translate": "effect.minecraft.strength"
+        }
+      ]
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "translate": "living_condition.skilltree.has_effect",
+      "with": [
+        {
+          "translate": "attribute.modifier.plus.1",
+          "with": [
+            "20",
+            {
+              "translate": "attribute.name.generic.movement_speed"
+            }
+          ]
+        },
+        {
+          "translate": "living_condition.skilltree.has_effect.target.player"
+        },
+        {
+          "translate": "effect.minecraft.speed"
+        }
+      ]
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "translate": "living_condition.skilltree.has_effect",
+      "with": [
+        {
+          "translate": "event_listener.skilltree.ticking.seconds",
+          "with": [
+            {
+              "translate": "skill_bonus.skilltree.healing.player",
+              "with": [
+                "1"
+              ]
+            },
+            "4"
+          ]
+        },
+        {
+          "translate": "living_condition.skilltree.has_effect.target.player"
+        },
+        {
+          "translate": "effect.minecraft.regeneration"
+        }
+      ]
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 14834266
+      },
+      "translate": "living_condition.skilltree.has_effect",
+      "with": [
+        {
+          "translate": "attribute.modifier.take.0",
+          "with": [
+            "4",
+            {
+              "translate": "attribute.name.generic.attack_damage"
+            }
+          ]
+        },
+        {
+          "translate": "living_condition.skilltree.has_effect.target.player"
+        },
+        {
+          "translate": "effect.minecraft.weakness"
+        }
+      ]
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 14834266
+      },
+      "translate": "living_condition.skilltree.has_effect",
+      "with": [
+        {
+          "translate": "attribute.modifier.take.1",
+          "with": [
+            "15",
+            {
+              "translate": "attribute.name.generic.movement_speed"
+            }
+          ]
+        },
+        {
+          "translate": "living_condition.skilltree.has_effect.target.player"
+        },
+        {
+          "translate": "effect.minecraft.slowness"
+        }
+      ]
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 14834266
+      },
+      "text": "+1 Magic taken every 4 seconds if you are affected by Poison (You can die to Poison)"
+    }
+  ]
+}

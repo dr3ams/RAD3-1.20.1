@@ -1,0 +1,49 @@
+{
+  "id": "skilltree:main_tree_214",
+  "bonuses": [
+    {
+      "type": "skilltree:stealth",
+      "amount": -0.5
+    },
+    {
+      "type": "skilltree:effect_duration",
+      "effect_predicate": {
+        "effect_type": "harmful",
+        "type": "skilltree:effect_category"
+      },
+      "duration": -0.25,
+      "target": "player"
+    },
+    {
+      "type": "skilltree:inflict_effect",
+      "chance": 0.5,
+      "max_stacks": 1,
+      "effect": "minecraft:absorption",
+      "duration": 40,
+      "amplifier": 0,
+      "event_listener": {
+        "damage_condition": {
+          "type": "skilltree:none"
+        },
+        "target": "player",
+        "type": "skilltree:damage_taken"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_184"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Taunt",
+  "positionX": -272.098,
+  "positionY": -207.71,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

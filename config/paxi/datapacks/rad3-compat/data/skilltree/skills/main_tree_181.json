@@ -1,0 +1,34 @@
+{
+  "id": "skilltree:main_tree_181",
+  "bonuses": [
+    {
+      "type": "skilltree:gain_experience",
+      "chance": 1.0,
+      "amount": 25,
+      "event_listener": {
+        "damage_condition": {
+          "type": "skilltree:magic"
+        },
+        "type": "skilltree:on_kill"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_115"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [
+    "Subclass"
+  ],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Enchanter",
+  "positionX": 290.822,
+  "positionY": 138.504,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

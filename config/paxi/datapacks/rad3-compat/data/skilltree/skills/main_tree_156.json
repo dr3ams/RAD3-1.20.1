@@ -1,0 +1,103 @@
+{
+  "id": "skilltree:main_tree_156",
+  "bonuses": [
+    {
+      "type": "skilltree:inflict_effect",
+      "chance": 0.05,
+      "max_stacks": 1,
+      "effect": "mowziesmobs:moons_curse",
+      "duration": 24000,
+      "amplifier": 0,
+      "event_listener": {
+        "cooldown": 24000,
+        "type": "skilltree:ticking"
+      }
+    },
+    {
+      "type": "skilltree:attribute",
+      "attribute": "minecraft:generic.max_health",
+      "id": "57ef2705-d00c-4709-9e09-be477db1c5ac",
+      "name": "Skill",
+      "amount": 8.0,
+      "operation": 0,
+      "player_condition": {
+        "effect": "mowziesmobs:moons_curse",
+        "amplifier": 0,
+        "type": "skilltree:has_effect"
+      }
+    },
+    {
+      "type": "skilltree:damage",
+      "amount": 0.25,
+      "operation": 1,
+      "player_condition": {
+        "effect": "mowziesmobs:moons_curse",
+        "amplifier": 0,
+        "type": "skilltree:has_effect"
+      },
+      "damage_condition": {
+        "type": "skilltree:none"
+      }
+    },
+    {
+      "type": "skilltree:attribute",
+      "attribute": "minecraft:generic.movement_speed",
+      "id": "df16daa0-7e78-47a1-8d8e-865e355281ae",
+      "name": "Skill",
+      "amount": 0.3,
+      "operation": 1,
+      "player_condition": {
+        "effect": "mowziesmobs:moons_curse",
+        "amplifier": 0,
+        "type": "skilltree:has_effect"
+      }
+    },
+    {
+      "type": "skilltree:block_break_speed",
+      "multiplier": 0.3,
+      "player_condition": {
+        "effect": "mowziesmobs:moons_curse",
+        "amplifier": 0,
+        "type": "skilltree:has_effect"
+      }
+    },
+    {
+      "type": "skilltree:jump_height",
+      "player_condition": {
+        "effect": "mowziesmobs:moons_curse",
+        "amplifier": 0,
+        "type": "skilltree:has_effect"
+      },
+      "multiplier": 0.5
+    },
+    {
+      "type": "skilltree:attribute",
+      "attribute": "betterparagliders:sprinting_stamina_reduction",
+      "id": "c3157a6d-8bc8-4c34-8a59-80dee12a3040",
+      "name": "Skill",
+      "amount": 3.0,
+      "operation": 0,
+      "player_condition": {
+        "effect": "mowziesmobs:moons_curse",
+        "amplifier": 0,
+        "type": "skilltree:has_effect"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_84"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Unleash the Beast",
+  "positionX": 237.23,
+  "positionY": -91.759,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

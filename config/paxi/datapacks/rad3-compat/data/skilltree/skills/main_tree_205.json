@@ -1,0 +1,48 @@
+{
+  "id": "skilltree:main_tree_205",
+  "bonuses": [
+    {
+      "type": "skilltree:attribute",
+      "attribute": "ars_nouveau:ars_nouveau.perk.spell_damage",
+      "id": "da1a9e95-d1c4-474c-a8fe-bf6b7c684b27",
+      "name": "Skill",
+      "amount": 0.1,
+      "operation": 0,
+      "player_multiplier": {
+        "value_provider": {
+          "item_condition": {
+            "equipment_type": "weapon",
+            "type": "skilltree:equipment_type"
+          },
+          "type": "skilltree:enchantment_levels"
+        },
+        "divisor": 1.0,
+        "type": "skilltree:numeric_value"
+      }
+    },
+    {
+      "type": "skilltree:attribute",
+      "attribute": "minecraft:generic.attack_speed",
+      "id": "d9735223-61a7-4456-8b5d-be2277d9eef1",
+      "name": "Skill",
+      "amount": -0.2,
+      "operation": 1
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_181"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Imbued Spellblade",
+  "positionX": 313.339,
+  "positionY": 151.504,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

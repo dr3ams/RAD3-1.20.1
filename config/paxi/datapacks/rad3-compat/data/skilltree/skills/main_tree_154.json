@@ -1,0 +1,82 @@
+{
+  "id": "skilltree:main_tree_154",
+  "bonuses": [
+    {
+      "type": "skilltree:crafted_item_bonus",
+      "item_condition": {
+        "tag_id": "rad3:twohanded",
+        "type": "skilltree:tag"
+      },
+      "item_bonus": {
+        "type": "skilltree:item_bonus_list",
+        "inner_bonuses": [
+          {
+            "type": "skilltree:item_bonus_list",
+            "inner_bonuses": [
+              {
+                "type": "skilltree:skill_bonus",
+                "skill_bonus": {
+                  "type": "skilltree:attribute",
+                  "attribute": "minecraft:generic.attack_damage",
+                  "id": "4dd168ee-3a15-4ea2-8489-569e46b6943f",
+                  "name": "Default Modifier",
+                  "amount": 2.0,
+                  "operation": 0
+                }
+              },
+              {
+                "type": "skilltree:skill_bonus",
+                "skill_bonus": {
+                  "type": "skilltree:attribute",
+                  "attribute": "minecraft:generic.attack_knockback",
+                  "id": "5b6bf64b-99b4-4543-8264-69eac8dce412",
+                  "name": "Default Modifier",
+                  "amount": 1.0,
+                  "operation": 0
+                }
+              },
+              {
+                "type": "skilltree:skill_bonus",
+                "skill_bonus": {
+                  "type": "skilltree:attribute",
+                  "attribute": "attributeslib:armor_shred",
+                  "id": "d2a66565-0cd9-45d7-ad36-b037fb36e091",
+                  "name": "Skill",
+                  "amount": 0.1,
+                  "operation": 0
+                }
+              },
+              {
+                "type": "skilltree:skill_bonus",
+                "skill_bonus": {
+                  "type": "skilltree:attribute",
+                  "attribute": "minecraft:generic.attack_speed",
+                  "id": "c7fba859-6f5b-414f-b42c-eb1755fdf04a",
+                  "name": "Skill",
+                  "amount": -0.1,
+                  "operation": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_82"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Mighty Blade",
+  "positionX": -198.078,
+  "positionY": -159.574,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

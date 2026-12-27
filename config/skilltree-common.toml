@@ -1,15 +1,15 @@
 
 ["Skill Points"]
 	#Range: 1 ~ 1000
-	"Maximum skill points" = 150
+	"Maximum skill points" = 30
 	#Range: > 0
-	"First skill point cost" = 120
+	"First skill point cost" = 100
 	#Range: > 0
-	"Last skill point cost" = 5000
+	"Last skill point cost" = 4450
 	#You can set cost for each skill point instead
 	"Use skill points costs array" = true
 	#This list's size must be equal to maximum skill points.
-	"Levelup costs" = [120, 124, 132, 141, 151, 162, 174, 187, 201, 216, 231, 247, 263, 281, 298, 316, 335, 354, 373, 393, 413, 434, 455, 477, 499, 521, 544, 567, 590, 614, 638, 662, 686, 711, 737, 762, 788, 814, 841, 867, 894, 921, 949, 977, 1005, 1033, 1061, 1090, 1119, 1149, 1178, 1208, 1238, 1268, 1298, 1329, 1360, 1391, 1422, 1454, 1486, 1518, 1550, 1582, 1615, 1648, 1681, 1714, 1747, 1781, 1815, 1849, 1883, 1917, 1952, 1987, 2022, 2057, 2092, 2127, 2163, 2199, 2235, 2271, 2308, 2344, 2381, 2418, 2455, 2492, 2529, 2567, 2605, 2643, 2681, 2719, 2757, 2796, 2834, 2873, 2912, 2951, 2991, 3030, 3070, 3110, 3150, 3190, 3230, 3270, 3311, 3352, 3392, 3433, 3474, 3516, 3557, 3599, 3640, 3682, 3724, 3766, 3809, 3851, 3894, 3936, 3979, 4022, 4065, 4108, 4152, 4195, 4239, 4282, 4326, 4370, 4415, 4459, 4503, 4548, 4592, 4637, 4682, 4727, 4772, 4818, 4863, 4909, 4954, 5000]
+	"Levelup costs" = [100, 110, 130, 160, 200, 250, 310, 380, 460, 550, 650, 760, 880, 1010, 1150, 1300, 1460, 1630, 1810, 2000, 2200, 2410, 2630, 2860, 3100, 3350, 3610, 3880, 4160, 4450]
 	#Disabling this will remove chat messages when you gain a skill point.
 	"Show chat messages" = true
 	#Warning: If you disable this make sure you make alternative way of getting skill points.
@@ -17,7 +17,7 @@
 
 [Gems]
 	#Range: 0.0 ~ 1.0
-	"Base drop chance" = 0.01
+	"Base drop chance" = 0.005
 
 [Equipment]
 	#Range: 0 ~ 4
@@ -25,7 +25,7 @@
 	#Range: 0 ~ 4
 	"Default Chestplates Sockets" = 1
 	#Range: 0 ~ 4
-	"Default Leggings Sockets" = 0
+	"Default Leggings Sockets" = 1
 	#Range: 0 ~ 4
 	"Default Boots Sockets" = 1
 	#Range: 0 ~ 4

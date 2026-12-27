@@ -1,0 +1,69 @@
+{
+  "id": "skilltree:main_tree_34",
+  "bonuses": [
+    {
+      "type": "skilltree:item_durability_loss_avoidance",
+      "chance": 0.25,
+      "item_condition": {
+        "equipment_type": "armor",
+        "type": "skilltree:equipment_type"
+      }
+    },
+    {
+      "type": "skilltree:item_durability_loss_avoidance",
+      "chance": 0.25,
+      "item_condition": {
+        "equipment_type": "melee_weapon",
+        "type": "skilltree:equipment_type"
+      }
+    },
+    {
+      "type": "skilltree:item_durability_loss_avoidance",
+      "chance": 0.25,
+      "item_condition": {
+        "equipment_type": "shield",
+        "type": "skilltree:equipment_type"
+      }
+    },
+    {
+      "type": "skilltree:vanilla_recipe_unlock",
+      "item_condition": {
+        "equipment_type": "armor",
+        "type": "skilltree:equipment_type"
+      }
+    },
+    {
+      "type": "skilltree:vanilla_recipe_unlock",
+      "item_condition": {
+        "equipment_type": "melee_weapon",
+        "type": "skilltree:equipment_type"
+      }
+    },
+    {
+      "type": "skilltree:vanilla_recipe_unlock",
+      "item_condition": {
+        "equipment_type": "shield",
+        "type": "skilltree:equipment_type"
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_22"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [
+    "skilltree:main_tree_59",
+    "skilltree:main_tree_40"
+  ],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/notable.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/keystone.png",
+  "title": "Blacksmith",
+  "positionX": -129.906,
+  "positionY": -74.996,
+  "buttonSize": 24,
+  "isStartingPoint": true,
+  "isAlwaysStartingPoint": false
+}

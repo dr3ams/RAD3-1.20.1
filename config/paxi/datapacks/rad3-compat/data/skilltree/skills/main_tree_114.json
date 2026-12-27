@@ -1,0 +1,35 @@
+{
+  "id": "skilltree:main_tree_114",
+  "bonuses": [
+    {
+      "type": "skilltree:command",
+      "command": "tag @p add alchemist_ability",
+      "description": "Using Goat Horn: Turn nearby Lead Ores into Gold Ore, and create a lingering cloud that spreads your status effects",
+      "event_listener": {
+        "type": "skilltree:skill_learned"
+      }
+    },
+    {
+      "type": "skilltree:grant_item",
+      "item_id": "minecraft:goat_horn",
+      "amount": 1
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_90",
+    "skilltree:main_tree_108"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Horn of Alchemy",
+  "positionX": 256.038,
+  "positionY": -147.841,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

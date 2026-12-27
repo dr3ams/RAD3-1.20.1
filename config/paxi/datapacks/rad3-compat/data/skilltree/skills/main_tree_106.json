@@ -1,0 +1,77 @@
+{
+  "id": "skilltree:main_tree_106",
+  "bonuses": [
+    {
+      "type": "skilltree:crafted_item_bonus",
+      "item_condition": {
+        "equipment_type": "armor",
+        "type": "skilltree:equipment_type"
+      },
+      "item_bonus": {
+        "type": "skilltree:item_bonus_list",
+        "inner_bonuses": [
+          {
+            "type": "skilltree:skill_bonus",
+            "skill_bonus": {
+              "type": "skilltree:attribute",
+              "attribute": "minecraft:generic.armor",
+              "id": "fe39d25f-9336-404c-82b3-6b5beb5f2fdc",
+              "name": "Skill",
+              "amount": 1.0,
+              "operation": 0
+            }
+          },
+          {
+            "type": "skilltree:skill_bonus",
+            "skill_bonus": {
+              "type": "skilltree:attribute",
+              "attribute": "minecraft:generic.armor_toughness",
+              "id": "e424316f-165f-4909-8ef8-d5a9343c6579",
+              "name": "Skill",
+              "amount": 0.5,
+              "operation": 0
+            }
+          },
+          {
+            "type": "skilltree:skill_bonus",
+            "skill_bonus": {
+              "type": "skilltree:attribute",
+              "attribute": "minecraft:generic.knockback_resistance",
+              "id": "c7e08076-b13e-4722-b53b-0083fe3ce4f7",
+              "name": "Skill",
+              "amount": 0.05,
+              "operation": 0
+            }
+          },
+          {
+            "type": "skilltree:skill_bonus",
+            "skill_bonus": {
+              "type": "skilltree:attribute",
+              "attribute": "enhancedai:push_resistance",
+              "id": "f047c329-dbfa-4d94-82a6-ed9634cabb68",
+              "name": "Skill",
+              "amount": 0.1,
+              "operation": 1
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_100"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Resilient Armor",
+  "positionX": -232.911,
+  "positionY": -120.244,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}

@@ -1,0 +1,33 @@
+{
+  "id": "skilltree:main_tree_5",
+  "bonuses": [
+    {
+      "type": "skilltree:healing",
+      "chance": 1.0,
+      "amount": 0.8,
+      "event_listener": {
+        "item_condition": {
+          "type": "skilltree:food"
+        },
+        "type": "skilltree:item_used"
+      },
+      "percentage_healing": false
+    }
+  ],
+  "requirements": [],
+  "directConnections": [
+    "skilltree:main_tree_1"
+  ],
+  "longConnections": [],
+  "oneWayConnections": [],
+  "tags": [],
+  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
+  "iconTexture": "skilltree:textures/icons/void.png",
+  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "title": "Concerningly good food",
+  "positionX": 0.0,
+  "positionY": -36.0,
+  "buttonSize": 16,
+  "isStartingPoint": false,
+  "isAlwaysStartingPoint": false
+}
