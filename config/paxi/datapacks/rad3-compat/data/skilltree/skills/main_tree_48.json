@@ -37,9 +37,9 @@
   "longConnections": [],
   "oneWayConnections": [],
   "tags": [],
-  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
-  "iconTexture": "skilltree:textures/icons/void.png",
-  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "backgroundTexture": "rad3_tree:textures/icons/background/node.png",
+  "iconTexture": "rad3_tree:textures/icons/nodes/fa443.png",
+  "borderTexture": "rad3_tree:textures/tooltip/node.png",
   "title": "Coolants",
   "positionX": 76.204,
   "positionY": -106.007,
@@ -48,9 +48,7 @@
   "isAlwaysStartingPoint": false,
   "description": [
     {
-      "f_131101_": {
-        "f_131257_": 8092645
-      },
+      "color": "#7B7BE5",
       "translate": "skill_bonus.skilltree.crafted_item_bonus",
       "with": [
         {
@@ -59,14 +57,10 @@
       ]
     },
     {
-      "f_131101_": {
-        "f_131257_": 8092645
-      },
+      "color": "#7B7BE5",
       "extra": [
         {
-          "f_131101_": {
-            "f_131257_": 8092645
-          },
+          "color": "#7B7BE5",
           "translate": "event_listener.skilltree.item_used",
           "with": [
             {
@@ -92,9 +86,7 @@
       "translate": "skill_bonus.skilltree.crafted_item_bonus.list_item_prefix"
     },
     {
-      "f_131101_": {
-        "f_131257_": 11184810
-      },
+      "color": "#AAAAAA",
       "text": "Refreshing: Immune to Mining Fatigue"
     }
   ]

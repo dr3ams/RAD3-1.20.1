@@ -16,26 +16,6 @@
         "effect": "minecraft:glowing",
         "type": "skilltree:effect_id"
       }
-    },
-    {
-      "type": "skilltree:remove_effect",
-      "chance": 1.0,
-      "effect_condition": {
-        "effect": "minecraft:invisibility",
-        "type": "skilltree:effect_id"
-      },
-      "event_listener": {
-        "damage_condition": {
-          "type": "skilltree:none"
-        },
-        "enemy_condition": {
-          "effect": "minecraft:glowing",
-          "amplifier": 0,
-          "type": "skilltree:has_effect"
-        },
-        "target": "enemy",
-        "type": "skilltree:attack"
-      }
     }
   ],
   "requirements": [],
@@ -45,9 +25,9 @@
   "longConnections": [],
   "oneWayConnections": [],
   "tags": [],
-  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
-  "iconTexture": "skilltree:textures/icons/void.png",
-  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "backgroundTexture": "rad3_tree:textures/icons/background/node.png",
+  "iconTexture": "rad3_tree:textures/icons/nodes/fa1081.png",
+  "borderTexture": "rad3_tree:textures/tooltip/node_hunter.png",
   "title": "You cannot hide",
   "positionX": -39.16,
   "positionY": 199.328,
@@ -56,9 +36,7 @@
   "isAlwaysStartingPoint": false,
   "description": [
     {
-      "f_131101_": {
-        "f_131257_": 8092645
-      },
+      "color": "#7B7BE5",
       "translate": "attribute.modifier.plus.1",
       "with": [
         "50",
@@ -73,38 +51,9 @@
       ]
     },
     {
-      "f_131101_": {
-        "f_131257_": 8092645
-      },
+      "color": "#7B7BE5",
       "translate": "skill_bonus.skilltree.ignore_effect_immunity",
       "with": [
-        {
-          "translate": "effect.minecraft.glowing"
-        }
-      ]
-    },
-    {
-      "f_131101_": {
-        "f_131257_": 8092645
-      },
-      "translate": "living_condition.skilltree.has_effect",
-      "with": [
-        {
-          "translate": "event_listener.skilltree.attack",
-          "with": [
-            {
-              "translate": "skill_bonus.skilltree.remove_effect.enemy",
-              "with": [
-                {
-                  "translate": "effect.minecraft.invisibility"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "translate": "living_condition.skilltree.has_effect.target.enemy"
-        },
         {
           "translate": "effect.minecraft.glowing"
         }

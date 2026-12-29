@@ -7,6 +7,26 @@
       "max_stacks": 3,
       "effect": "minecraft:poison",
       "duration": 80,
+      "amplifier": 1,
+      "event_listener": {
+        "damage_condition": {
+          "type": "skilltree:melee"
+        },
+        "target": "enemy",
+        "type": "skilltree:attack",
+        "enemy_condition": {
+          "effect": "minecraft:poison",
+          "amplifier": 0,
+          "type": "skilltree:has_effect"
+        }
+      }
+    },
+    {
+      "type": "skilltree:inflict_effect",
+      "chance": 1.0,
+      "max_stacks": 1,
+      "effect": "minecraft:poison",
+      "duration": 80,
       "amplifier": 0,
       "event_listener": {
         "damage_condition": {
@@ -26,13 +46,19 @@
   "tags": [
     "Subclass"
   ],
-  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
-  "iconTexture": "skilltree:textures/icons/void.png",
-  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "backgroundTexture": "rad3_tree:textures/icons/background/subclass_alchemist.png",
+  "iconTexture": "rad3_tree:textures/icons/nodes/fa2080.png",
+  "borderTexture": "rad3_tree:textures/tooltip/subclass_alchemist.png",
   "title": "Plague Doctor",
   "positionX": 290.812,
   "positionY": -138.526,
-  "buttonSize": 16,
+  "buttonSize": 20,
   "isStartingPoint": false,
-  "isAlwaysStartingPoint": false
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "text": "Melee hits inflict Poison for 4 seconds, stacks up to 3 times",
+      "color": "#7B7BE5"
+    }
+  ]
 }

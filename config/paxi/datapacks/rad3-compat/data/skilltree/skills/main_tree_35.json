@@ -13,10 +13,10 @@
             "type": "skilltree:skill_bonus",
             "skill_bonus": {
               "type": "skilltree:inflict_effect",
-              "chance": 100.0,
+              "chance": 1.0,
               "max_stacks": 1,
               "effect": "minecraft:instant_health",
-              "duration": 0,
+              "duration": 1,
               "amplifier": 0,
               "event_listener": {
                 "item_condition": {
@@ -46,9 +46,9 @@
     "skilltree:main_tree_41"
   ],
   "tags": [],
-  "backgroundTexture": "skilltree:textures/icons/background/notable.png",
-  "iconTexture": "skilltree:textures/icons/void.png",
-  "borderTexture": "skilltree:textures/tooltip/keystone.png",
+  "backgroundTexture": "rad3_tree:textures/icons/background/class_cook.png",
+  "iconTexture": "rad3_tree:textures/icons/nodes/fa562.png",
+  "borderTexture": "rad3_tree:textures/tooltip/class_cook.png",
   "title": "Cook",
   "positionX": 0.0,
   "positionY": -150.0,

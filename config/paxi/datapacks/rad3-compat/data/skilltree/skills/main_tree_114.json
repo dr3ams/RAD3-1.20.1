@@ -13,6 +13,10 @@
       "type": "skilltree:grant_item",
       "item_id": "minecraft:goat_horn",
       "amount": 1
+    },
+    {
+      "type": "skilltree:recipe_unlock",
+      "recipe_id": "skilltree:lead_to_gold"
     }
   ],
   "requirements": [],
@@ -23,13 +27,13 @@
   "longConnections": [],
   "oneWayConnections": [],
   "tags": [],
-  "backgroundTexture": "skilltree:textures/icons/background/lesser.png",
-  "iconTexture": "skilltree:textures/icons/void.png",
-  "borderTexture": "skilltree:textures/tooltip/lesser.png",
+  "backgroundTexture": "rad3_tree:textures/icons/background/horn_alchemist.png",
+  "iconTexture": "rad3_tree:textures/icons/nodes/fa150.png",
+  "borderTexture": "rad3_tree:textures/tooltip/horn_alchemist.png",
   "title": "Horn of Alchemy",
   "positionX": 256.038,
   "positionY": -147.841,
-  "buttonSize": 16,
+  "buttonSize": 20,
   "isStartingPoint": false,
   "isAlwaysStartingPoint": false
 }

@@ -1,1 +1,2 @@
-execute if entity @s[nbt={Inventory:[{Slot:-106b,id:"minecraft:goat_horn"}]}] if predicate rad3:sneaking run teleport @e[nbt={Tame:1b},nbt=!{Leash:{}},limit=1,sort=nearest] @s
+# Offhand horn while sneaking calls your mount.
+execute if entity @s[nbt={Inventory:[{Slot:-106b,id:"minecraft:goat_horn"}]}] if predicate rad3:sneaking run function rad3_tree:call_mount

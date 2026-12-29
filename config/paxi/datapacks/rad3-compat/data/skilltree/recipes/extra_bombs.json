@@ -1,14 +1,20 @@
 {
   "type": "skilltree:workbench_crafting",
   "requires_passive_skill": false,
-  "baseIngredient": {
-        "item": "minecraft:tnt",
-	"count": 1
+  "base_ingredient": {
+    "ingredient": {
+      "item": "minecraft:tnt"
     },
-  "additionalIngredients": [{
-        "tag": "forge:ingots/iron",
-	"count": 4
-    }],
+    "required_amount": 1
+  },
+  "additionalIngredients": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/iron"
+      },
+      "required_amount": 4
+    }
+  ],
   "result": {
     "item": "supplementaries:bomb",
     "count": 8
