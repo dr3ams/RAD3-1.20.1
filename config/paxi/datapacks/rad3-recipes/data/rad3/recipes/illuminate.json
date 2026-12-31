@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "D": {
+      "item": "l2hostility:detector_glasses"
+    },
+    "B": {
+      "item": "minecraft:book"
+    },
+    "R": {
+      "item": "supplementaries:redstone_illuminator"
+    },
+    "J": {
+      "item": "ars_nouveau:jar_of_light"
+    }
+  },
+  "pattern": [
+    " D ",
+    "RBR",
+    " J "
+  ],
+  "result": {
+    "item": "minecraft:enchanted_book",
+    "nbt": {
+      "StoredEnchantments": [
+        {
+          "id": "radenchants:illuminate",
+          "lvl": 1
+        }
+      ]
+    }
+  }
+}
