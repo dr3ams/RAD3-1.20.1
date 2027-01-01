@@ -2,32 +2,8 @@
   "id": "skilltree:main_tree_166",
   "bonuses": [
     {
-      "type": "skilltree:crafted_item_bonus",
-      "item_condition": {
-        "equipment_type": "bow",
-        "type": "skilltree:equipment_type"
-      },
-      "item_bonus": {
-        "type": "skilltree:item_bonus_list",
-        "inner_bonuses": [
-          {
-            "type": "skilltree:item_bonus_list",
-            "inner_bonuses": [
-              {
-                "type": "skilltree:skill_bonus",
-                "skill_bonus": {
-                  "type": "skilltree:attribute",
-                  "attribute": "fallen_traits:size",
-                  "id": "afb1fbf2-71d4-4373-adef-33bdd9867627",
-                  "name": "Default Modifier",
-                  "amount": 4.0,
-                  "operation": 0
-                }
-              }
-            ]
-          }
-        ]
-      }
+      "type": "skilltree:recipe_unlock",
+      "recipe_id": "skilltree:extra_bombs"
     }
   ],
   "requirements": [],
@@ -45,5 +21,30 @@
   "positionY": -65.825,
   "buttonSize": 16,
   "isStartingPoint": false,
-  "isAlwaysStartingPoint": false
+  "isAlwaysStartingPoint": false,
+  "description": [
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "color": "#7B7BE5",
+      "translate": "skill_bonus.skilltree.recipe_unlock",
+      "with": [
+        {
+          "f_131101_": {
+            "f_131257_": 15515206
+          },
+          "color": "#ECBE46",
+          "text": "Extra Bombs"
+        }
+      ]
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 11184810
+      },
+      "color": "#AAAAAA",
+      "text": "Crafting Bombs in the advanced workbench grants +4 Bombs"
+    }
+  ]
 }
