@@ -1,0 +1,22 @@
+{
+  "type": "skilltree:workbench_crafting",
+  "requires_passive_skill": true,
+  "base_ingredient": {
+    "ingredient": {
+      "item": "minecraft:arrow"
+    },
+    "required_amount": 4
+  },
+  "additionalIngredients": [
+    {
+      "ingredient": {
+        "tag": "forge:dusts/glowstone"
+      },
+      "required_amount": 1
+    }
+  ],
+  "result": {
+    "item": "minecraft:spectral_arrow",
+    "count": 8
+  }
+}

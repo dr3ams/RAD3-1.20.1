@@ -8,6 +8,10 @@
       "name": "Skill",
       "amount": -0.2,
       "operation": 1
+    },
+    {
+      "type": "skilltree:recipe_unlock",
+      "recipe_id": "skilltree:extra_spectral_arrows"
     }
   ],
   "requirements": [],
@@ -33,6 +37,29 @@
       },
       "color": "#7B7BE5",
       "text": "Your absorption health starts regenerating 20% sooner after getting hit"
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 8092645
+      },
+      "color": "#7B7BE5",
+      "translate": "skill_bonus.skilltree.recipe_unlock",
+      "with": [
+        {
+          "f_131101_": {
+            "f_131257_": 15515206
+          },
+          "color": "#ECBE46",
+          "text": "Cheaper Spectral Arrows"
+        }
+      ]
+    },
+    {
+      "f_131101_": {
+        "f_131257_": 11184810
+      },
+      "color": "#AAAAAA",
+      "text": "You can craft spectral arrows for much cheaper in the advanced workbench: 4 arrows and 1 glowstone dust for 8 spectral arrows"
     }
   ]
 }
