@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "tag": "forge:ingots/copper"
+    },
+    "G": {
+      "item": "apotheosis:gem_fused_slate"
+    },
+    "I": [
+    {
+      "item": "kubejs:echo_locator"
+    },
+    {
+      "item": "kubejs:emergency_flare"
+    },
+    {
+      "item": "minecraft:piston"
+    }
+   ]
+  },
+  "pattern": [
+    "  I",
+    " G ",
+    "C  "
+  ],
+  "result": {
+    "item": "kubejs:socketweaver"
+  },
+  "show_notification": true
+}

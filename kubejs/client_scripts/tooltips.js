@@ -1550,162 +1550,34 @@ ItemEvents.tooltip(event =>{
 	})
 	
 	event.addAdvanced('shieldinghealth:power_token', (item, advanced, text) => {
-    text.add(1, Text.of('Eat to heal to full').aqua()) 
+    text.add(1, Text.of('Eat to heal to full').green()) 
 	})
 
-	//Gear Upgrades
-	event.addAdvanced('kubejs:upgrade_swift', (item, advanced, text) => {
-	if (!event.isShift()) {	
-      text.add(1, [Text.of('Rarity: ').white(),Text.of('Common').blue()])
-	  text.add(2, [Text.of('Type: ').white(),Text.of('Tools, Melee').darkGreen()])
-	  text.add(3, [Text.of('Info: ').white(),Text.of('Increase Mining Speed by 15% or Attack Speed by 10%').darkRed()])
-	} else {text.add(1, [
-        Text.of('• Use ').white(),Text.of('Anvil ').darkGreen(),Text.of('to insert it into ').white(),Text.of('Upgrade Slot ').green(),Text.of('in your gear ').white(),Text.of('with enough ').white(),Text.of('Proficiency ').blue()])}	
-	})
-	
-	event.addAdvanced('kubejs:upgrade_swift2', (item, advanced, text) => {
-	if (!event.isShift()) {	
-      text.add(1, [Text.of('Rarity: ').white(),Text.of('Uncommon').blue()])
-	  text.add(2, [Text.of('Type: ').white(),Text.of('Tools, Melee').darkGreen()])
-	  text.add(3, [Text.of('Info: ').white(),Text.of('Increase Mining Speed by 25%').darkRed()])
-	} else {text.add(1, [
-        Text.of('• Use ').white(),Text.of('Anvil ').darkGreen(),Text.of('to insert it into ').white(),Text.of('Upgrade Slot ').green(),Text.of('in your gear ').white(),Text.of('with enough ').white(),Text.of('Proficiency ').blue()])}	
+	event.addAdvanced('#rad3:fire_weapons', (item, advanced, text) => {
+    text.add(1, Text.of('Can receive Fire Damage Gear Upgrades').gold()) 
 	})
 
-	event.addAdvanced('kubejs:upgrade_swift3', (item, advanced, text) => {
-	if (!event.isShift()) {	
-      text.add(1, [Text.of('Rarity: ').white(),Text.of('Rare').blue()])
-	  text.add(2, [Text.of('Type: ').white(),Text.of('Tools, Melee').darkGreen()])
-	  text.add(3, [Text.of('Info: ').white(),Text.of('Increase Mining Speed by 35%').darkRed()])
-	} else {text.add(1, [
-        Text.of('• Use ').white(),Text.of('Anvil ').darkGreen(),Text.of('to insert it into ').white(),Text.of('Upgrade Slot ').green(),Text.of('in your gear ').white(),Text.of('with enough ').white(),Text.of('Proficiency ').blue()])}	
+	event.addAdvanced('#rad3:fire_boost', (item, advanced, text) => {
+    text.add(1, Text.of('Can receive Gear Upgrades that boost Fire Damage').gold()) 
 	})
 
-	event.addAdvanced('kubejs:upgrade_sharp', (item, advanced, text) => {
-	if (!event.isShift()) {	
-      text.add(1, [Text.of('Rarity: ').white(),Text.of('Common').blue()])
-	  text.add(2, [Text.of('Type: ').white(),Text.of('Tools, Melee').darkGreen()])
-	  text.add(3, [Text.of('Info: ').white(),Text.of('Increases Attack Damage by 10%').darkRed()])
-	} else {text.add(1, [
-        Text.of('• Use ').white(),Text.of('Anvil ').darkGreen(),Text.of('to insert it into ').white(),Text.of('Upgrade Slot ').green(),Text.of('in your gear ').white(),Text.of('with enough ').white(),Text.of('Proficiency ').blue()])}	
+	event.addAdvanced('#rad3:ice_weapons', (item, advanced, text) => {
+    text.add(1, Text.of('Can receive Cold Damage Gear Upgrades').aqua()) 
 	})
 
-	event.addAdvanced('kubejs:upgrade_sharp2', (item, advanced, text) => {
-	if (!event.isShift()) {	
-      text.add(1, [Text.of('Rarity: ').white(),Text.of('Uncommon').blue()])
-	  text.add(2, [Text.of('Type: ').white(),Text.of('Tools, Melee').darkGreen()])
-	  text.add(3, [Text.of('Info: ').white(),Text.of('Increases Attack Damage by 15%').darkRed()])
-	} else {text.add(1, [
-        Text.of('• Use ').white(),Text.of('Anvil ').darkGreen(),Text.of('to insert it into ').white(),Text.of('Upgrade Slot ').green(),Text.of('in your gear ').white(),Text.of('with enough ').white(),Text.of('Proficiency ').blue()])}	
-	})
-
-	event.addAdvanced('kubejs:upgrade_sharp3', (item, advanced, text) => {
-	if (!event.isShift()) {	
-      text.add(1, [Text.of('Rarity: ').white(),Text.of('Rare').blue()])
-	  text.add(2, [Text.of('Type: ').white(),Text.of('Tools, Melee').darkGreen()])
-	  text.add(3, [Text.of('Info: ').white(),Text.of('Increases Attack Damage by 20%').darkRed()])
-	} else {text.add(1, [
-        Text.of('• Use ').white(),Text.of('Anvil ').darkGreen(),Text.of('to insert it into ').white(),Text.of('Upgrade Slot ').green(),Text.of('in your gear ').white(),Text.of('with enough ').white(),Text.of('Proficiency ').blue()])}	
-	})
-
-	event.addAdvanced('kubejs:upgrade_force', (item, advanced, text) => {
-	if (!event.isShift()) {	
-      text.add(1, [Text.of('Rarity: ').white(),Text.of('Common').blue()])
-	  text.add(2, [Text.of('Type: ').white(),Text.of('Tools, Melee').darkGreen()])
-	  text.add(3, [Text.of('Info: ').white(),Text.of('Increases Attack Damage and Movement Speed by 10%').darkRed()])
-	} else {text.add(1, [
-        Text.of('• Use ').white(),Text.of('Anvil ').darkGreen(),Text.of('to insert it into ').white(),Text.of('Upgrade Slot ').green(),Text.of('in your gear ').white(),Text.of('with enough ').white(),Text.of('Proficiency ').blue()])}	
-	})
-
-	event.addAdvanced('kubejs:upgrade_prof', (item, advanced, text) => {
-	if (!event.isShift()) {	
-      text.add(1, [Text.of('Rarity: ').white(),Text.of('Common').blue()])
-	  text.add(2, [Text.of('Type: ').white(),Text.of('Rings, Necklace, Belt, Charm, Bracelet').darkGreen()])
-	  text.add(3, [Text.of('Info: ').white(),Text.of('Not Implemented.').darkRed()])
-	} else {text.add(1, [
-        Text.of('• Use ').white(),Text.of('Anvil ').darkGreen(),Text.of('to insert it into ').white(),Text.of('Upgrade Slot ').green(),Text.of('in your gear ').white(),Text.of('with enough ').white(),Text.of('Proficiency ').blue()])}	
-	})
-
-	event.addAdvanced('kubejs:upgrade_heart', (item, advanced, text) => {
-	if (!event.isShift()) {	
-      text.add(1, [Text.of('Rarity: ').white(),Text.of('Common').blue()])
-	  text.add(2, [Text.of('Type: ').white(),Text.of('Chestplate').darkGreen()])
-	  text.add(3, [Text.of('Info: ').white(),Text.of('+100% Max Health, +100% Shielding Health, -100% Armor, -100% Armor Toughness').darkRed()])
-	} else {text.add(1, [
-        Text.of('• Use ').white(),Text.of('Anvil ').darkGreen(),Text.of('to insert it into ').white(),Text.of('Upgrade Slot ').green(),Text.of('in your gear ').white(),Text.of('with enough ').white(),Text.of('Proficiency ').blue()])}	
-	})
-
-	event.addAdvanced('kubejs:upgrade_gilded', (item, advanced, text) => {
-	if (!event.isShift()) {	
-      text.add(1, [Text.of('Rarity: ').white(),Text.of('Common').blue()])
-	  text.add(2, [Text.of('Type: ').white(),Text.of('Chestplate').darkGreen()])
-	  text.add(3, [Text.of('Info: ').white(),Text.of('+40% Overheal, -2 Max Hearts, -2 Armor').darkRed()])
-	} else {text.add(1, [
-        Text.of('• Use ').white(),Text.of('Anvil ').darkGreen(),Text.of('to insert it into ').white(),Text.of('Upgrade Slot ').green(),Text.of('in your gear ').white(),Text.of('with enough ').white(),Text.of('Proficiency ').blue()])}	
-	})
-
-	event.addAdvanced('kubejs:upgrade_guarding', (item, advanced, text) => {
-	if (!event.isShift()) {	
-      text.add(1, [Text.of('Rarity: ').white(),Text.of('Common').blue()])
-	  text.add(2, [Text.of('Type: ').white(),Text.of('Chestplate').darkGreen()])
-	  text.add(3, [Text.of('Info: ').white(),Text.of('-50% Max Hearts, +50% Armor, +50% Armor Toughness').darkRed()])
-	} else {text.add(1, [
-        Text.of('• Use ').white(),Text.of('Anvil ').darkGreen(),Text.of('to insert it into ').white(),Text.of('Upgrade Slot ').green(),Text.of('in your gear ').white(),Text.of('with enough ').white(),Text.of('Proficiency ').blue()])}	
-	})
-
-	event.addAdvanced('kubejs:upgrade_sniping', (item, advanced, text) => {
-	if (!event.isShift()) {	
-      text.add(1, [Text.of('Rarity: ').white(),Text.of('Common').blue()])
-	  text.add(2, [Text.of('Type: ').white(),Text.of('Bow').darkGreen()])
-	  text.add(3, [Text.of('Info: ').white(),Text.of('+20% Arrow DMG, +20% Arrow Speed, -15% Draw Speed, -15% Movement Speed').darkRed()])
-	} else {text.add(1, [
-        Text.of('• Use ').white(),Text.of('Anvil ').darkGreen(),Text.of('to insert it into ').white(),Text.of('Upgrade Slot ').green(),Text.of('in your gear ').white(),Text.of('with enough ').white(),Text.of('Proficiency ').blue()])}	
-	})
-
-	event.addAdvanced('kubejs:upgrade_quick', (item, advanced, text) => {
-	if (!event.isShift()) {	
-      text.add(1, [Text.of('Rarity: ').white(),Text.of('Common').blue()])
-	  text.add(2, [Text.of('Type: ').white(),Text.of('Bow').darkGreen()])
-	  text.add(3, [Text.of('Info: ').white(),Text.of('+15% Draw Speed, -10% Movement Speed, -15% Arrow DMG, +10% Arrow Speed').darkRed()])
-	} else {text.add(1, [
-        Text.of('• Use ').white(),Text.of('Anvil ').darkGreen(),Text.of('to insert it into ').white(),Text.of('Upgrade Slot ').green(),Text.of('in your gear ').white(),Text.of('with enough ').white(),Text.of('Proficiency ').blue()])}	
-	})	
-	
-	event.addAdvanced('kubejs:upgrade_reach', (item, advanced, text) => {
-	if (!event.isShift()) {	
-      text.add(1, [Text.of('Rarity: ').white(),Text.of('Common').blue()])
-	  text.add(2, [Text.of('Type: ').white(),Text.of('Pickaxe').darkGreen()])
-	  text.add(3, [Text.of('Info: ').white(),Text.of('+ 1 Block Reach, -10% Mining Speed').darkRed()])
-	} else {text.add(1, [
-        Text.of('• Use ').white(),Text.of('Anvil ').darkGreen(),Text.of('to insert it into ').white(),Text.of('Upgrade Slot ').green(),Text.of('in your gear ').white(),Text.of('with enough ').white(),Text.of('Proficiency ').blue()])}	
-	})
-
-	event.addAdvanced('kubejs:upgrade_quickfeet', (item, advanced, text) => {
-	if (!event.isShift()) {	
-      text.add(1, [Text.of('Rarity: ').white(),Text.of('Common').blue()])
-	  text.add(2, [Text.of('Type: ').white(),Text.of('Feet').darkGreen()])
-	  text.add(3, [Text.of('Info: ').white(),Text.of('+30% Movement Speed').darkRed()])
-	} else {text.add(1, [
-        Text.of('• Use ').white(),Text.of('Anvil ').darkGreen(),Text.of('to insert it into ').white(),Text.of('Upgrade Slot ').green(),Text.of('in your gear ').white(),Text.of('with enough ').white(),Text.of('Proficiency ').blue()])}	
-	})	
-
-	event.addAdvanced('kubejs:upgrade_lifesteal', (item, advanced, text) => {
-	if (!event.isShift()) {	
-      text.add(1, [Text.of('Rarity: ').white(),Text.of('Common').blue()])
-	  text.add(2, [Text.of('Type: ').white(),Text.of('Armor').darkGreen()])
-	  text.add(3, [Text.of('Info: ').white(),Text.of('+1% Lifesteal, -15% Attack Speed').darkRed()])
-	} else {text.add(1, [
-        Text.of('• Use ').white(),Text.of('Anvil ').darkGreen(),Text.of('to insert it into ').white(),Text.of('Upgrade Slot ').green(),Text.of('in your gear ').white(),Text.of('with enough ').white(),Text.of('Proficiency ').blue()])}	
-	})	
-
-	event.addAdvanced('kubejs:upgrade_fortress', (item, advanced, text) => {
-	if (!event.isShift()) {	
-      text.add(1, [Text.of('Rarity: ').white(),Text.of('Common').blue()])
-	  text.add(2, [Text.of('Type: ').white(),Text.of('Shield').darkGreen()])
-	  text.add(3, [Text.of('Info: ').white(),Text.of('+5 Attack Damage, +15% Attack Speed, +2 Attack Knockback, +10% Movement Speed').darkRed()])
-	} else {text.add(1, [
-        Text.of('• Use ').white(),Text.of('Anvil ').darkGreen(),Text.of('to insert it into ').white(),Text.of('Upgrade Slot ').green(),Text.of('in your gear ').white(),Text.of('with enough ').white(),Text.of('Proficiency ').blue()])}	
+	event.addAdvanced('#rad3:ice_boost', (item, advanced, text) => {
+    text.add(1, Text.of('Can receive Gear Upgrades that boost Cold Damage').aqua()) 
 	})		
+
+	event.addAdvanced('kubejs:socketweaver', (item, advanced, text) => {
+    text.add(1, Text.of('There was something interesting about this but I forgot what. Eh probably was not important anyways.').gold().italic())
+    text.add(2, Text.of('Use in a smithing table to add a socket to an item that does not have any').gray())
+    text.add(3, Text.of('Cannot add to an item with 1 or more sockets').gray())
+	})
+
+	event.addAdvanced('apotheosis:sigil_of_socketing', (item, advanced, text) => {
+    text.add(2, Text.of('Cannot add to an item with 3 or more sockets').gray())
+	})
 	
 	event.addAdvanced('kubejs:mending', (item, advanced, text) => {
 		// line indices 1-13: The Tragic Tale (Italicized Gray Lore)
